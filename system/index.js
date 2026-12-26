@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
 import config from '../config.js';
-import handler, { getCommandStats } from './handler.js';
+import handler, { getCommandStats, loadCommandStats } from './handler.js';
 import loadPlugins from '../lib/pluginLoader.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -171,6 +171,7 @@ async function startBot() {
     });
 }
 
+await loadCommandStats();
 showBanner();
 startBot().catch(error => {
     console.error('[LAG BOT] No se pudo iniciar:', error);
