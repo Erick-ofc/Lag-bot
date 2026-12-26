@@ -40,18 +40,14 @@ export default async function handler(sock, message, plugins) {
     const command = commandName.toLowerCase();
     const plugin = plugins.get(command);
 
-    if (!plugin) return;
+    if (typeof plugin !== 'function') return;
 
-    const context = {
-        sock,
-        message,
-        jid,
+    await plugin(message, {
+        conn: sock,
         args,
         command,
         prefix,
         config,
         pushName: message.pushName || 'Usuario',
-    };
-
-    await plugin.execute(context);
+    });
 }
