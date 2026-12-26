@@ -53,13 +53,12 @@ async function askMethod() {
 async function askPhoneNumber() {
     const rl = createInterface({ input: stdin, output: stdout });
     try {
-        const answer = (await rl.question('✐ Escribe tu número para vincular, ejemplo: 549XXXXXXXXXX\n» Número: ')).trim();
-        const number = answer.replace(/[^\d]/g, '');
-        if (!/^\d{8,15}$/.test(number)) {
+        while (true) {
+            const answer = (await rl.question('✐ Escribe tu número para vincular, ejemplo: 549XXXXXXXXXX\n» Número: ')).trim();
+            const number = answer.replace(/[^\d]/g, '');
+            if (/^\d{8,15}$/.test(number)) return number;
             console.log('《✧》Número inválido. Incluye el código de país y usa solo números.');
-            return askPhoneNumber();
         }
-        return number;
     } finally {
         rl.close();
     }
@@ -75,9 +74,7 @@ async function startBot() {
     const { state, saveCreds } = await useMultiFileAuthState(sessionPath);
     const plugins = await loadPlugins();
 
-    if (!state.creds.registered) {
-        selectedMethod = await askMethod();
-    }
+    if (!state.creds.registered) selectedMethod = await askMethod();
 
     const sock = makeWASocket({
         auth: state,
@@ -106,22 +103,23 @@ async function startBot() {
                 try {
                     requestedPhoneNumber = await askPhoneNumber();
                     console.log('');
-                    console.log('\\x1b[32m(⁠◠⁠ᴥ⁠◕⁠ʋ⁠) Vamos a vincular con el código clásico de 8 caracteres. Espera mientras lo solicitamos.\\x1b[0m');
+                    console.log('\x1b[32m(⁠◠⁠ᴥ⁠◕⁠ʋ⁠) Vamos a vincular con el código clásico de 8 caracteres. Espera mientras lo solicitamos.\x1b[0m');
                     console.log('');
-                    console.log('\\x1b[34m❏ Pasos para vincular:\\x1b[0m');
-                    console.log('\\x1b[34m《✧》Abre WhatsApp en tu teléfono.\\x1b[0m');
-                    console.log('\\x1b[34m» Ve a Ajustes o Configuración.\\x1b[0m');
-                    console.log('\\x1b[34m» Entra en Dispositivos vinculados.\\x1b[0m');
-                    console.log('\\x1b[34m» Pulsa Vincular un dispositivo.\\x1b[0m');
-                    console.log('\\x1b[34m» Selecciona Vincular con número de teléfono.\\x1b[0m');
-                    console.log('\\x1b[34m» Introduce el código y confirma.\\x1b[0m');
+                    console.log('\x1b[34m❏ Pasos para vincular:\x1b[0m');
+                    console.log('\x1b[34m《✧》Abre WhatsApp en tu teléfono.\x1b[0m');
+                    console.log('\x1b[34m» Ve a Ajustes o Configuración.\x1b[0m');
+                    console.log('\x1b[34m» Entra en Dispositivos vinculados.\x1b[0m');
+                    console.log('\x1b[34m» Pulsa Vincular un dispositivo.\x1b[0m');
+                    console.log('\x1b[34m» Selecciona Vincular con número de teléfono.\x1b[0m');
+                    console.log('\x1b[34m» Introduce el código y confirma.\x1b[0m');
                     console.log('');
-                    console.log('《✿》Cuando aparezca el código, introdúcelo en tu teléfono. Hazlo dentro de los próximos 60 segundos.');
-                    const code = await sock.requestPairingCode(phoneNumber);
+                    console.log('《✿》Tienes 60 segundos para introducir el código.');
+                    const code = await sock.requestPairingCode(requestedPhoneNumber);
                     console.log('');
                     console.log('╭──┈ Tu código es:');
                     console.log(`│ ✐ ${formatPairingCode(code)}`);
                     console.log('╰───────────────');
+                    console.log('');
                     pairingTimer = setTimeout(() => {
                         if (!state.creds.registered) {
                             console.log('《✧》El tiempo de vinculación terminó. Se solicitará un nuevo código.');
