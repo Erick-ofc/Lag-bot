@@ -72,6 +72,40 @@ function getMessageText(message) {
         || '';
 }
 
+async function notifyUnlocked(sock, message, unlocked, progress) {
+    if (!unlocked?.length) return;
+    const chatId = message.key.remoteJid;
+    const userJid = message.key.participant || chatId;
+    if (!chatId || !userJid) return;
+
+    const total = Object.keys(progress.logros || {}).length;
+    for (const achievement of unlocked) {
+        const text = [
+            `《✿》 Felicidades @${userJid.split('@')[0]}`,
+            `Ganaste el logro ⇝ *${achievement.nombre}*`,
+            `Ahora tienes ⇝ *${total} ${total === 1 ? 'logro' : 'logros'}*`,
+            '',
+            '『✿』 Puedes utilizar el botón de abajo para ver tus logros, o escribir .mislogros.',
+        ].join('\n');
+
+        try {
+            await sock.sendMessage(chatId, {
+                text,
+                mentions: [userJid],
+                footer: 'LAG BOT · Sistema de logros',
+                buttons: [{ text: 'Ver mis logros', id: '.mislogros' }],
+            }, { quoted: message });
+        } catch (error) {
+            console.error('[LAG BOT] No se pudo enviar la felicitación del logro:', error);
+            try {
+                await sock.sendMessage(chatId, { text, mentions: [userJid] }, { quoted: message });
+            } catch (fallbackError) {
+                console.error('[LAG BOT] Tampoco se pudo enviar el aviso simple:', fallbackError);
+            }
+        }
+    }
+}
+
 export default async function handler(sock, message, plugins) {
     if (!message?.message || message.key?.fromMe) return;
 
@@ -92,15 +126,23 @@ export default async function handler(sock, message, plugins) {
                 const [commandName, ...rest] = input.split(/\s+/);
                 command = commandName.toLowerCase();
                 args = rest;
+
+                if (command === 'mis' && args[0]?.toLowerCase() === 'logros') {
+                    command = 'mislogros';
+                    args = args.slice(1);
+                }
                 plugin = plugins.get(command) || null;
             }
         }
     }
 
     try {
-        await recordActivity(message, plugin ? command : null);
+        const activity = await recordActivity(message, plugin ? command : null);
+        if (activity?.unlocked?.length) {
+            await notifyUnlocked(sock, message, activity.unlocked, activity.progress);
+        }
     } catch (error) {
-        console.error('[LAG BOT] No se pudo guardar la actividad/logros:', error);
+        console.error('[LAG BOT] No se pudo guardar la actividad/notificar logros:', error);
     }
 
     if (typeof plugin !== 'function') return;
