@@ -15,7 +15,8 @@ import loadPlugins from '../lib/pluginLoader.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-const sessionPath = join(__dirname, '..', 'storage', 'sesiones');
+const sessionsRoot = join(__dirname, '..', 'storage', 'sesiones');
+const principalSessionPath = join(sessionsRoot, 'principal', 'auth');
 const logger = pino({ level: 'silent' });
 
 let selectedMethod = null;
@@ -70,7 +71,7 @@ async function askPhoneNumber() {
     const rl = createInterface({ input: stdin, output: stdout });
     try {
         while (true) {
-            const answer = (await rl.question('ദ്ദി（• ˕ •マ.ᐟ Escribe tu número para vincular, ejemplo: 549XXXXXXXXXX\n» Número: ')).trim();
+            const answer = (await rl.question('Escribe tu número con código de país: ')).trim();
             const number = answer.replace(/[^\d]/g, '');
             if (/^\d{8,15}$/.test(number)) return number;
             console.log('《✧》Número inválido. Incluye el código de país y usa solo números.');
@@ -86,8 +87,8 @@ function formatPairingCode(value) {
 }
 
 async function startBot() {
-    await mkdir(sessionPath, { recursive: true });
-    const { state, saveCreds } = await useMultiFileAuthState(sessionPath);
+    await mkdir(principalSessionPath, { recursive: true });
+    const { state, saveCreds } = await useMultiFileAuthState(principalSessionPath);
     const plugins = await loadPlugins();
 
     if (!state.creds.registered) selectedMethod = await askMethod();
@@ -119,26 +120,17 @@ async function startBot() {
                 try {
                     requestedPhoneNumber = await askPhoneNumber();
                     console.log('');
-                    console.log('\x1b[32m(⁠◠⁠ᴥ⁠◕⁠ʋ⁠) Vamos a vincular con el código clásico de 8 caracteres. Espera mientras lo solicitamos.\x1b[0m');
-                    console.log('');
-                    console.log('\x1b[34m❏ Pasos para vincular:\x1b[0m');
-                    console.log('\x1b[34m《✧》Abre WhatsApp en tu teléfono.\x1b[0m');
-                    console.log('\x1b[34m» Ve a Ajustes o Configuración.\x1b[0m');
-                    console.log('\x1b[34m» Entra en Dispositivos vinculados.\x1b[0m');
-                    console.log('\x1b[34m» Pulsa Vincular un dispositivo.\x1b[0m');
-                    console.log('\x1b[34m» Selecciona Vincular con número de teléfono.\x1b[0m');
-                    console.log('\x1b[34m» Introduce el código y confirma.\x1b[0m');
-                    console.log('');
-                    console.log('《✿》Tienes 60 segundos para introducir el código.');
+                    console.log('《✧》Solicitando código de vinculación...');
                     const code = await sock.requestPairingCode(requestedPhoneNumber);
                     console.log('');
                     console.log('╭──┈ Tu código es:');
-                    console.log(`│ ദ്ദി（• ˕ •マ.ᐟ ${formatPairingCode(code)}`);
+                    console.log(`│ ${formatPairingCode(code)}`);
                     console.log('╰───────────────');
                     console.log('');
+                    console.log('《✿》Tienes 60 segundos para introducir el código.');
                     pairingTimer = setTimeout(() => {
                         if (!state.creds.registered) {
-                            console.log('《✧》El tiempo de vinculación terminó. Se solicitará un nuevo código.');
+                            console.log('《✧》El tiempo de vinculación terminó.');
                             sock.end(new Error('Pairing code expired'));
                         }
                     }, 60_000);
@@ -154,7 +146,7 @@ async function startBot() {
             selectedMethod = null;
             const userNumber = requestedPhoneNumber || sock.user?.id?.split(':')[0]?.split('@')[0] || 'No disponible';
             console.log('');
-            console.log(`ദ്ദി（• ˕ •マ.ᐟ Vinculado al número: ${userNumber}`);
+            console.log(`Vinculado al número: ${userNumber}`);
             console.log(`《✿》${config.nombre} conectado correctamente.`);
             console.log('');
         }
@@ -170,7 +162,7 @@ async function startBot() {
                     startBot().catch(error => console.error('[LAG BOT] Error al reconectar:', error));
                 }, 1500);
             } else {
-                console.log('[LAG BOT] Sesión cerrada desde WhatsApp. Revisa la carpeta de sesión antes de volver a vincular.');
+                console.log('[LAG BOT] Sesión cerrada desde WhatsApp. Revisa storage/sesiones/principal/auth antes de volver a vincular.');
             }
         }
     });
