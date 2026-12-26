@@ -22,6 +22,22 @@ let selectedMethod = null;
 
 function showBanner() {
     const stats = getCommandStats();
+    const art = [
+        '        .-================================-.        ',
+        '      .+*#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#*+.      ',
+        '    :*#%%%%%%%@@@@@@@@@@@@@@@@@@@@%%%%%%%%#*:    ',
+        '   =#%%%%%@@@@@@%%%%%%%%%%%%%%%%@@@@@@%%%%%#=   ',
+        '  :#%%%@@@@@@@%%%%%%########%%%%%%@@@@@@@%%%#:  ',
+        '  +#%%@@@@@@%%%%################%%%%@@@@@@%%#+  ',
+        '  +#%%@@@@%%%%####################%%%%@@@@%%#+  ',
+        '  :#%%%@@@%%%%######################%%%%@@@%%%#: ',
+        '   =#%%%%%%%########################%%%%%%%#=   ',
+        '    :*#%%%%%%######################%%%%%%#*:    ',
+        '      .+*#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%#*+.      ',
+        '        `-================================-`        '
+    ];
+    console.log('');
+    for (const line of art) console.log(line);
     console.log('');
     console.log('© LOCOS Y ASOCIADOS - LAG SYSTEM');
     console.log('DESARROLLADO POR LOCOS STUDIOS 2026');
@@ -54,7 +70,7 @@ async function askPhoneNumber() {
     const rl = createInterface({ input: stdin, output: stdout });
     try {
         while (true) {
-            const answer = (await rl.question('✐ Escribe tu número para vincular, ejemplo: 549XXXXXXXXXX\n» Número: ')).trim();
+            const answer = (await rl.question('ദ്ദി（• ˕ •マ.ᐟ Escribe tu número para vincular, ejemplo: 549XXXXXXXXXX\n» Número: ')).trim();
             const number = answer.replace(/[^\d]/g, '');
             if (/^\d{8,15}$/.test(number)) return number;
             console.log('《✧》Número inválido. Incluye el código de país y usa solo números.');
@@ -117,7 +133,7 @@ async function startBot() {
                     const code = await sock.requestPairingCode(requestedPhoneNumber);
                     console.log('');
                     console.log('╭──┈ Tu código es:');
-                    console.log(`│ ✐ ${formatPairingCode(code)}`);
+                    console.log(`│ ദ്ദി（• ˕ •マ.ᐟ ${formatPairingCode(code)}`);
                     console.log('╰───────────────');
                     console.log('');
                     pairingTimer = setTimeout(() => {
@@ -138,7 +154,7 @@ async function startBot() {
             selectedMethod = null;
             const userNumber = requestedPhoneNumber || sock.user?.id?.split(':')[0]?.split('@')[0] || 'No disponible';
             console.log('');
-            console.log(`✐ Vinculado al número: ${userNumber}`);
+            console.log(`ദ്ദി（• ˕ •マ.ᐟ Vinculado al número: ${userNumber}`);
             console.log(`《✿》${config.nombre} conectado correctamente.`);
             console.log('');
         }
