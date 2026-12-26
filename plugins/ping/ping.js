@@ -1,15 +1,15 @@
-import { performance } from 'node:perf_hooks';
-
 export default {
     name: 'ping',
     aliases: [],
 
     async execute({ sock, jid, message }) {
-        const startedAt = performance.now();
-        const latency = Math.max(0, Math.round(performance.now() - startedAt));
+        const receivedAt = Number(message.messageTimestamp || 0) * 1000;
+        const latency = receivedAt > 0
+            ? Math.max(0, Date.now() - receivedAt)
+            : 0;
 
         await sock.sendMessage(jid, {
-            text: `Pong!\nLatencia de procesamiento: ${latency} ms`,
+            text: `Pong!\nLatencia aproximada: ${latency} ms`,
         }, { quoted: message });
     },
 };
