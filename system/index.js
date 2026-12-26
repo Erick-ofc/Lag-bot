@@ -37,7 +37,7 @@ async function selectPairing() {
         if (answer === '1') return { mode: 'qr' };
         if (answer === '2') {
             const phoneNumber = (await ask('Número con código de país (solo números): ')).replace(/\D/g, '');
-            if (/^\\d{8,15}$/.test(phoneNumber)) return { mode: 'code', phoneNumber };
+            if (/^\d{8,15}$/.test(phoneNumber)) return { mode: 'code', phoneNumber };
             console.log('《✧》Número no válido. Inténtalo otra vez.');
         } else console.log('《✧》Elige 1 o 2.');
     }
