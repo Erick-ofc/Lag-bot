@@ -13,7 +13,8 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "^6.7.18",
-    "pino": "^9.6.0"
+    "baileys": "github:russellxz/ultra-baileys",
+    "pino": "^9.6.0",
+    "qrcode-terminal": "^0.12.0"
   }
 }
