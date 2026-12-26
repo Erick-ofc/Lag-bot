@@ -13,7 +13,7 @@ const handler = async (msg, { conn, args }) => {
             description: `${catalog.filter(item => item.categoria === category.id).length} logros`,
             rowId: `.logros ${category.id}`
         }));
-        const text = '🏆 *CENTRO DE LOGROS LAG BOT*\\nExplora los 300 logros disponibles. Elige una categoría:';
+        const text = '🏆 *CENTRO DE LOGROS LAG BOT*\nExplora los 300 logros disponibles. Elige una categoría:';
         if (chatId.endsWith('@s.whatsapp.net')) {
             return conn.sendMessage(chatId, {
                 text,
@@ -24,7 +24,7 @@ const handler = async (msg, { conn, args }) => {
             }, { quoted: msg });
         }
         return conn.sendMessage(chatId, {
-            text: text + '\\n\\n' + categorias.map(c => `• ${c.nombre} — .logros ${c.id}`).join('\\n')
+            text: text + '\n\n' + categorias.map(c => `• ${c.nombre} — .logros ${c.id}`).join('\n')
         }, { quoted: msg });
     }
 
@@ -41,11 +41,11 @@ const handler = async (msg, { conn, args }) => {
     const current = Math.min(page, pages);
     const slice = list.slice((current - 1) * perPage, current * perPage);
     const body = slice.map((item, index) =>
-        `${(current - 1) * perPage + index + 1}. *${item.nombre}*\\n   ${item.descripcion}`
-    ).join('\\n\\n');
+        `${(current - 1) * perPage + index + 1}. *${item.nombre}*\n   ${item.descripcion}`
+    ).join('\n\n');
 
     return conn.sendMessage(chatId, {
-        text: `🏆 *${category.nombre}*\\nPágina ${current}/${pages} · ${list.length} logros\\n\\n${body}\\n\\nSiguiente: .logros ${category.id} ${Math.min(current + 1, pages)}`
+        text: `🏆 *${category.nombre}*\nPágina ${current}/${pages} · ${list.length} logros\n\n${body}\n\nSiguiente: .logros ${category.id} ${Math.min(current + 1, pages)}`
     }, { quoted: msg });
 };
 
