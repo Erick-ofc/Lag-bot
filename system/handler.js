@@ -1,6 +1,12 @@
 import config from '../config.js';
 import { recordActivity } from '../lib/achievementSystem.js';
 
+const commandStats = { success: 0, errors: 0 };
+
+export function getCommandStats() {
+    return { ...commandStats };
+}
+
 function unwrapMessage(message = {}) {
     let content = message;
     while (content?.ephemeralMessage || content?.viewOnceMessage || content?.viewOnceMessageV2) {
@@ -70,12 +76,18 @@ export default async function handler(sock, message, plugins) {
 
     if (typeof plugin !== 'function') return;
 
-    await plugin(message, {
-        conn: sock,
-        args,
-        command,
-        prefix,
-        config,
-        pushName: message.pushName || 'Usuario',
-    });
+    try {
+        await plugin(message, {
+            conn: sock,
+            args,
+            command,
+            prefix,
+            config,
+            pushName: message.pushName || 'Usuario',
+        });
+        commandStats.success += 1;
+    } catch (error) {
+        commandStats.errors += 1;
+        console.error(`[LAG BOT] Error en el comando ${command}:`, error);
+    }
 }
