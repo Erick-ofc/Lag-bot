@@ -15,6 +15,7 @@ function unwrapMessage(message = {}) {
 function getMessageText(message) {
     const content = unwrapMessage(message.message);
     if (!content) return '';
+
     const interactive = content.interactiveResponseMessage?.nativeFlowResponseMessage;
     let interactiveId = '';
     if (interactive?.paramsJson) {
@@ -23,6 +24,7 @@ function getMessageText(message) {
             interactiveId = params.id || params.row_id || '';
         } catch {}
     }
+
     return content.conversation
         || content.extendedTextMessage?.text
         || content.imageMessage?.caption
@@ -38,8 +40,8 @@ function getMessageText(message) {
 export default async function handler(sock, message, plugins) {
     if (!message?.message || message.key?.fromMe) return;
 
-    const jid = message.key.remoteJid;
-    if (!jid || jid === 'status@broadcast' || jid.endsWith('@broadcast')) return;
+    const chatId = message.key.remoteJid;
+    if (!chatId || chatId === 'status@broadcast' || chatId.endsWith('@broadcast')) return;
 
     const text = getMessageText(message).trim();
     let command = null;
@@ -52,7 +54,7 @@ export default async function handler(sock, message, plugins) {
         if (prefix) {
             const input = text.slice(prefix.length).trim();
             if (input) {
-                const [commandName, ...rest] = input.split(/\\s+/);
+                const [commandName, ...rest] = input.split(/\s+/);
                 command = commandName.toLowerCase();
                 args = rest;
                 plugin = plugins.get(command) || null;
