@@ -1,1 +1,2416 @@
-
+{
+  "version": 1,
+  "total": 300,
+  "logros": [
+    {
+      "id": "mensajes_0001",
+      "nombre": "Hola, mundo 1",
+      "descripcion": "Envía 1 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 1
+    },
+    {
+      "id": "mensajes_0002",
+      "nombre": "Ya empezamos 2",
+      "descripcion": "Envía 2 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 2
+    },
+    {
+      "id": "mensajes_0003",
+      "nombre": "Conversador 3",
+      "descripcion": "Envía 3 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 3
+    },
+    {
+      "id": "mensajes_0004",
+      "nombre": "Voz conocida 4",
+      "descripcion": "Envía 4 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 4
+    },
+    {
+      "id": "mensajes_0005",
+      "nombre": "Presencia constante 5",
+      "descripcion": "Envía 5 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 5
+    },
+    {
+      "id": "mensajes_0006",
+      "nombre": "Hola, mundo 6",
+      "descripcion": "Envía 6 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 6
+    },
+    {
+      "id": "mensajes_0007",
+      "nombre": "Ya empezamos 7",
+      "descripcion": "Envía 7 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 7
+    },
+    {
+      "id": "mensajes_0008",
+      "nombre": "Conversador 8",
+      "descripcion": "Envía 8 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 8
+    },
+    {
+      "id": "mensajes_0009",
+      "nombre": "Voz conocida 9",
+      "descripcion": "Envía 9 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 9
+    },
+    {
+      "id": "mensajes_0010",
+      "nombre": "Presencia constante 10",
+      "descripcion": "Envía 10 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 10
+    },
+    {
+      "id": "mensajes_0011",
+      "nombre": "Hola, mundo 11",
+      "descripcion": "Envía 11 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 11
+    },
+    {
+      "id": "mensajes_0012",
+      "nombre": "Ya empezamos 12",
+      "descripcion": "Envía 12 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 12
+    },
+    {
+      "id": "mensajes_0013",
+      "nombre": "Conversador 13",
+      "descripcion": "Envía 13 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 13
+    },
+    {
+      "id": "mensajes_0014",
+      "nombre": "Voz conocida 14",
+      "descripcion": "Envía 14 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 14
+    },
+    {
+      "id": "mensajes_0015",
+      "nombre": "Presencia constante 15",
+      "descripcion": "Envía 15 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 15
+    },
+    {
+      "id": "mensajes_0016",
+      "nombre": "Hola, mundo 16",
+      "descripcion": "Envía 16 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 16
+    },
+    {
+      "id": "mensajes_0017",
+      "nombre": "Ya empezamos 17",
+      "descripcion": "Envía 17 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 17
+    },
+    {
+      "id": "mensajes_0018",
+      "nombre": "Conversador 18",
+      "descripcion": "Envía 18 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 18
+    },
+    {
+      "id": "mensajes_0019",
+      "nombre": "Voz conocida 19",
+      "descripcion": "Envía 19 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 19
+    },
+    {
+      "id": "mensajes_0020",
+      "nombre": "Presencia constante 20",
+      "descripcion": "Envía 20 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 20
+    },
+    {
+      "id": "mensajes_0024",
+      "nombre": "Hola, mundo 21",
+      "descripcion": "Envía 24 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 24
+    },
+    {
+      "id": "mensajes_0030",
+      "nombre": "Ya empezamos 22",
+      "descripcion": "Envía 30 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 30
+    },
+    {
+      "id": "mensajes_0036",
+      "nombre": "Conversador 23",
+      "descripcion": "Envía 36 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 36
+    },
+    {
+      "id": "mensajes_0044",
+      "nombre": "Voz conocida 24",
+      "descripcion": "Envía 44 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 44
+    },
+    {
+      "id": "mensajes_0054",
+      "nombre": "Presencia constante 25",
+      "descripcion": "Envía 54 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 54
+    },
+    {
+      "id": "mensajes_0066",
+      "nombre": "Hola, mundo 26",
+      "descripcion": "Envía 66 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 66
+    },
+    {
+      "id": "mensajes_0080",
+      "nombre": "Ya empezamos 27",
+      "descripcion": "Envía 80 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 80
+    },
+    {
+      "id": "mensajes_0098",
+      "nombre": "Conversador 28",
+      "descripcion": "Envía 98 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 98
+    },
+    {
+      "id": "mensajes_0120",
+      "nombre": "Voz conocida 29",
+      "descripcion": "Envía 120 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 120
+    },
+    {
+      "id": "mensajes_0146",
+      "nombre": "Presencia constante 30",
+      "descripcion": "Envía 146 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 146
+    },
+    {
+      "id": "mensajes_0178",
+      "nombre": "Hola, mundo 31",
+      "descripcion": "Envía 178 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 178
+    },
+    {
+      "id": "mensajes_0217",
+      "nombre": "Ya empezamos 32",
+      "descripcion": "Envía 217 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 217
+    },
+    {
+      "id": "mensajes_0265",
+      "nombre": "Conversador 33",
+      "descripcion": "Envía 265 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 265
+    },
+    {
+      "id": "mensajes_0324",
+      "nombre": "Voz conocida 34",
+      "descripcion": "Envía 324 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 324
+    },
+    {
+      "id": "mensajes_0395",
+      "nombre": "Presencia constante 35",
+      "descripcion": "Envía 395 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 395
+    },
+    {
+      "id": "mensajes_0482",
+      "nombre": "Hola, mundo 36",
+      "descripcion": "Envía 482 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 482
+    },
+    {
+      "id": "mensajes_0588",
+      "nombre": "Ya empezamos 37",
+      "descripcion": "Envía 588 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 588
+    },
+    {
+      "id": "mensajes_0717",
+      "nombre": "Conversador 38",
+      "descripcion": "Envía 717 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 717
+    },
+    {
+      "id": "mensajes_0875",
+      "nombre": "Voz conocida 39",
+      "descripcion": "Envía 875 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 875
+    },
+    {
+      "id": "mensajes_1067",
+      "nombre": "Presencia constante 40",
+      "descripcion": "Envía 1067 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 1067
+    },
+    {
+      "id": "mensajes_1302",
+      "nombre": "Hola, mundo 41",
+      "descripcion": "Envía 1302 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 1302
+    },
+    {
+      "id": "mensajes_1588",
+      "nombre": "Ya empezamos 42",
+      "descripcion": "Envía 1588 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 1588
+    },
+    {
+      "id": "mensajes_1938",
+      "nombre": "Conversador 43",
+      "descripcion": "Envía 1938 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 1938
+    },
+    {
+      "id": "mensajes_2364",
+      "nombre": "Voz conocida 44",
+      "descripcion": "Envía 2364 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 2364
+    },
+    {
+      "id": "mensajes_2884",
+      "nombre": "Presencia constante 45",
+      "descripcion": "Envía 2884 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 2884
+    },
+    {
+      "id": "mensajes_3519",
+      "nombre": "Hola, mundo 46",
+      "descripcion": "Envía 3519 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 3519
+    },
+    {
+      "id": "mensajes_4293",
+      "nombre": "Ya empezamos 47",
+      "descripcion": "Envía 4293 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 4293
+    },
+    {
+      "id": "mensajes_5237",
+      "nombre": "Conversador 48",
+      "descripcion": "Envía 5237 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 5237
+    },
+    {
+      "id": "mensajes_6389",
+      "nombre": "Voz conocida 49",
+      "descripcion": "Envía 6389 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 6389
+    },
+    {
+      "id": "mensajes_7795",
+      "nombre": "Presencia constante 50",
+      "descripcion": "Envía 7795 mensajes.",
+      "categoria": "mensajes",
+      "tipo": "mensajes",
+      "objetivo": 7795
+    },
+    {
+      "id": "comandos_0001",
+      "nombre": "Primer comando 1",
+      "descripcion": "Utiliza 1 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1
+    },
+    {
+      "id": "comandos_0002",
+      "nombre": "Manos a la obra 2",
+      "descripcion": "Utiliza 2 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2
+    },
+    {
+      "id": "comandos_0003",
+      "nombre": "Comandante 3",
+      "descripcion": "Utiliza 3 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3
+    },
+    {
+      "id": "comandos_0004",
+      "nombre": "Maestro de comandos 4",
+      "descripcion": "Utiliza 4 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4
+    },
+    {
+      "id": "comandos_0005",
+      "nombre": "Leyenda del sistema 5",
+      "descripcion": "Utiliza 5 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5
+    },
+    {
+      "id": "comandos_0006",
+      "nombre": "Primer comando 6",
+      "descripcion": "Utiliza 6 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 6
+    },
+    {
+      "id": "comandos_0007",
+      "nombre": "Manos a la obra 7",
+      "descripcion": "Utiliza 7 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 7
+    },
+    {
+      "id": "comandos_0008",
+      "nombre": "Comandante 8",
+      "descripcion": "Utiliza 8 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 8
+    },
+    {
+      "id": "comandos_0009",
+      "nombre": "Maestro de comandos 9",
+      "descripcion": "Utiliza 9 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 9
+    },
+    {
+      "id": "comandos_0010",
+      "nombre": "Leyenda del sistema 10",
+      "descripcion": "Utiliza 10 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 10
+    },
+    {
+      "id": "comandos_0011",
+      "nombre": "Primer comando 11",
+      "descripcion": "Utiliza 11 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 11
+    },
+    {
+      "id": "comandos_0012",
+      "nombre": "Manos a la obra 12",
+      "descripcion": "Utiliza 12 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 12
+    },
+    {
+      "id": "comandos_0013",
+      "nombre": "Comandante 13",
+      "descripcion": "Utiliza 13 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 13
+    },
+    {
+      "id": "comandos_0014",
+      "nombre": "Maestro de comandos 14",
+      "descripcion": "Utiliza 14 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 14
+    },
+    {
+      "id": "comandos_0015",
+      "nombre": "Leyenda del sistema 15",
+      "descripcion": "Utiliza 15 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 15
+    },
+    {
+      "id": "comandos_0016",
+      "nombre": "Primer comando 16",
+      "descripcion": "Utiliza 16 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 16
+    },
+    {
+      "id": "comandos_0017",
+      "nombre": "Manos a la obra 17",
+      "descripcion": "Utiliza 17 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 17
+    },
+    {
+      "id": "comandos_0018",
+      "nombre": "Comandante 18",
+      "descripcion": "Utiliza 18 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 18
+    },
+    {
+      "id": "comandos_0019",
+      "nombre": "Maestro de comandos 19",
+      "descripcion": "Utiliza 19 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 19
+    },
+    {
+      "id": "comandos_0020",
+      "nombre": "Leyenda del sistema 20",
+      "descripcion": "Utiliza 20 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 20
+    },
+    {
+      "id": "comandos_0024",
+      "nombre": "Primer comando 21",
+      "descripcion": "Utiliza 24 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 24
+    },
+    {
+      "id": "comandos_0029",
+      "nombre": "Manos a la obra 22",
+      "descripcion": "Utiliza 29 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 29
+    },
+    {
+      "id": "comandos_0035",
+      "nombre": "Comandante 23",
+      "descripcion": "Utiliza 35 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 35
+    },
+    {
+      "id": "comandos_0041",
+      "nombre": "Maestro de comandos 24",
+      "descripcion": "Utiliza 41 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 41
+    },
+    {
+      "id": "comandos_0050",
+      "nombre": "Leyenda del sistema 25",
+      "descripcion": "Utiliza 50 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 50
+    },
+    {
+      "id": "comandos_0060",
+      "nombre": "Primer comando 26",
+      "descripcion": "Utiliza 60 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 60
+    },
+    {
+      "id": "comandos_0072",
+      "nombre": "Manos a la obra 27",
+      "descripcion": "Utiliza 72 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 72
+    },
+    {
+      "id": "comandos_0086",
+      "nombre": "Comandante 28",
+      "descripcion": "Utiliza 86 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 86
+    },
+    {
+      "id": "comandos_0103",
+      "nombre": "Maestro de comandos 29",
+      "descripcion": "Utiliza 103 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 103
+    },
+    {
+      "id": "comandos_0124",
+      "nombre": "Leyenda del sistema 30",
+      "descripcion": "Utiliza 124 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 124
+    },
+    {
+      "id": "comandos_0149",
+      "nombre": "Primer comando 31",
+      "descripcion": "Utiliza 149 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 149
+    },
+    {
+      "id": "comandos_0178",
+      "nombre": "Manos a la obra 32",
+      "descripcion": "Utiliza 178 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 178
+    },
+    {
+      "id": "comandos_0214",
+      "nombre": "Comandante 33",
+      "descripcion": "Utiliza 214 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 214
+    },
+    {
+      "id": "comandos_0257",
+      "nombre": "Maestro de comandos 34",
+      "descripcion": "Utiliza 257 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 257
+    },
+    {
+      "id": "comandos_0308",
+      "nombre": "Leyenda del sistema 35",
+      "descripcion": "Utiliza 308 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 308
+    },
+    {
+      "id": "comandos_0370",
+      "nombre": "Primer comando 36",
+      "descripcion": "Utiliza 370 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 370
+    },
+    {
+      "id": "comandos_0444",
+      "nombre": "Manos a la obra 37",
+      "descripcion": "Utiliza 444 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 444
+    },
+    {
+      "id": "comandos_0532",
+      "nombre": "Comandante 38",
+      "descripcion": "Utiliza 532 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 532
+    },
+    {
+      "id": "comandos_0639",
+      "nombre": "Maestro de comandos 39",
+      "descripcion": "Utiliza 639 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 639
+    },
+    {
+      "id": "comandos_0767",
+      "nombre": "Leyenda del sistema 40",
+      "descripcion": "Utiliza 767 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 767
+    },
+    {
+      "id": "comandos_0920",
+      "nombre": "Primer comando 41",
+      "descripcion": "Utiliza 920 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 920
+    },
+    {
+      "id": "comandos_1104",
+      "nombre": "Manos a la obra 42",
+      "descripcion": "Utiliza 1104 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1104
+    },
+    {
+      "id": "comandos_1325",
+      "nombre": "Comandante 43",
+      "descripcion": "Utiliza 1325 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1325
+    },
+    {
+      "id": "comandos_1590",
+      "nombre": "Maestro de comandos 44",
+      "descripcion": "Utiliza 1590 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1590
+    },
+    {
+      "id": "comandos_1908",
+      "nombre": "Leyenda del sistema 45",
+      "descripcion": "Utiliza 1908 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1908
+    },
+    {
+      "id": "comandos_2290",
+      "nombre": "Primer comando 46",
+      "descripcion": "Utiliza 2290 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2290
+    },
+    {
+      "id": "comandos_2747",
+      "nombre": "Manos a la obra 47",
+      "descripcion": "Utiliza 2747 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2747
+    },
+    {
+      "id": "comandos_3297",
+      "nombre": "Comandante 48",
+      "descripcion": "Utiliza 3297 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3297
+    },
+    {
+      "id": "comandos_3956",
+      "nombre": "Maestro de comandos 49",
+      "descripcion": "Utiliza 3956 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3956
+    },
+    {
+      "id": "comandos_4748",
+      "nombre": "Leyenda del sistema 50",
+      "descripcion": "Utiliza 4748 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4748
+    },
+    {
+      "id": "nivel_0002",
+      "nombre": "Nivel 2",
+      "descripcion": "Alcanza el nivel 2.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 2
+    },
+    {
+      "id": "nivel_0003",
+      "nombre": "Nivel 3",
+      "descripcion": "Alcanza el nivel 3.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3
+    },
+    {
+      "id": "nivel_0004",
+      "nombre": "Nivel 4",
+      "descripcion": "Alcanza el nivel 4.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 4
+    },
+    {
+      "id": "nivel_0005",
+      "nombre": "Nivel 5",
+      "descripcion": "Alcanza el nivel 5.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 5
+    },
+    {
+      "id": "nivel_0006",
+      "nombre": "Nivel 6",
+      "descripcion": "Alcanza el nivel 6.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 6
+    },
+    {
+      "id": "nivel_0007",
+      "nombre": "Nivel 7",
+      "descripcion": "Alcanza el nivel 7.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 7
+    },
+    {
+      "id": "nivel_0008",
+      "nombre": "Nivel 8",
+      "descripcion": "Alcanza el nivel 8.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 8
+    },
+    {
+      "id": "nivel_0009",
+      "nombre": "Nivel 9",
+      "descripcion": "Alcanza el nivel 9.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 9
+    },
+    {
+      "id": "nivel_0010",
+      "nombre": "Nivel 10",
+      "descripcion": "Alcanza el nivel 10.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 10
+    },
+    {
+      "id": "nivel_0011",
+      "nombre": "Nivel 11",
+      "descripcion": "Alcanza el nivel 11.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 11
+    },
+    {
+      "id": "nivel_0012",
+      "nombre": "Nivel 12",
+      "descripcion": "Alcanza el nivel 12.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 12
+    },
+    {
+      "id": "nivel_0013",
+      "nombre": "Nivel 13",
+      "descripcion": "Alcanza el nivel 13.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 13
+    },
+    {
+      "id": "nivel_0014",
+      "nombre": "Nivel 14",
+      "descripcion": "Alcanza el nivel 14.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 14
+    },
+    {
+      "id": "nivel_0015",
+      "nombre": "Nivel 15",
+      "descripcion": "Alcanza el nivel 15.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 15
+    },
+    {
+      "id": "nivel_0016",
+      "nombre": "Nivel 16",
+      "descripcion": "Alcanza el nivel 16.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 16
+    },
+    {
+      "id": "nivel_0017",
+      "nombre": "Nivel 17",
+      "descripcion": "Alcanza el nivel 17.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 17
+    },
+    {
+      "id": "nivel_0018",
+      "nombre": "Nivel 18",
+      "descripcion": "Alcanza el nivel 18.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 18
+    },
+    {
+      "id": "nivel_0019",
+      "nombre": "Nivel 19",
+      "descripcion": "Alcanza el nivel 19.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 19
+    },
+    {
+      "id": "nivel_0020",
+      "nombre": "Nivel 20",
+      "descripcion": "Alcanza el nivel 20.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 20
+    },
+    {
+      "id": "nivel_0021",
+      "nombre": "Nivel 21",
+      "descripcion": "Alcanza el nivel 21.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 21
+    },
+    {
+      "id": "nivel_0022",
+      "nombre": "Nivel 22",
+      "descripcion": "Alcanza el nivel 22.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 22
+    },
+    {
+      "id": "nivel_0023",
+      "nombre": "Nivel 23",
+      "descripcion": "Alcanza el nivel 23.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 23
+    },
+    {
+      "id": "nivel_0024",
+      "nombre": "Nivel 24",
+      "descripcion": "Alcanza el nivel 24.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 24
+    },
+    {
+      "id": "nivel_0025",
+      "nombre": "Nivel 25",
+      "descripcion": "Alcanza el nivel 25.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 25
+    },
+    {
+      "id": "nivel_0026",
+      "nombre": "Nivel 26",
+      "descripcion": "Alcanza el nivel 26.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 26
+    },
+    {
+      "id": "nivel_0027",
+      "nombre": "Nivel 27",
+      "descripcion": "Alcanza el nivel 27.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 27
+    },
+    {
+      "id": "nivel_0028",
+      "nombre": "Nivel 28",
+      "descripcion": "Alcanza el nivel 28.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 28
+    },
+    {
+      "id": "nivel_0029",
+      "nombre": "Nivel 29",
+      "descripcion": "Alcanza el nivel 29.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 29
+    },
+    {
+      "id": "nivel_0030",
+      "nombre": "Nivel 30",
+      "descripcion": "Alcanza el nivel 30.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 30
+    },
+    {
+      "id": "nivel_0031",
+      "nombre": "Nivel 31",
+      "descripcion": "Alcanza el nivel 31.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 31
+    },
+    {
+      "id": "nivel_0032",
+      "nombre": "Nivel 32",
+      "descripcion": "Alcanza el nivel 32.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 32
+    },
+    {
+      "id": "nivel_0033",
+      "nombre": "Nivel 33",
+      "descripcion": "Alcanza el nivel 33.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 33
+    },
+    {
+      "id": "nivel_0034",
+      "nombre": "Nivel 34",
+      "descripcion": "Alcanza el nivel 34.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 34
+    },
+    {
+      "id": "nivel_0035",
+      "nombre": "Nivel 35",
+      "descripcion": "Alcanza el nivel 35.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 35
+    },
+    {
+      "id": "nivel_0036",
+      "nombre": "Nivel 36",
+      "descripcion": "Alcanza el nivel 36.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 36
+    },
+    {
+      "id": "nivel_0037",
+      "nombre": "Nivel 37",
+      "descripcion": "Alcanza el nivel 37.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 37
+    },
+    {
+      "id": "nivel_0038",
+      "nombre": "Nivel 38",
+      "descripcion": "Alcanza el nivel 38.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 38
+    },
+    {
+      "id": "nivel_0039",
+      "nombre": "Nivel 39",
+      "descripcion": "Alcanza el nivel 39.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 39
+    },
+    {
+      "id": "nivel_0040",
+      "nombre": "Nivel 40",
+      "descripcion": "Alcanza el nivel 40.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 40
+    },
+    {
+      "id": "nivel_0041",
+      "nombre": "Nivel 41",
+      "descripcion": "Alcanza el nivel 41.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 41
+    },
+    {
+      "id": "dias_0001",
+      "nombre": "De visita 1",
+      "descripcion": "Mantén actividad en 1 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 1
+    },
+    {
+      "id": "dias_0002",
+      "nombre": "Volviendo 2",
+      "descripcion": "Mantén actividad en 2 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 2
+    },
+    {
+      "id": "dias_0003",
+      "nombre": "Habitual 3",
+      "descripcion": "Mantén actividad en 3 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 3
+    },
+    {
+      "id": "dias_0004",
+      "nombre": "Siempre presente 4",
+      "descripcion": "Mantén actividad en 4 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 4
+    },
+    {
+      "id": "dias_0005",
+      "nombre": "Parte de la casa 5",
+      "descripcion": "Mantén actividad en 5 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 5
+    },
+    {
+      "id": "dias_0006",
+      "nombre": "De visita 6",
+      "descripcion": "Mantén actividad en 6 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 6
+    },
+    {
+      "id": "dias_0007",
+      "nombre": "Volviendo 7",
+      "descripcion": "Mantén actividad en 7 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 7
+    },
+    {
+      "id": "dias_0008",
+      "nombre": "Habitual 8",
+      "descripcion": "Mantén actividad en 8 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 8
+    },
+    {
+      "id": "dias_0009",
+      "nombre": "Siempre presente 9",
+      "descripcion": "Mantén actividad en 9 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 9
+    },
+    {
+      "id": "dias_0010",
+      "nombre": "Parte de la casa 10",
+      "descripcion": "Mantén actividad en 10 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 10
+    },
+    {
+      "id": "dias_0011",
+      "nombre": "De visita 11",
+      "descripcion": "Mantén actividad en 11 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 11
+    },
+    {
+      "id": "dias_0012",
+      "nombre": "Volviendo 12",
+      "descripcion": "Mantén actividad en 12 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 12
+    },
+    {
+      "id": "dias_0013",
+      "nombre": "Habitual 13",
+      "descripcion": "Mantén actividad en 13 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 13
+    },
+    {
+      "id": "dias_0014",
+      "nombre": "Siempre presente 14",
+      "descripcion": "Mantén actividad en 14 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 14
+    },
+    {
+      "id": "dias_0015",
+      "nombre": "Parte de la casa 15",
+      "descripcion": "Mantén actividad en 15 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 15
+    },
+    {
+      "id": "dias_0016",
+      "nombre": "De visita 16",
+      "descripcion": "Mantén actividad en 16 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 16
+    },
+    {
+      "id": "dias_0017",
+      "nombre": "Volviendo 17",
+      "descripcion": "Mantén actividad en 17 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 17
+    },
+    {
+      "id": "dias_0018",
+      "nombre": "Habitual 18",
+      "descripcion": "Mantén actividad en 18 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 18
+    },
+    {
+      "id": "dias_0019",
+      "nombre": "Siempre presente 19",
+      "descripcion": "Mantén actividad en 19 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 19
+    },
+    {
+      "id": "dias_0020",
+      "nombre": "Parte de la casa 20",
+      "descripcion": "Mantén actividad en 20 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 20
+    },
+    {
+      "id": "dias_0021",
+      "nombre": "De visita 21",
+      "descripcion": "Mantén actividad en 21 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 21
+    },
+    {
+      "id": "dias_0022",
+      "nombre": "Volviendo 22",
+      "descripcion": "Mantén actividad en 22 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 22
+    },
+    {
+      "id": "dias_0023",
+      "nombre": "Habitual 23",
+      "descripcion": "Mantén actividad en 23 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 23
+    },
+    {
+      "id": "dias_0024",
+      "nombre": "Siempre presente 24",
+      "descripcion": "Mantén actividad en 24 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 24
+    },
+    {
+      "id": "dias_0025",
+      "nombre": "Parte de la casa 25",
+      "descripcion": "Mantén actividad en 25 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 25
+    },
+    {
+      "id": "dias_0026",
+      "nombre": "De visita 26",
+      "descripcion": "Mantén actividad en 26 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 26
+    },
+    {
+      "id": "dias_0027",
+      "nombre": "Volviendo 27",
+      "descripcion": "Mantén actividad en 27 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 27
+    },
+    {
+      "id": "dias_0028",
+      "nombre": "Habitual 28",
+      "descripcion": "Mantén actividad en 28 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 28
+    },
+    {
+      "id": "dias_0029",
+      "nombre": "Siempre presente 29",
+      "descripcion": "Mantén actividad en 29 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 29
+    },
+    {
+      "id": "dias_0030",
+      "nombre": "Parte de la casa 30",
+      "descripcion": "Mantén actividad en 30 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 30
+    },
+    {
+      "id": "dias_0031",
+      "nombre": "De visita 31",
+      "descripcion": "Mantén actividad en 31 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 31
+    },
+    {
+      "id": "dias_0032",
+      "nombre": "Volviendo 32",
+      "descripcion": "Mantén actividad en 32 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 32
+    },
+    {
+      "id": "dias_0033",
+      "nombre": "Habitual 33",
+      "descripcion": "Mantén actividad en 33 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 33
+    },
+    {
+      "id": "dias_0034",
+      "nombre": "Siempre presente 34",
+      "descripcion": "Mantén actividad en 34 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 34
+    },
+    {
+      "id": "dias_0035",
+      "nombre": "Parte de la casa 35",
+      "descripcion": "Mantén actividad en 35 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 35
+    },
+    {
+      "id": "dias_0036",
+      "nombre": "De visita 36",
+      "descripcion": "Mantén actividad en 36 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 36
+    },
+    {
+      "id": "dias_0037",
+      "nombre": "Volviendo 37",
+      "descripcion": "Mantén actividad en 37 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 37
+    },
+    {
+      "id": "dias_0038",
+      "nombre": "Habitual 38",
+      "descripcion": "Mantén actividad en 38 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 38
+    },
+    {
+      "id": "dias_0039",
+      "nombre": "Siempre presente 39",
+      "descripcion": "Mantén actividad en 39 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 39
+    },
+    {
+      "id": "dias_0040",
+      "nombre": "Parte de la casa 40",
+      "descripcion": "Mantén actividad en 40 días diferentes.",
+      "categoria": "actividad",
+      "tipo": "dias",
+      "objetivo": 40
+    },
+    {
+      "id": "grupos_0001",
+      "nombre": "En compañía 1",
+      "descripcion": "Participa en 1 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 1
+    },
+    {
+      "id": "grupos_0002",
+      "nombre": "Conociendo gente 2",
+      "descripcion": "Participa en 2 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 2
+    },
+    {
+      "id": "grupos_0003",
+      "nombre": "Conector 3",
+      "descripcion": "Participa en 3 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 3
+    },
+    {
+      "id": "grupos_0004",
+      "nombre": "Viajero de grupos 4",
+      "descripcion": "Participa en 4 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 4
+    },
+    {
+      "id": "grupos_0005",
+      "nombre": "Popular 5",
+      "descripcion": "Participa en 5 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 5
+    },
+    {
+      "id": "grupos_0006",
+      "nombre": "En compañía 6",
+      "descripcion": "Participa en 6 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 6
+    },
+    {
+      "id": "grupos_0007",
+      "nombre": "Conociendo gente 7",
+      "descripcion": "Participa en 7 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 7
+    },
+    {
+      "id": "grupos_0008",
+      "nombre": "Conector 8",
+      "descripcion": "Participa en 8 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 8
+    },
+    {
+      "id": "grupos_0009",
+      "nombre": "Viajero de grupos 9",
+      "descripcion": "Participa en 9 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 9
+    },
+    {
+      "id": "grupos_0010",
+      "nombre": "Popular 10",
+      "descripcion": "Participa en 10 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 10
+    },
+    {
+      "id": "grupos_0011",
+      "nombre": "En compañía 11",
+      "descripcion": "Participa en 11 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 11
+    },
+    {
+      "id": "grupos_0012",
+      "nombre": "Conociendo gente 12",
+      "descripcion": "Participa en 12 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 12
+    },
+    {
+      "id": "grupos_0013",
+      "nombre": "Conector 13",
+      "descripcion": "Participa en 13 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 13
+    },
+    {
+      "id": "grupos_0014",
+      "nombre": "Viajero de grupos 14",
+      "descripcion": "Participa en 14 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 14
+    },
+    {
+      "id": "grupos_0015",
+      "nombre": "Popular 15",
+      "descripcion": "Participa en 15 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 15
+    },
+    {
+      "id": "grupos_0016",
+      "nombre": "En compañía 16",
+      "descripcion": "Participa en 16 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 16
+    },
+    {
+      "id": "grupos_0017",
+      "nombre": "Conociendo gente 17",
+      "descripcion": "Participa en 17 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 17
+    },
+    {
+      "id": "grupos_0018",
+      "nombre": "Conector 18",
+      "descripcion": "Participa en 18 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 18
+    },
+    {
+      "id": "grupos_0019",
+      "nombre": "Viajero de grupos 19",
+      "descripcion": "Participa en 19 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 19
+    },
+    {
+      "id": "grupos_0020",
+      "nombre": "Popular 20",
+      "descripcion": "Participa en 20 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 20
+    },
+    {
+      "id": "grupos_0021",
+      "nombre": "En compañía 21",
+      "descripcion": "Participa en 21 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 21
+    },
+    {
+      "id": "grupos_0022",
+      "nombre": "Conociendo gente 22",
+      "descripcion": "Participa en 22 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 22
+    },
+    {
+      "id": "grupos_0023",
+      "nombre": "Conector 23",
+      "descripcion": "Participa en 23 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 23
+    },
+    {
+      "id": "grupos_0024",
+      "nombre": "Viajero de grupos 24",
+      "descripcion": "Participa en 24 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 24
+    },
+    {
+      "id": "grupos_0025",
+      "nombre": "Popular 25",
+      "descripcion": "Participa en 25 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 25
+    },
+    {
+      "id": "grupos_0026",
+      "nombre": "En compañía 26",
+      "descripcion": "Participa en 26 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 26
+    },
+    {
+      "id": "grupos_0027",
+      "nombre": "Conociendo gente 27",
+      "descripcion": "Participa en 27 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 27
+    },
+    {
+      "id": "grupos_0028",
+      "nombre": "Conector 28",
+      "descripcion": "Participa en 28 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 28
+    },
+    {
+      "id": "grupos_0029",
+      "nombre": "Viajero de grupos 29",
+      "descripcion": "Participa en 29 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 29
+    },
+    {
+      "id": "grupos_0030",
+      "nombre": "Popular 30",
+      "descripcion": "Participa en 30 grupos diferentes.",
+      "categoria": "comunidad",
+      "tipo": "grupos",
+      "objetivo": 30
+    },
+    {
+      "id": "variedad_0001",
+      "nombre": "Probando cosas 1",
+      "descripcion": "Utiliza 1 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 1
+    },
+    {
+      "id": "variedad_0002",
+      "nombre": "Curioso 2",
+      "descripcion": "Utiliza 2 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 2
+    },
+    {
+      "id": "variedad_0003",
+      "nombre": "Explorador 3",
+      "descripcion": "Utiliza 3 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 3
+    },
+    {
+      "id": "variedad_0004",
+      "nombre": "Multifunción 4",
+      "descripcion": "Utiliza 4 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 4
+    },
+    {
+      "id": "variedad_0005",
+      "nombre": "Experto 5",
+      "descripcion": "Utiliza 5 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 5
+    },
+    {
+      "id": "variedad_0006",
+      "nombre": "Probando cosas 6",
+      "descripcion": "Utiliza 6 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 6
+    },
+    {
+      "id": "variedad_0007",
+      "nombre": "Curioso 7",
+      "descripcion": "Utiliza 7 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 7
+    },
+    {
+      "id": "variedad_0008",
+      "nombre": "Explorador 8",
+      "descripcion": "Utiliza 8 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 8
+    },
+    {
+      "id": "variedad_0009",
+      "nombre": "Multifunción 9",
+      "descripcion": "Utiliza 9 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 9
+    },
+    {
+      "id": "variedad_0010",
+      "nombre": "Experto 10",
+      "descripcion": "Utiliza 10 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 10
+    },
+    {
+      "id": "variedad_0011",
+      "nombre": "Probando cosas 11",
+      "descripcion": "Utiliza 11 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 11
+    },
+    {
+      "id": "variedad_0012",
+      "nombre": "Curioso 12",
+      "descripcion": "Utiliza 12 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 12
+    },
+    {
+      "id": "variedad_0013",
+      "nombre": "Explorador 13",
+      "descripcion": "Utiliza 13 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 13
+    },
+    {
+      "id": "variedad_0014",
+      "nombre": "Multifunción 14",
+      "descripcion": "Utiliza 14 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 14
+    },
+    {
+      "id": "variedad_0015",
+      "nombre": "Experto 15",
+      "descripcion": "Utiliza 15 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 15
+    },
+    {
+      "id": "variedad_0016",
+      "nombre": "Probando cosas 16",
+      "descripcion": "Utiliza 16 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 16
+    },
+    {
+      "id": "variedad_0017",
+      "nombre": "Curioso 17",
+      "descripcion": "Utiliza 17 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 17
+    },
+    {
+      "id": "variedad_0018",
+      "nombre": "Explorador 18",
+      "descripcion": "Utiliza 18 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 18
+    },
+    {
+      "id": "variedad_0019",
+      "nombre": "Multifunción 19",
+      "descripcion": "Utiliza 19 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 19
+    },
+    {
+      "id": "variedad_0020",
+      "nombre": "Experto 20",
+      "descripcion": "Utiliza 20 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 20
+    },
+    {
+      "id": "variedad_0021",
+      "nombre": "Probando cosas 21",
+      "descripcion": "Utiliza 21 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 21
+    },
+    {
+      "id": "variedad_0022",
+      "nombre": "Curioso 22",
+      "descripcion": "Utiliza 22 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 22
+    },
+    {
+      "id": "variedad_0023",
+      "nombre": "Explorador 23",
+      "descripcion": "Utiliza 23 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 23
+    },
+    {
+      "id": "variedad_0024",
+      "nombre": "Multifunción 24",
+      "descripcion": "Utiliza 24 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 24
+    },
+    {
+      "id": "variedad_0025",
+      "nombre": "Experto 25",
+      "descripcion": "Utiliza 25 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 25
+    },
+    {
+      "id": "variedad_0026",
+      "nombre": "Probando cosas 26",
+      "descripcion": "Utiliza 26 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 26
+    },
+    {
+      "id": "variedad_0027",
+      "nombre": "Curioso 27",
+      "descripcion": "Utiliza 27 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 27
+    },
+    {
+      "id": "variedad_0028",
+      "nombre": "Explorador 28",
+      "descripcion": "Utiliza 28 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 28
+    },
+    {
+      "id": "variedad_0029",
+      "nombre": "Multifunción 29",
+      "descripcion": "Utiliza 29 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 29
+    },
+    {
+      "id": "variedad_0030",
+      "nombre": "Experto 30",
+      "descripcion": "Utiliza 30 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 30
+    },
+    {
+      "id": "antiguedad_0003",
+      "nombre": "Tiempo en LAG 3",
+      "descripcion": "Forma parte de LAG BOT durante 3 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 3
+    },
+    {
+      "id": "antiguedad_0006",
+      "nombre": "Tiempo en LAG 6",
+      "descripcion": "Forma parte de LAG BOT durante 6 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 6
+    },
+    {
+      "id": "antiguedad_0009",
+      "nombre": "Tiempo en LAG 9",
+      "descripcion": "Forma parte de LAG BOT durante 9 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 9
+    },
+    {
+      "id": "antiguedad_0012",
+      "nombre": "Tiempo en LAG 12",
+      "descripcion": "Forma parte de LAG BOT durante 12 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 12
+    },
+    {
+      "id": "antiguedad_0015",
+      "nombre": "Tiempo en LAG 15",
+      "descripcion": "Forma parte de LAG BOT durante 15 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 15
+    },
+    {
+      "id": "antiguedad_0018",
+      "nombre": "Tiempo en LAG 18",
+      "descripcion": "Forma parte de LAG BOT durante 18 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 18
+    },
+    {
+      "id": "antiguedad_0021",
+      "nombre": "Tiempo en LAG 21",
+      "descripcion": "Forma parte de LAG BOT durante 21 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 21
+    },
+    {
+      "id": "antiguedad_0024",
+      "nombre": "Tiempo en LAG 24",
+      "descripcion": "Forma parte de LAG BOT durante 24 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 24
+    },
+    {
+      "id": "antiguedad_0027",
+      "nombre": "Tiempo en LAG 27",
+      "descripcion": "Forma parte de LAG BOT durante 27 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 27
+    },
+    {
+      "id": "antiguedad_0030",
+      "nombre": "Tiempo en LAG 30",
+      "descripcion": "Forma parte de LAG BOT durante 30 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 30
+    },
+    {
+      "id": "antiguedad_0033",
+      "nombre": "Tiempo en LAG 33",
+      "descripcion": "Forma parte de LAG BOT durante 33 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 33
+    },
+    {
+      "id": "antiguedad_0036",
+      "nombre": "Tiempo en LAG 36",
+      "descripcion": "Forma parte de LAG BOT durante 36 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 36
+    },
+    {
+      "id": "antiguedad_0039",
+      "nombre": "Tiempo en LAG 39",
+      "descripcion": "Forma parte de LAG BOT durante 39 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 39
+    },
+    {
+      "id": "antiguedad_0042",
+      "nombre": "Tiempo en LAG 42",
+      "descripcion": "Forma parte de LAG BOT durante 42 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 42
+    },
+    {
+      "id": "antiguedad_0045",
+      "nombre": "Tiempo en LAG 45",
+      "descripcion": "Forma parte de LAG BOT durante 45 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 45
+    },
+    {
+      "id": "antiguedad_0048",
+      "nombre": "Tiempo en LAG 48",
+      "descripcion": "Forma parte de LAG BOT durante 48 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 48
+    },
+    {
+      "id": "antiguedad_0051",
+      "nombre": "Tiempo en LAG 51",
+      "descripcion": "Forma parte de LAG BOT durante 51 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 51
+    },
+    {
+      "id": "antiguedad_0054",
+      "nombre": "Tiempo en LAG 54",
+      "descripcion": "Forma parte de LAG BOT durante 54 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 54
+    },
+    {
+      "id": "antiguedad_0057",
+      "nombre": "Tiempo en LAG 57",
+      "descripcion": "Forma parte de LAG BOT durante 57 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 57
+    },
+    {
+      "id": "antiguedad_0060",
+      "nombre": "Tiempo en LAG 60",
+      "descripcion": "Forma parte de LAG BOT durante 60 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 60
+    },
+    {
+      "id": "antiguedad_0063",
+      "nombre": "Tiempo en LAG 63",
+      "descripcion": "Forma parte de LAG BOT durante 63 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 63
+    },
+    {
+      "id": "antiguedad_0066",
+      "nombre": "Tiempo en LAG 66",
+      "descripcion": "Forma parte de LAG BOT durante 66 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 66
+    },
+    {
+      "id": "antiguedad_0069",
+      "nombre": "Tiempo en LAG 69",
+      "descripcion": "Forma parte de LAG BOT durante 69 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 69
+    },
+    {
+      "id": "antiguedad_0072",
+      "nombre": "Tiempo en LAG 72",
+      "descripcion": "Forma parte de LAG BOT durante 72 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 72
+    },
+    {
+      "id": "antiguedad_0075",
+      "nombre": "Tiempo en LAG 75",
+      "descripcion": "Forma parte de LAG BOT durante 75 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 75
+    },
+    {
+      "id": "antiguedad_0078",
+      "nombre": "Tiempo en LAG 78",
+      "descripcion": "Forma parte de LAG BOT durante 78 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 78
+    },
+    {
+      "id": "antiguedad_0081",
+      "nombre": "Tiempo en LAG 81",
+      "descripcion": "Forma parte de LAG BOT durante 81 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 81
+    },
+    {
+      "id": "antiguedad_0084",
+      "nombre": "Tiempo en LAG 84",
+      "descripcion": "Forma parte de LAG BOT durante 84 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 84
+    },
+    {
+      "id": "antiguedad_0087",
+      "nombre": "Tiempo en LAG 87",
+      "descripcion": "Forma parte de LAG BOT durante 87 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 87
+    },
+    {
+      "id": "antiguedad_0090",
+      "nombre": "Tiempo en LAG 90",
+      "descripcion": "Forma parte de LAG BOT durante 90 días.",
+      "categoria": "constancia",
+      "tipo": "antiguedad",
+      "objetivo": 90
+    },
+    {
+      "id": "racha_0001",
+      "nombre": "Racha de 1 días",
+      "descripcion": "Conéctate durante 1 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 1
+    },
+    {
+      "id": "racha_0002",
+      "nombre": "Racha de 2 días",
+      "descripcion": "Conéctate durante 2 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 2
+    },
+    {
+      "id": "racha_0003",
+      "nombre": "Racha de 3 días",
+      "descripcion": "Conéctate durante 3 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 3
+    },
+    {
+      "id": "racha_0004",
+      "nombre": "Racha de 4 días",
+      "descripcion": "Conéctate durante 4 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 4
+    },
+    {
+      "id": "racha_0005",
+      "nombre": "Racha de 5 días",
+      "descripcion": "Conéctate durante 5 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 5
+    },
+    {
+      "id": "racha_0006",
+      "nombre": "Racha de 6 días",
+      "descripcion": "Conéctate durante 6 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 6
+    },
+    {
+      "id": "racha_0007",
+      "nombre": "Racha de 7 días",
+      "descripcion": "Conéctate durante 7 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 7
+    },
+    {
+      "id": "racha_0008",
+      "nombre": "Racha de 8 días",
+      "descripcion": "Conéctate durante 8 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 8
+    },
+    {
+      "id": "racha_0009",
+      "nombre": "Racha de 9 días",
+      "descripcion": "Conéctate durante 9 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 9
+    },
+    {
+      "id": "racha_0010",
+      "nombre": "Racha de 10 días",
+      "descripcion": "Conéctate durante 10 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 10
+    },
+    {
+      "id": "racha_0011",
+      "nombre": "Racha de 11 días",
+      "descripcion": "Conéctate durante 11 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 11
+    },
+    {
+      "id": "racha_0012",
+      "nombre": "Racha de 12 días",
+      "descripcion": "Conéctate durante 12 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 12
+    },
+    {
+      "id": "racha_0013",
+      "nombre": "Racha de 13 días",
+      "descripcion": "Conéctate durante 13 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 13
+    },
+    {
+      "id": "racha_0014",
+      "nombre": "Racha de 14 días",
+      "descripcion": "Conéctate durante 14 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 14
+    },
+    {
+      "id": "racha_0015",
+      "nombre": "Racha de 15 días",
+      "descripcion": "Conéctate durante 15 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 15
+    },
+    {
+      "id": "racha_0016",
+      "nombre": "Racha de 16 días",
+      "descripcion": "Conéctate durante 16 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 16
+    },
+    {
+      "id": "racha_0017",
+      "nombre": "Racha de 17 días",
+      "descripcion": "Conéctate durante 17 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 17
+    },
+    {
+      "id": "racha_0018",
+      "nombre": "Racha de 18 días",
+      "descripcion": "Conéctate durante 18 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 18
+    },
+    {
+      "id": "racha_0019",
+      "nombre": "Racha de 19 días",
+      "descripcion": "Conéctate durante 19 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 19
+    },
+    {
+      "id": "racha_0020",
+      "nombre": "Racha de 20 días",
+      "descripcion": "Conéctate durante 20 días consecutivos.",
+      "categoria": "rachas",
+      "tipo": "racha",
+      "objetivo": 20
+    },
+    {
+      "id": "fecha_0101",
+      "nombre": "Año nuevo",
+      "descripcion": "Envía un mensaje el primer día del año.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "01-01",
+      "secreto": true
+    },
+    {
+      "id": "fecha_0214",
+      "nombre": "Amistad",
+      "descripcion": "Celebra el día de la amistad.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "02-14",
+      "secreto": true
+    },
+    {
+      "id": "fecha_0308",
+      "nombre": "Día especial",
+      "descripcion": "Participa en LAG BOT el 8 de marzo.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "03-08",
+      "secreto": true
+    },
+    {
+      "id": "fecha_0401",
+      "nombre": "Día de las bromas",
+      "descripcion": "Aparece el 1 de abril.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "04-01",
+      "secreto": true
+    },
+    {
+      "id": "fecha_0501",
+      "nombre": "Día del trabajo",
+      "descripcion": "Participa el 1 de mayo.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "05-01",
+      "secreto": true
+    },
+    {
+      "id": "fecha_0621",
+      "nombre": "Cambio de estación",
+      "descripcion": "Aparece el 21 de junio.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "06-21",
+      "secreto": true
+    },
+    {
+      "id": "fecha_0720",
+      "nombre": "Amigos para siempre",
+      "descripcion": "Celebra el día de la amistad.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "07-20",
+      "secreto": true
+    },
+    {
+      "id": "fecha_0921",
+      "nombre": "Bienvenida primavera",
+      "descripcion": "Aparece el 21 de septiembre.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "09-21",
+      "secreto": true
+    },
+    {
+      "id": "fecha_1031",
+      "nombre": "Noche temática",
+      "descripcion": "Participa el 31 de octubre.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "10-31",
+      "secreto": true
+    },
+    {
+      "id": "fecha_1225",
+      "nombre": "Espíritu festivo",
+      "descripcion": "Aparece el 25 de diciembre.",
+      "categoria": "fechas especiales",
+      "tipo": "fecha",
+      "objetivo": "12-25",
+      "secreto": true
+    }
+  ]
+}
