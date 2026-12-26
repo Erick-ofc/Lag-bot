@@ -1,15 +1,20 @@
-export default {
-    name: 'ping',
-    aliases: [],
+const handler = async (msg, { conn }) => {
+    const chatId = msg.key.remoteJid;
 
-    async execute({ sock, jid, message }) {
-        const receivedAt = Number(message.messageTimestamp || 0) * 1000;
-        const latency = receivedAt > 0
-            ? Math.max(0, Date.now() - receivedAt)
-            : 0;
+    // Estimación del tiempo transcurrido desde que se envió el mensaje.
+    const sentAt = Number(msg.messageTimestamp || 0) * 1000;
+    const latency = sentAt > 0
+        ? Math.max(0, Date.now() - sentAt)
+        : 0;
 
-        await sock.sendMessage(jid, {
-            text: `Pong!\nLatencia aproximada: ${latency} ms`,
-        }, { quoted: message });
-    },
+    await conn.sendMessage(chatId, {
+        text: `Pong!\nLatencia aproximada: ${latency} ms`,
+    }, { quoted: msg });
 };
+
+handler.command = ['ping'];
+handler.tags = ['main'];
+handler.help = ['ping'];
+handler.description = 'Muestra la latencia aproximada del bot';
+
+export default handler;
