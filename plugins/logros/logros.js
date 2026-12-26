@@ -14,7 +14,7 @@ const handler = async (msg, { conn, args }) => {
             rowId: `.logros ${category.id}`
         }));
         const text = '🏆 *CENTRO DE LOGROS LAG BOT*\nExplora los 300 logros disponibles. Elige una categoría:';
-        if (chatId.endsWith('@s.whatsapp.net')) {
+        if (!chatId.endsWith('@g.us')) {
             return conn.sendMessage(chatId, {
                 text,
                 footer: 'LAG BOT · Sistema de logros',
