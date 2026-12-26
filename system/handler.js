@@ -152,13 +152,21 @@ export default async function handler(sock, message, plugins) {
 
     const senderOriginalJid = getMessageSenderJid(message);
     const senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
-    const botOwnerNumber = getBotOwner({
-        tipo: config.tipo,
-        rootConfig: config,
-        socketUser: sock.user,
-    });
+    const isRootPrincipal = config.tipo === 'Principal';
+    const botSocketIdentity = isRootPrincipal
+        ? null
+        : await resolveLid(sock, sock.user?.id || '', { attempts: 3 });
+    const botOwnerNumber = isRootPrincipal
+        ? getBotOwner({ tipo: config.tipo, rootConfig: config, socketUser: sock.user })
+        : botSocketIdentity?.phoneNumber || null;
+    const botOwnerJid = isRootPrincipal
+        ? (botOwnerNumber ? `${botOwnerNumber}@s.whatsapp.net` : '')
+        : (botSocketIdentity?.jid || sock.user?.id || '');
     const senderNumber = senderIdentity.phoneNumber;
-    const isBotOwner = Boolean(senderNumber && botOwnerNumber && senderNumber === botOwnerNumber);
+    const isBotOwner = Boolean(
+        (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
+        || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
+    );
 
     try {
         await plugin(message, {
@@ -174,6 +182,7 @@ export default async function handler(sock, message, plugins) {
             senderResolved: senderIdentity.resolved,
             senderResolveAttempts: senderIdentity.attempts,
             botOwnerNumber,
+            botOwnerJid,
             isBotOwner,
         });
         commandStats.success += 1;
