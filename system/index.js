@@ -29,7 +29,7 @@ async function selectPairing() {
         const answer = await ask('Vinculación: [1] QR  [2] Código de 8 caracteres: ');
         if (answer === '1') return { mode: 'qr' };
         if (answer === '2') {
-            const phoneNumber = (await ask('Número con código de país (solo números): ')).replace(/\\D/g, '');
+            const phoneNumber = (await ask('Número con código de país (solo números): ')).replace(/\D/g, '');
             if (/^\\d{8,15}$/.test(phoneNumber)) return { mode: 'code', phoneNumber };
             console.log('《✧》Número no válido. Inténtalo otra vez.');
         } else console.log('《✧》Elige 1 o 2.');
@@ -39,7 +39,8 @@ await loadCommandStats();
 showBanner();
 try {
     const config = await loadBotConfig('principal');
-    const registered = await isSessionRegistered('Principal');\n    const pairing = registered ? null : await selectPairing();
+    const registered = await isSessionRegistered('Principal');
+    const pairing = registered ? null : await selectPairing();
     await connectSession({
         tipo: 'Principal',
         sessionId: null,
