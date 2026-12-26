@@ -1,807 +1,7 @@
 {
   "version": 1,
-  "total": 300,
+  "total": 250,
   "logros": [
-    {
-      "id": "mensajes_0001",
-      "nombre": "Hola, mundo 1",
-      "descripcion": "Envía 1 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 1
-    },
-    {
-      "id": "mensajes_0002",
-      "nombre": "Ya empezamos 2",
-      "descripcion": "Envía 2 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 2
-    },
-    {
-      "id": "mensajes_0003",
-      "nombre": "Conversador 3",
-      "descripcion": "Envía 3 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 3
-    },
-    {
-      "id": "mensajes_0004",
-      "nombre": "Voz conocida 4",
-      "descripcion": "Envía 4 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 4
-    },
-    {
-      "id": "mensajes_0005",
-      "nombre": "Presencia constante 5",
-      "descripcion": "Envía 5 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 5
-    },
-    {
-      "id": "mensajes_0006",
-      "nombre": "Hola, mundo 6",
-      "descripcion": "Envía 6 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 6
-    },
-    {
-      "id": "mensajes_0007",
-      "nombre": "Ya empezamos 7",
-      "descripcion": "Envía 7 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 7
-    },
-    {
-      "id": "mensajes_0008",
-      "nombre": "Conversador 8",
-      "descripcion": "Envía 8 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 8
-    },
-    {
-      "id": "mensajes_0009",
-      "nombre": "Voz conocida 9",
-      "descripcion": "Envía 9 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 9
-    },
-    {
-      "id": "mensajes_0010",
-      "nombre": "Presencia constante 10",
-      "descripcion": "Envía 10 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 10
-    },
-    {
-      "id": "mensajes_0011",
-      "nombre": "Hola, mundo 11",
-      "descripcion": "Envía 11 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 11
-    },
-    {
-      "id": "mensajes_0012",
-      "nombre": "Ya empezamos 12",
-      "descripcion": "Envía 12 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 12
-    },
-    {
-      "id": "mensajes_0013",
-      "nombre": "Conversador 13",
-      "descripcion": "Envía 13 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 13
-    },
-    {
-      "id": "mensajes_0014",
-      "nombre": "Voz conocida 14",
-      "descripcion": "Envía 14 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 14
-    },
-    {
-      "id": "mensajes_0015",
-      "nombre": "Presencia constante 15",
-      "descripcion": "Envía 15 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 15
-    },
-    {
-      "id": "mensajes_0016",
-      "nombre": "Hola, mundo 16",
-      "descripcion": "Envía 16 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 16
-    },
-    {
-      "id": "mensajes_0017",
-      "nombre": "Ya empezamos 17",
-      "descripcion": "Envía 17 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 17
-    },
-    {
-      "id": "mensajes_0018",
-      "nombre": "Conversador 18",
-      "descripcion": "Envía 18 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 18
-    },
-    {
-      "id": "mensajes_0019",
-      "nombre": "Voz conocida 19",
-      "descripcion": "Envía 19 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 19
-    },
-    {
-      "id": "mensajes_0020",
-      "nombre": "Presencia constante 20",
-      "descripcion": "Envía 20 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 20
-    },
-    {
-      "id": "mensajes_0024",
-      "nombre": "Hola, mundo 21",
-      "descripcion": "Envía 24 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 24
-    },
-    {
-      "id": "mensajes_0030",
-      "nombre": "Ya empezamos 22",
-      "descripcion": "Envía 30 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 30
-    },
-    {
-      "id": "mensajes_0036",
-      "nombre": "Conversador 23",
-      "descripcion": "Envía 36 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 36
-    },
-    {
-      "id": "mensajes_0044",
-      "nombre": "Voz conocida 24",
-      "descripcion": "Envía 44 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 44
-    },
-    {
-      "id": "mensajes_0054",
-      "nombre": "Presencia constante 25",
-      "descripcion": "Envía 54 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 54
-    },
-    {
-      "id": "mensajes_0066",
-      "nombre": "Hola, mundo 26",
-      "descripcion": "Envía 66 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 66
-    },
-    {
-      "id": "mensajes_0080",
-      "nombre": "Ya empezamos 27",
-      "descripcion": "Envía 80 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 80
-    },
-    {
-      "id": "mensajes_0098",
-      "nombre": "Conversador 28",
-      "descripcion": "Envía 98 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 98
-    },
-    {
-      "id": "mensajes_0120",
-      "nombre": "Voz conocida 29",
-      "descripcion": "Envía 120 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 120
-    },
-    {
-      "id": "mensajes_0146",
-      "nombre": "Presencia constante 30",
-      "descripcion": "Envía 146 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 146
-    },
-    {
-      "id": "mensajes_0178",
-      "nombre": "Hola, mundo 31",
-      "descripcion": "Envía 178 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 178
-    },
-    {
-      "id": "mensajes_0217",
-      "nombre": "Ya empezamos 32",
-      "descripcion": "Envía 217 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 217
-    },
-    {
-      "id": "mensajes_0265",
-      "nombre": "Conversador 33",
-      "descripcion": "Envía 265 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 265
-    },
-    {
-      "id": "mensajes_0324",
-      "nombre": "Voz conocida 34",
-      "descripcion": "Envía 324 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 324
-    },
-    {
-      "id": "mensajes_0395",
-      "nombre": "Presencia constante 35",
-      "descripcion": "Envía 395 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 395
-    },
-    {
-      "id": "mensajes_0482",
-      "nombre": "Hola, mundo 36",
-      "descripcion": "Envía 482 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 482
-    },
-    {
-      "id": "mensajes_0588",
-      "nombre": "Ya empezamos 37",
-      "descripcion": "Envía 588 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 588
-    },
-    {
-      "id": "mensajes_0717",
-      "nombre": "Conversador 38",
-      "descripcion": "Envía 717 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 717
-    },
-    {
-      "id": "mensajes_0875",
-      "nombre": "Voz conocida 39",
-      "descripcion": "Envía 875 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 875
-    },
-    {
-      "id": "mensajes_1067",
-      "nombre": "Presencia constante 40",
-      "descripcion": "Envía 1067 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 1067
-    },
-    {
-      "id": "mensajes_1302",
-      "nombre": "Hola, mundo 41",
-      "descripcion": "Envía 1302 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 1302
-    },
-    {
-      "id": "mensajes_1588",
-      "nombre": "Ya empezamos 42",
-      "descripcion": "Envía 1588 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 1588
-    },
-    {
-      "id": "mensajes_1938",
-      "nombre": "Conversador 43",
-      "descripcion": "Envía 1938 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 1938
-    },
-    {
-      "id": "mensajes_2364",
-      "nombre": "Voz conocida 44",
-      "descripcion": "Envía 2364 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 2364
-    },
-    {
-      "id": "mensajes_2884",
-      "nombre": "Presencia constante 45",
-      "descripcion": "Envía 2884 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 2884
-    },
-    {
-      "id": "mensajes_3519",
-      "nombre": "Hola, mundo 46",
-      "descripcion": "Envía 3519 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 3519
-    },
-    {
-      "id": "mensajes_4293",
-      "nombre": "Ya empezamos 47",
-      "descripcion": "Envía 4293 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 4293
-    },
-    {
-      "id": "mensajes_5237",
-      "nombre": "Conversador 48",
-      "descripcion": "Envía 5237 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 5237
-    },
-    {
-      "id": "mensajes_6389",
-      "nombre": "Voz conocida 49",
-      "descripcion": "Envía 6389 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 6389
-    },
-    {
-      "id": "mensajes_7795",
-      "nombre": "Presencia constante 50",
-      "descripcion": "Envía 7795 mensajes.",
-      "categoria": "mensajes",
-      "tipo": "mensajes",
-      "objetivo": 7795
-    },
-    {
-      "id": "comandos_0001",
-      "nombre": "Primer comando 1",
-      "descripcion": "Utiliza 1 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1
-    },
-    {
-      "id": "comandos_0002",
-      "nombre": "Manos a la obra 2",
-      "descripcion": "Utiliza 2 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2
-    },
-    {
-      "id": "comandos_0003",
-      "nombre": "Comandante 3",
-      "descripcion": "Utiliza 3 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3
-    },
-    {
-      "id": "comandos_0004",
-      "nombre": "Maestro de comandos 4",
-      "descripcion": "Utiliza 4 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4
-    },
-    {
-      "id": "comandos_0005",
-      "nombre": "Leyenda del sistema 5",
-      "descripcion": "Utiliza 5 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5
-    },
-    {
-      "id": "comandos_0006",
-      "nombre": "Primer comando 6",
-      "descripcion": "Utiliza 6 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 6
-    },
-    {
-      "id": "comandos_0007",
-      "nombre": "Manos a la obra 7",
-      "descripcion": "Utiliza 7 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 7
-    },
-    {
-      "id": "comandos_0008",
-      "nombre": "Comandante 8",
-      "descripcion": "Utiliza 8 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 8
-    },
-    {
-      "id": "comandos_0009",
-      "nombre": "Maestro de comandos 9",
-      "descripcion": "Utiliza 9 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 9
-    },
-    {
-      "id": "comandos_0010",
-      "nombre": "Leyenda del sistema 10",
-      "descripcion": "Utiliza 10 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 10
-    },
-    {
-      "id": "comandos_0011",
-      "nombre": "Primer comando 11",
-      "descripcion": "Utiliza 11 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 11
-    },
-    {
-      "id": "comandos_0012",
-      "nombre": "Manos a la obra 12",
-      "descripcion": "Utiliza 12 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 12
-    },
-    {
-      "id": "comandos_0013",
-      "nombre": "Comandante 13",
-      "descripcion": "Utiliza 13 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 13
-    },
-    {
-      "id": "comandos_0014",
-      "nombre": "Maestro de comandos 14",
-      "descripcion": "Utiliza 14 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 14
-    },
-    {
-      "id": "comandos_0015",
-      "nombre": "Leyenda del sistema 15",
-      "descripcion": "Utiliza 15 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 15
-    },
-    {
-      "id": "comandos_0016",
-      "nombre": "Primer comando 16",
-      "descripcion": "Utiliza 16 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 16
-    },
-    {
-      "id": "comandos_0017",
-      "nombre": "Manos a la obra 17",
-      "descripcion": "Utiliza 17 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 17
-    },
-    {
-      "id": "comandos_0018",
-      "nombre": "Comandante 18",
-      "descripcion": "Utiliza 18 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 18
-    },
-    {
-      "id": "comandos_0019",
-      "nombre": "Maestro de comandos 19",
-      "descripcion": "Utiliza 19 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 19
-    },
-    {
-      "id": "comandos_0020",
-      "nombre": "Leyenda del sistema 20",
-      "descripcion": "Utiliza 20 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 20
-    },
-    {
-      "id": "comandos_0024",
-      "nombre": "Primer comando 21",
-      "descripcion": "Utiliza 24 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 24
-    },
-    {
-      "id": "comandos_0029",
-      "nombre": "Manos a la obra 22",
-      "descripcion": "Utiliza 29 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 29
-    },
-    {
-      "id": "comandos_0035",
-      "nombre": "Comandante 23",
-      "descripcion": "Utiliza 35 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 35
-    },
-    {
-      "id": "comandos_0041",
-      "nombre": "Maestro de comandos 24",
-      "descripcion": "Utiliza 41 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 41
-    },
-    {
-      "id": "comandos_0050",
-      "nombre": "Leyenda del sistema 25",
-      "descripcion": "Utiliza 50 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 50
-    },
-    {
-      "id": "comandos_0060",
-      "nombre": "Primer comando 26",
-      "descripcion": "Utiliza 60 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 60
-    },
-    {
-      "id": "comandos_0072",
-      "nombre": "Manos a la obra 27",
-      "descripcion": "Utiliza 72 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 72
-    },
-    {
-      "id": "comandos_0086",
-      "nombre": "Comandante 28",
-      "descripcion": "Utiliza 86 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 86
-    },
-    {
-      "id": "comandos_0103",
-      "nombre": "Maestro de comandos 29",
-      "descripcion": "Utiliza 103 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 103
-    },
-    {
-      "id": "comandos_0124",
-      "nombre": "Leyenda del sistema 30",
-      "descripcion": "Utiliza 124 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 124
-    },
-    {
-      "id": "comandos_0149",
-      "nombre": "Primer comando 31",
-      "descripcion": "Utiliza 149 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 149
-    },
-    {
-      "id": "comandos_0178",
-      "nombre": "Manos a la obra 32",
-      "descripcion": "Utiliza 178 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 178
-    },
-    {
-      "id": "comandos_0214",
-      "nombre": "Comandante 33",
-      "descripcion": "Utiliza 214 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 214
-    },
-    {
-      "id": "comandos_0257",
-      "nombre": "Maestro de comandos 34",
-      "descripcion": "Utiliza 257 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 257
-    },
-    {
-      "id": "comandos_0308",
-      "nombre": "Leyenda del sistema 35",
-      "descripcion": "Utiliza 308 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 308
-    },
-    {
-      "id": "comandos_0370",
-      "nombre": "Primer comando 36",
-      "descripcion": "Utiliza 370 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 370
-    },
-    {
-      "id": "comandos_0444",
-      "nombre": "Manos a la obra 37",
-      "descripcion": "Utiliza 444 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 444
-    },
-    {
-      "id": "comandos_0532",
-      "nombre": "Comandante 38",
-      "descripcion": "Utiliza 532 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 532
-    },
-    {
-      "id": "comandos_0639",
-      "nombre": "Maestro de comandos 39",
-      "descripcion": "Utiliza 639 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 639
-    },
-    {
-      "id": "comandos_0767",
-      "nombre": "Leyenda del sistema 40",
-      "descripcion": "Utiliza 767 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 767
-    },
-    {
-      "id": "comandos_0920",
-      "nombre": "Primer comando 41",
-      "descripcion": "Utiliza 920 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 920
-    },
-    {
-      "id": "comandos_1104",
-      "nombre": "Manos a la obra 42",
-      "descripcion": "Utiliza 1104 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1104
-    },
-    {
-      "id": "comandos_1325",
-      "nombre": "Comandante 43",
-      "descripcion": "Utiliza 1325 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1325
-    },
-    {
-      "id": "comandos_1590",
-      "nombre": "Maestro de comandos 44",
-      "descripcion": "Utiliza 1590 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1590
-    },
-    {
-      "id": "comandos_1908",
-      "nombre": "Leyenda del sistema 45",
-      "descripcion": "Utiliza 1908 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1908
-    },
-    {
-      "id": "comandos_2290",
-      "nombre": "Primer comando 46",
-      "descripcion": "Utiliza 2290 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2290
-    },
-    {
-      "id": "comandos_2747",
-      "nombre": "Manos a la obra 47",
-      "descripcion": "Utiliza 2747 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2747
-    },
-    {
-      "id": "comandos_3297",
-      "nombre": "Comandante 48",
-      "descripcion": "Utiliza 3297 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3297
-    },
-    {
-      "id": "comandos_3956",
-      "nombre": "Maestro de comandos 49",
-      "descripcion": "Utiliza 3956 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3956
-    },
-    {
-      "id": "comandos_4748",
-      "nombre": "Leyenda del sistema 50",
-      "descripcion": "Utiliza 4748 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4748
-    },
     {
       "id": "nivel_0002",
       "nombre": "Nivel 2",
@@ -2325,7 +1525,7 @@
     {
       "id": "fecha_0101",
       "nombre": "Año nuevo",
-      "descripcion": "Envía un mensaje el primer día del año.",
+      "descripcion": "Usa un comando de LAG BOT el 01 de enero.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "01-01",
@@ -2334,7 +1534,7 @@
     {
       "id": "fecha_0214",
       "nombre": "Amistad",
-      "descripcion": "Celebra el día de la amistad.",
+      "descripcion": "Usa un comando de LAG BOT el 14 de febrero.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "02-14",
@@ -2343,7 +1543,7 @@
     {
       "id": "fecha_0308",
       "nombre": "Día especial",
-      "descripcion": "Participa en LAG BOT el 8 de marzo.",
+      "descripcion": "Usa un comando de LAG BOT el 08 de marzo.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "03-08",
@@ -2352,7 +1552,7 @@
     {
       "id": "fecha_0401",
       "nombre": "Día de las bromas",
-      "descripcion": "Aparece el 1 de abril.",
+      "descripcion": "Usa un comando de LAG BOT el 01 de abril.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "04-01",
@@ -2361,7 +1561,7 @@
     {
       "id": "fecha_0501",
       "nombre": "Día del trabajo",
-      "descripcion": "Participa el 1 de mayo.",
+      "descripcion": "Usa un comando de LAG BOT el 01 de mayo.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "05-01",
@@ -2370,7 +1570,7 @@
     {
       "id": "fecha_0621",
       "nombre": "Cambio de estación",
-      "descripcion": "Aparece el 21 de junio.",
+      "descripcion": "Usa un comando de LAG BOT el 21 de junio.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "06-21",
@@ -2379,7 +1579,7 @@
     {
       "id": "fecha_0720",
       "nombre": "Amigos para siempre",
-      "descripcion": "Celebra el día de la amistad.",
+      "descripcion": "Usa un comando de LAG BOT el 20 de julio.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "07-20",
@@ -2388,7 +1588,7 @@
     {
       "id": "fecha_0921",
       "nombre": "Bienvenida primavera",
-      "descripcion": "Aparece el 21 de septiembre.",
+      "descripcion": "Usa un comando de LAG BOT el 21 de septiembre.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "09-21",
@@ -2397,7 +1597,7 @@
     {
       "id": "fecha_1031",
       "nombre": "Noche temática",
-      "descripcion": "Participa el 31 de octubre.",
+      "descripcion": "Usa un comando de LAG BOT el 31 de octubre.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "10-31",
@@ -2406,11 +1606,411 @@
     {
       "id": "fecha_1225",
       "nombre": "Espíritu festivo",
-      "descripcion": "Aparece el 25 de diciembre.",
+      "descripcion": "Usa un comando de LAG BOT el 25 de diciembre.",
       "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "12-25",
       "secreto": true
+    },
+    {
+      "id": "comandos_0001",
+      "nombre": "Primer comando 1",
+      "descripcion": "Utiliza 1 comando reconocido.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1
+    },
+    {
+      "id": "comandos_0002",
+      "nombre": "Manos a la obra 2",
+      "descripcion": "Utiliza 2 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2
+    },
+    {
+      "id": "comandos_0003",
+      "nombre": "Comandante 3",
+      "descripcion": "Utiliza 3 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3
+    },
+    {
+      "id": "comandos_0004",
+      "nombre": "Maestro de comandos 4",
+      "descripcion": "Utiliza 4 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4
+    },
+    {
+      "id": "comandos_0005",
+      "nombre": "Leyenda del sistema 5",
+      "descripcion": "Utiliza 5 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5
+    },
+    {
+      "id": "comandos_0006",
+      "nombre": "Primer comando 6",
+      "descripcion": "Utiliza 6 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 6
+    },
+    {
+      "id": "comandos_0007",
+      "nombre": "Manos a la obra 7",
+      "descripcion": "Utiliza 7 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 7
+    },
+    {
+      "id": "comandos_0008",
+      "nombre": "Comandante 8",
+      "descripcion": "Utiliza 8 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 8
+    },
+    {
+      "id": "comandos_0009",
+      "nombre": "Maestro de comandos 9",
+      "descripcion": "Utiliza 9 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 9
+    },
+    {
+      "id": "comandos_0010",
+      "nombre": "Leyenda del sistema 10",
+      "descripcion": "Utiliza 10 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 10
+    },
+    {
+      "id": "comandos_0011",
+      "nombre": "Primer comando 20",
+      "descripcion": "Utiliza 20 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 20
+    },
+    {
+      "id": "comandos_0012",
+      "nombre": "Manos a la obra 30",
+      "descripcion": "Utiliza 30 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 30
+    },
+    {
+      "id": "comandos_0013",
+      "nombre": "Comandante 40",
+      "descripcion": "Utiliza 40 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 40
+    },
+    {
+      "id": "comandos_0014",
+      "nombre": "Maestro de comandos 50",
+      "descripcion": "Utiliza 50 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 50
+    },
+    {
+      "id": "comandos_0015",
+      "nombre": "Leyenda del sistema 60",
+      "descripcion": "Utiliza 60 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 60
+    },
+    {
+      "id": "comandos_0016",
+      "nombre": "Primer comando 70",
+      "descripcion": "Utiliza 70 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 70
+    },
+    {
+      "id": "comandos_0017",
+      "nombre": "Manos a la obra 80",
+      "descripcion": "Utiliza 80 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 80
+    },
+    {
+      "id": "comandos_0018",
+      "nombre": "Comandante 90",
+      "descripcion": "Utiliza 90 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 90
+    },
+    {
+      "id": "comandos_0019",
+      "nombre": "Maestro de comandos 100",
+      "descripcion": "Utiliza 100 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 100
+    },
+    {
+      "id": "comandos_0020",
+      "nombre": "Leyenda del sistema 110",
+      "descripcion": "Utiliza 110 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 110
+    },
+    {
+      "id": "comandos_0021",
+      "nombre": "Primer comando 120",
+      "descripcion": "Utiliza 120 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 120
+    },
+    {
+      "id": "comandos_0022",
+      "nombre": "Manos a la obra 130",
+      "descripcion": "Utiliza 130 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 130
+    },
+    {
+      "id": "comandos_0023",
+      "nombre": "Comandante 140",
+      "descripcion": "Utiliza 140 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 140
+    },
+    {
+      "id": "comandos_0024",
+      "nombre": "Maestro de comandos 150",
+      "descripcion": "Utiliza 150 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 150
+    },
+    {
+      "id": "comandos_0025",
+      "nombre": "Leyenda del sistema 160",
+      "descripcion": "Utiliza 160 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 160
+    },
+    {
+      "id": "comandos_0026",
+      "nombre": "Primer comando 170",
+      "descripcion": "Utiliza 170 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 170
+    },
+    {
+      "id": "comandos_0027",
+      "nombre": "Manos a la obra 180",
+      "descripcion": "Utiliza 180 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 180
+    },
+    {
+      "id": "comandos_0028",
+      "nombre": "Comandante 190",
+      "descripcion": "Utiliza 190 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 190
+    },
+    {
+      "id": "comandos_0029",
+      "nombre": "Maestro de comandos 200",
+      "descripcion": "Utiliza 200 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 200
+    },
+    {
+      "id": "comandos_0030",
+      "nombre": "Leyenda del sistema 210",
+      "descripcion": "Utiliza 210 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 210
+    },
+    {
+      "id": "comandos_0031",
+      "nombre": "Primer comando 220",
+      "descripcion": "Utiliza 220 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 220
+    },
+    {
+      "id": "comandos_0032",
+      "nombre": "Manos a la obra 230",
+      "descripcion": "Utiliza 230 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 230
+    },
+    {
+      "id": "comandos_0033",
+      "nombre": "Comandante 240",
+      "descripcion": "Utiliza 240 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 240
+    },
+    {
+      "id": "comandos_0034",
+      "nombre": "Maestro de comandos 250",
+      "descripcion": "Utiliza 250 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 250
+    },
+    {
+      "id": "comandos_0035",
+      "nombre": "Leyenda del sistema 260",
+      "descripcion": "Utiliza 260 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 260
+    },
+    {
+      "id": "comandos_0036",
+      "nombre": "Primer comando 270",
+      "descripcion": "Utiliza 270 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 270
+    },
+    {
+      "id": "comandos_0037",
+      "nombre": "Manos a la obra 280",
+      "descripcion": "Utiliza 280 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 280
+    },
+    {
+      "id": "comandos_0038",
+      "nombre": "Comandante 290",
+      "descripcion": "Utiliza 290 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 290
+    },
+    {
+      "id": "comandos_0039",
+      "nombre": "Maestro de comandos 300",
+      "descripcion": "Utiliza 300 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 300
+    },
+    {
+      "id": "comandos_0040",
+      "nombre": "Leyenda del sistema 310",
+      "descripcion": "Utiliza 310 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 310
+    },
+    {
+      "id": "comandos_0041",
+      "nombre": "Primer comando 320",
+      "descripcion": "Utiliza 320 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 320
+    },
+    {
+      "id": "comandos_0042",
+      "nombre": "Manos a la obra 330",
+      "descripcion": "Utiliza 330 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 330
+    },
+    {
+      "id": "comandos_0043",
+      "nombre": "Comandante 340",
+      "descripcion": "Utiliza 340 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 340
+    },
+    {
+      "id": "comandos_0044",
+      "nombre": "Maestro de comandos 350",
+      "descripcion": "Utiliza 350 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 350
+    },
+    {
+      "id": "comandos_0045",
+      "nombre": "Leyenda del sistema 360",
+      "descripcion": "Utiliza 360 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 360
+    },
+    {
+      "id": "comandos_0046",
+      "nombre": "Primer comando 370",
+      "descripcion": "Utiliza 370 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 370
+    },
+    {
+      "id": "comandos_0047",
+      "nombre": "Manos a la obra 380",
+      "descripcion": "Utiliza 380 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 380
+    },
+    {
+      "id": "comandos_0048",
+      "nombre": "Comandante 390",
+      "descripcion": "Utiliza 390 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 390
+    },
+    {
+      "id": "comandos_0049",
+      "nombre": "Maestro de comandos 400",
+      "descripcion": "Utiliza 400 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 400
+    },
+    {
+      "id": "comandos_0050",
+      "nombre": "Leyenda del sistema 410",
+      "descripcion": "Utiliza 410 comandos reconocidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 410
     }
   ]
 }
