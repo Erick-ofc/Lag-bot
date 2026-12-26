@@ -5,3 +5,7 @@ storage/sesiones/*
 npm-debug.log*
 yarn-debug.log*
 .DS_Store
+
+# User achievement progress
+storage/logros/*.json
+storage/logros/*.tmp
