@@ -16,17 +16,17 @@ const handler = async (msg, { conn, args }) => {
     const current = Math.min(page, pages);
     const slice = earned.slice((current - 1) * perPage, current * perPage);
     const body = slice.length
-        ? slice.map(({ achievement }, index) => `🏅 *${(current - 1) * perPage + index + 1}. ${achievement.nombre}*\n   ${achievement.descripcion}`).join('\n\n')
+        ? slice.map(({ achievement }, index) => `《✿》 *${(current - 1) * perPage + index + 1}. ${achievement.nombre}*\n   ${achievement.descripcion}`).join('\n\n')
         : 'Todavía no conseguiste logros. ¡Empieza participando!';
 
     return conn.sendMessage(chatId, {
-        text: `🏆 *TUS LOGROS*\nConseguidos: ${countUnlocked(progress)}/${catalog.length}\nNivel: ${progress.nivel} · XP: ${progress.xp}\n\n${body}\n\nPágina ${current}/${pages}. Usa .mislogros ${Math.min(current + 1, pages)} para avanzar.`
+        text: `《✿》 TUS LOGROS\nConseguidos: ${countUnlocked(progress)}/${catalog.length}\nNivel: ${progress.nivel} · XP: ${progress.xp}\n\n${body}\n\nPágina ${current}/${pages}. Usa .mislogros ${Math.min(current + 1, pages)} para avanzar.`
     }, { quoted: msg });
 };
 
 handler.command = ['mislogros'];
 handler.tags = ['logros'];
-handler.help = ['mislogros', 'mislogros <página>'];
+handler.help = ['mislogros', 'mis logros', 'mislogros <página>'];
 handler.description = 'Consulta tus logros conseguidos';
 
 export default handler;
