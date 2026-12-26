@@ -22,20 +22,20 @@ async function writeJson(path, value) {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, JSON.stringify(value, null, 2) + '\n', 'utf8');
 }
-export async function loadBotConfig(tipo = 'principal', sessionId = null) {
+export async function loadBotConfig(tipo = 'principal', sessionId = null, baseConfig = rootConfig) {
     const dir = resolveDir(tipo, sessionId);
     const path = join(dir, 'config', 'bot.json');
     const saved = await readJson(path, {});
     const isRoot = tipo === 'principal';
-    const runtimeType = isRoot ? 'Principal' : tipo === 'main' ? 'principal' : tipo;
+    const runtimeType = isRoot ? 'Principal' : tipo === 'main' ? 'Main' : tipo === 'subbots' ? 'Sub' : 'Prem';
     const value = {
-        ...rootConfig, ...saved,
+        ...baseConfig, ...saved,
         tipo: runtimeType,
-        nombre: saved.nombre || (isRoot ? rootConfig.nombre : `${rootConfig.nombre} ${tipo.toUpperCase()}`),
-        botowner: String(saved.botowner || (isRoot ? rootConfig.botowner : '')),
-        owner: Array.isArray(saved.owner) ? saved.owner : (isRoot ? rootConfig.owner : []),
-        prefix: Array.isArray(saved.prefix) && saved.prefix.length ? saved.prefix : rootConfig.prefix,
-        currency: saved.currency || rootConfig.currency,
+        nombre: saved.nombre || (isRoot ? rootConfig.nombre : baseConfig.nombre),
+        botowner: String(saved.botowner || (isRoot ? baseConfig.botowner : baseConfig.botowner)),
+        owner: Array.isArray(saved.owner) ? saved.owner : (isRoot ? baseConfig.owner : baseConfig.owner),
+        prefix: Array.isArray(saved.prefix) && saved.prefix.length ? saved.prefix : baseConfig.prefix,
+        currency: saved.currency || baseConfig.currency,
         sessionId: sessionId || 'principal',
     };
     await writeJson(path, value);
@@ -45,8 +45,8 @@ export async function loadBotConfig(tipo = 'principal', sessionId = null) {
     await loadWelcomeConfig(tipo === 'principal' ? 'principal' : `${tipo}/${sessionId}`);
     return value;
 }
-export async function saveBotConfig(tipo, sessionId, updates = {}) {
-    const current = await loadBotConfig(tipo, sessionId);
+export async function saveBotConfig(tipo, sessionId, updates = {}, baseConfig = rootConfig) {
+    const current = await loadBotConfig(tipo, sessionId, baseConfig);
     const allowed = ['nombre', 'botowner', 'owner', 'prefix', 'currency', 'version', 'creador', 'canalId', 'canalNombre'];
     const next = { ...current };
     for (const key of allowed) if (updates[key] !== undefined) next[key] = updates[key];
