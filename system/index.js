@@ -22,8 +22,15 @@ async function ask(question) {
     finally { rl.close(); }
 }
 async function selectPairing() {
+    const configuredMode = String(process.env.LAG_PAIRING_MODE || '').toLowerCase();
+    if (configuredMode === 'qr') return { mode: 'qr' };
+    if (configuredMode === 'code') {
+        const phoneNumber = String(process.env.LAG_PHONE_NUMBER || '').replace(/\D/g, '');
+        if (/^\d{8,15}$/.test(phoneNumber)) return { mode: 'code', phoneNumber };
+        throw new Error('Configura LAG_PHONE_NUMBER con código de país y LAG_PAIRING_MODE=code.');
+    }
     if (!stdin.isTTY || !stdout.isTTY) {
-        throw new Error('El primer inicio requiere una terminal interactiva para elegir QR o código.');
+        throw new Error('En servidor configura LAG_PAIRING_MODE=qr o code y, para code, LAG_PHONE_NUMBER.');
     }
     while (true) {
         const answer = await ask('Vinculación: [1] QR  [2] Código de 8 caracteres: ');
