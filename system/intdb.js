@@ -68,8 +68,8 @@ export async function saveFunctionConfig(sessionId, updates) {
         if (typeof updates?.[key] === 'boolean') next[key] = updates[key];
     }
     delete next.maxsubbots;
-    await writeJson(join(sessionConfigDir(sessionId), 'funciones.json'), next);
     delete next.tipo;
+    await writeJson(join(sessionConfigDir(sessionId), 'funciones.json'), next);
     return next;
 }
 
