@@ -8,7 +8,7 @@ export default {
     version: '3.0.4',
     tipo: 'Principal',
     currency: '$pesos',
-    creador: '—͟͞I AM DAMIAN DEV 𒆜ᴼᶠⁱᶜⁱᵃˡ',
+    creador: 'Erick',
     canalId: '120363430325832555@newsletter',
     canalNombre: '🎐⃝⏜𝗟͜𝗢͜𝗖͜𝗢͜𝗦͜ 𝗬͜ 𝗔͜𝗦͜𝗢͜𝗖͜𝗜͜𝗔͜𝗗͜𝗢͜𝗦 ͜𐚁๋࣭⏜',
 };
