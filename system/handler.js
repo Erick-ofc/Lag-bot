@@ -109,7 +109,7 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
     }
 }
 
-export default async function handler(sock, message, plugins) {
+export default async function handler(sock, message, plugins, botConfig = config) {
     if (!message?.message || message.key?.fromMe) return;
 
     const chatId = message.key.remoteJid;
@@ -122,7 +122,7 @@ export default async function handler(sock, message, plugins) {
     let prefix = '';
 
     if (text) {
-        prefix = config.prefix.find(item => text.startsWith(item)) || '';
+        prefix = botConfig.prefix.find(item => text.startsWith(item)) || '';
         if (prefix) {
             const input = text.slice(prefix.length).trim();
             if (input) {
@@ -152,12 +152,12 @@ export default async function handler(sock, message, plugins) {
 
     const senderOriginalJid = getMessageSenderJid(message);
     const senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
-    const isRootPrincipal = config.tipo === 'Principal';
+    const isRootPrincipal = botConfig.tipo === 'Principal';
     const botSocketIdentity = isRootPrincipal
         ? null
         : await resolveLid(sock, sock.user?.id || '', { attempts: 3 });
     const botOwnerNumber = isRootPrincipal
-        ? getBotOwner({ tipo: config.tipo, rootConfig: config, socketUser: sock.user })
+        ? getBotOwner({ tipo: botConfig.tipo, rootConfig: botConfig, socketUser: sock.user })
         : botSocketIdentity?.phoneNumber || null;
     const botOwnerJid = isRootPrincipal
         ? (botOwnerNumber ? `${botOwnerNumber}@s.whatsapp.net` : '')
@@ -174,7 +174,7 @@ export default async function handler(sock, message, plugins) {
             args,
             command,
             prefix,
-            config,
+            config: botConfig,
             pushName: message.pushName || 'Usuario',
             senderJid: senderIdentity.jid || senderOriginalJid,
             senderOriginalJid,
