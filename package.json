@@ -1,0 +1,19 @@
+{
+  "name": "lag-bot",
+  "version": "3.0.4",
+  "private": true,
+  "type": "module",
+  "description": "LAG BOT - WhatsApp bot",
+  "main": "system/index.js",
+  "scripts": {
+    "start": "node system/index.js",
+    "dev": "node --watch system/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.18",
+    "pino": "^9.6.0"
+  }
+}
