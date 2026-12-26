@@ -10,5 +10,5 @@ export default {
     currency: '$pesos',
     creador: 'Erick',
     canalId: '120363430325832555@newsletter',
-    canalNombre: '🎐⃝⏜𝗟͜𝗢͜𝗖͜𝗢͜𝗦͜ 𝗬͜ 𝗔͜𝗦͜𝗢͜𝗖͜𝗜͜𝗔͜𝗗͜𝗢͜𝗦 ͜𐚁๋࣭⏜',
+    canalNombre: 'LOCOS Y ASOCIADOS',
 };
