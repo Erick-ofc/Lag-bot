@@ -19,14 +19,16 @@ export const DEFAULT_FUNCTIONS = Object.freeze({
     despedidas: false,
 });
 
-function safeId(value) {
-    const id = String(value || '').replace(/[^a-zA-Z0-9_-]/g, '');
-    if (!id) throw new Error('Identificador de sesión no válido.');
-    return id;
+function safeSessionPath(value) {
+    const parts = String(value || '').split('/').filter(Boolean);
+    if (!parts.length || parts.some(part => part === '.' || part === '..' || !/^[a-zA-Z0-9_-]+$/.test(part))) {
+        throw new Error('Identificador de sesión no válido.');
+    }
+    return join(root, ...parts, 'config');
 }
 
 function sessionConfigDir(sessionId) {
-    return join(root, safeId(sessionId), 'config');
+    return safeSessionPath(sessionId);
 }
 
 async function readJson(path, fallback) {
@@ -109,7 +111,7 @@ export async function loadPrincipalLinkConfig() {
 }
 
 export function getBotOwner({ tipo, rootConfig: config = rootConfig, socketUser } = {}) {
-    if (String(tipo || config.tipo).toLowerCase() === 'principal') {
+    if (String(tipo || config.tipo) === 'Principal') {
         return String(config.botowner || '').replace(/[^0-9]/g, '');
     }
     const jid = socketUser?.id || socketUser?.jid || '';
