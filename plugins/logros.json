@@ -2326,7 +2326,7 @@
       "id": "fecha_0101",
       "nombre": "Año nuevo",
       "descripcion": "Envía un mensaje el primer día del año.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "01-01",
       "secreto": true
@@ -2335,7 +2335,7 @@
       "id": "fecha_0214",
       "nombre": "Amistad",
       "descripcion": "Celebra el día de la amistad.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "02-14",
       "secreto": true
@@ -2344,7 +2344,7 @@
       "id": "fecha_0308",
       "nombre": "Día especial",
       "descripcion": "Participa en LAG BOT el 8 de marzo.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "03-08",
       "secreto": true
@@ -2353,7 +2353,7 @@
       "id": "fecha_0401",
       "nombre": "Día de las bromas",
       "descripcion": "Aparece el 1 de abril.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "04-01",
       "secreto": true
@@ -2362,7 +2362,7 @@
       "id": "fecha_0501",
       "nombre": "Día del trabajo",
       "descripcion": "Participa el 1 de mayo.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "05-01",
       "secreto": true
@@ -2371,7 +2371,7 @@
       "id": "fecha_0621",
       "nombre": "Cambio de estación",
       "descripcion": "Aparece el 21 de junio.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "06-21",
       "secreto": true
@@ -2380,7 +2380,7 @@
       "id": "fecha_0720",
       "nombre": "Amigos para siempre",
       "descripcion": "Celebra el día de la amistad.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "07-20",
       "secreto": true
@@ -2389,7 +2389,7 @@
       "id": "fecha_0921",
       "nombre": "Bienvenida primavera",
       "descripcion": "Aparece el 21 de septiembre.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "09-21",
       "secreto": true
@@ -2398,7 +2398,7 @@
       "id": "fecha_1031",
       "nombre": "Noche temática",
       "descripcion": "Participa el 31 de octubre.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "10-31",
       "secreto": true
@@ -2407,7 +2407,7 @@
       "id": "fecha_1225",
       "nombre": "Espíritu festivo",
       "descripcion": "Aparece el 25 de diciembre.",
-      "categoria": "fechas especiales",
+      "categoria": "fechas",
       "tipo": "fecha",
       "objetivo": "12-25",
       "secreto": true
