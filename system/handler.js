@@ -1,4 +1,5 @@
 import config from '../config.js';
+import { recordActivity } from '../lib/achievementSystem.js';
 
 function unwrapMessage(message = {}) {
     let content = message;
@@ -13,11 +14,24 @@ function unwrapMessage(message = {}) {
 
 function getMessageText(message) {
     const content = unwrapMessage(message.message);
-    return content?.conversation
-        || content?.extendedTextMessage?.text
-        || content?.imageMessage?.caption
-        || content?.videoMessage?.caption
-        || content?.documentMessage?.caption
+    if (!content) return '';
+    const interactive = content.interactiveResponseMessage?.nativeFlowResponseMessage;
+    let interactiveId = '';
+    if (interactive?.paramsJson) {
+        try {
+            const params = JSON.parse(interactive.paramsJson);
+            interactiveId = params.id || params.row_id || '';
+        } catch {}
+    }
+    return content.conversation
+        || content.extendedTextMessage?.text
+        || content.imageMessage?.caption
+        || content.videoMessage?.caption
+        || content.documentMessage?.caption
+        || content.buttonsResponseMessage?.selectedButtonId
+        || content.listResponseMessage?.singleSelectReply?.selectedRowId
+        || content.templateButtonReplyMessage?.selectedId
+        || interactiveId
         || '';
 }
 
@@ -25,20 +39,32 @@ export default async function handler(sock, message, plugins) {
     if (!message?.message || message.key?.fromMe) return;
 
     const jid = message.key.remoteJid;
-    if (!jid || jid === 'status@broadcast') return;
+    if (!jid || jid === 'status@broadcast' || jid.endsWith('@broadcast')) return;
 
     const text = getMessageText(message).trim();
-    if (!text) return;
+    let command = null;
+    let plugin = null;
+    let args = [];
+    let prefix = '';
 
-    const prefix = config.prefix.find(item => text.startsWith(item));
-    if (!prefix) return;
+    if (text) {
+        prefix = config.prefix.find(item => text.startsWith(item)) || '';
+        if (prefix) {
+            const input = text.slice(prefix.length).trim();
+            if (input) {
+                const [commandName, ...rest] = input.split(/\\s+/);
+                command = commandName.toLowerCase();
+                args = rest;
+                plugin = plugins.get(command) || null;
+            }
+        }
+    }
 
-    const input = text.slice(prefix.length).trim();
-    if (!input) return;
-
-    const [commandName, ...args] = input.split(/\s+/);
-    const command = commandName.toLowerCase();
-    const plugin = plugins.get(command);
+    try {
+        await recordActivity(message, plugin ? command : null);
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo guardar la actividad/logros:', error);
+    }
 
     if (typeof plugin !== 'function') return;
 
