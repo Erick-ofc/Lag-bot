@@ -18,7 +18,6 @@ const __dirname = dirname(__filename);
 const sessionPath = join(__dirname, '..', 'storage', 'sesiones');
 const logger = pino({ level: 'silent' });
 
-let reconnecting = false;
 let selectedMethod = null;
 
 function showBanner() {
@@ -41,12 +40,11 @@ async function askMethod() {
         console.log('✿ Elige tu método de vinculación');
         console.log('『1』 Código QR');
         console.log('『2』 Código de 8 caracteres');
-        const answer = (await rl.question('» Opción: ')).trim();
-        if (answer !== '1' && answer !== '2') {
+        while (true) {
+            const answer = (await rl.question('» Opción: ')).trim();
+            if (answer === '1' || answer === '2') return answer === '1' ? 'qr' : 'code';
             console.log('《✧》Opción no válida. Inténtalo nuevamente.');
-            return askMethod();
         }
-        return answer === '1' ? 'qr' : 'code';
     } finally {
         rl.close();
     }
@@ -92,6 +90,8 @@ async function startBot() {
 
     let pairingRequested = false;
     let reconnectScheduled = false;
+    let pairingTimer = null;
+    let requestedPhoneNumber = null;
 
     sock.ev.on('creds.update', saveCreds);
 
@@ -104,17 +104,17 @@ async function startBot() {
             } else if (selectedMethod === 'code' && !pairingRequested) {
                 pairingRequested = true;
                 try {
-                    const phoneNumber = await askPhoneNumber();
+                    requestedPhoneNumber = await askPhoneNumber();
                     console.log('');
-                    console.log('(⁠◠⁠ᴥ⁠◕⁠ʋ⁠) Vamos a vincular con el código clásico de 8 caracteres. Espera mientras lo solicitamos.');
+                    console.log('\\x1b[32m(⁠◠⁠ᴥ⁠◕⁠ʋ⁠) Vamos a vincular con el código clásico de 8 caracteres. Espera mientras lo solicitamos.\\x1b[0m');
                     console.log('');
-                    console.log('❏ Pasos para vincular:');
-                    console.log('《✧》Abre WhatsApp en tu teléfono.');
-                    console.log('» Ve a Ajustes o Configuración.');
-                    console.log('» Entra en Dispositivos vinculados.');
-                    console.log('» Pulsa Vincular un dispositivo.');
-                    console.log('» Selecciona Vincular con número de teléfono.');
-                    console.log('» Introduce el código y confirma.');
+                    console.log('\\x1b[34m❏ Pasos para vincular:\\x1b[0m');
+                    console.log('\\x1b[34m《✧》Abre WhatsApp en tu teléfono.\\x1b[0m');
+                    console.log('\\x1b[34m» Ve a Ajustes o Configuración.\\x1b[0m');
+                    console.log('\\x1b[34m» Entra en Dispositivos vinculados.\\x1b[0m');
+                    console.log('\\x1b[34m» Pulsa Vincular un dispositivo.\\x1b[0m');
+                    console.log('\\x1b[34m» Selecciona Vincular con número de teléfono.\\x1b[0m');
+                    console.log('\\x1b[34m» Introduce el código y confirma.\\x1b[0m');
                     console.log('');
                     console.log('《✿》Cuando aparezca el código, introdúcelo en tu teléfono. Hazlo dentro de los próximos 60 segundos.');
                     const code = await sock.requestPairingCode(phoneNumber);
@@ -122,7 +122,12 @@ async function startBot() {
                     console.log('╭──┈ Tu código es:');
                     console.log(`│ ✐ ${formatPairingCode(code)}`);
                     console.log('╰───────────────');
-                    console.log('');
+                    pairingTimer = setTimeout(() => {
+                        if (!state.creds.registered) {
+                            console.log('《✧》El tiempo de vinculación terminó. Se solicitará un nuevo código.');
+                            sock.end(new Error('Pairing code expired'));
+                        }
+                    }, 60_000);
                 } catch (error) {
                     console.error('[LAG BOT] No se pudo solicitar el código:', error?.message || error);
                     sock.end(error);
@@ -131,9 +136,9 @@ async function startBot() {
         }
 
         if (connection === 'open') {
-            reconnecting = false;
+            if (pairingTimer) clearTimeout(pairingTimer);
             selectedMethod = null;
-            const userNumber = sock.user?.id?.split(':')[0]?.split('@')[0] || 'No disponible';
+            const userNumber = requestedPhoneNumber || sock.user?.id?.split(':')[0]?.split('@')[0] || 'No disponible';
             console.log('');
             console.log(`✐ Vinculado al número: ${userNumber}`);
             console.log(`《✿》${config.nombre} conectado correctamente.`);
@@ -141,12 +146,12 @@ async function startBot() {
         }
 
         if (connection === 'close' && !reconnectScheduled) {
+            if (pairingTimer) clearTimeout(pairingTimer);
             const statusCode = lastDisconnect?.error?.output?.statusCode;
             const shouldReconnect = statusCode !== DisconnectReason.loggedOut;
             console.log('[LAG BOT] Conexión cerrada.', shouldReconnect ? 'Reconectando...' : 'Sesión cerrada.');
             if (shouldReconnect) {
                 reconnectScheduled = true;
-                reconnecting = true;
                 setTimeout(() => {
                     startBot().catch(error => console.error('[LAG BOT] Error al reconectar:', error));
                 }, 1500);
