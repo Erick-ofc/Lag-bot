@@ -9,3 +9,7 @@ yarn-debug.log*
 # User achievement progress
 storage/logros/*.json
 storage/logros/*.tmp
+
+# Local command counters
+storage/command-stats.json
+storage/command-stats.json.tmp
