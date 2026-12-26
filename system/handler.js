@@ -1,5 +1,7 @@
 import config from '../config.js';
 import { recordActivity } from '../lib/achievementSystem.js';
+import { resolveLid, getMessageSenderJid } from '../lib/lidResolver.js';
+import { getBotOwner } from './intdb.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -79,29 +81,30 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
     if (!chatId || !userJid) return;
 
     const total = Object.keys(progress.logros || {}).length;
-    for (const achievement of unlocked) {
-        const text = [
-            `《✿》 Felicidades @${userJid.split('@')[0]}`,
-            `Ganaste el logro ⇝ *${achievement.nombre}*`,
-            `Ahora tienes ⇝ *${total} ${total === 1 ? 'logro' : 'logros'}*`,
-            '',
-            '『✿』 Puedes utilizar el botón de abajo para ver tus logros, o escribir .mislogros.',
-        ].join('\n');
+    const names = unlocked.map(item => `《✿》 ${item.nombre}`);
+    const text = [
+        `《✿》 Felicidades @${userJid.split('@')[0]}`,
+        'Desbloqueaste nuevos logros:',
+        ...names,
+        '',
+        `Ahora tienes ⇝ *${total} ${total === 1 ? 'logro' : 'logros'}*`,
+        '',
+        '『✿』 Escribe .mislogros para ver tu colección.',
+    ].join('\n');
 
+    try {
+        await sock.sendMessage(chatId, {
+            text,
+            mentions: [userJid],
+            footer: 'LAG BOT · Sistema de logros',
+            buttons: [{ text: 'Ver mis logros', id: '.mislogros' }],
+        }, { quoted: message });
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo enviar el aviso interactivo:', error);
         try {
-            await sock.sendMessage(chatId, {
-                text,
-                mentions: [userJid],
-                footer: 'LAG BOT · Sistema de logros',
-                buttons: [{ text: 'Ver mis logros', id: '.mislogros' }],
-            }, { quoted: message });
-        } catch (error) {
-            console.error('[LAG BOT] No se pudo enviar la felicitación del logro:', error);
-            try {
-                await sock.sendMessage(chatId, { text, mentions: [userJid] }, { quoted: message });
-            } catch (fallbackError) {
-                console.error('[LAG BOT] Tampoco se pudo enviar el aviso simple:', fallbackError);
-            }
+            await sock.sendMessage(chatId, { text, mentions: [userJid] }, { quoted: message });
+        } catch (fallbackError) {
+            console.error('[LAG BOT] Tampoco se pudo enviar el aviso simple:', fallbackError);
         }
     }
 }
@@ -147,6 +150,16 @@ export default async function handler(sock, message, plugins) {
 
     if (typeof plugin !== 'function') return;
 
+    const senderOriginalJid = getMessageSenderJid(message);
+    const senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
+    const botOwnerNumber = getBotOwner({
+        tipo: config.tipo,
+        rootConfig: config,
+        socketUser: sock.user,
+    });
+    const senderNumber = senderIdentity.phoneNumber;
+    const isBotOwner = Boolean(senderNumber && botOwnerNumber && senderNumber === botOwnerNumber);
+
     try {
         await plugin(message, {
             conn: sock,
@@ -155,6 +168,13 @@ export default async function handler(sock, message, plugins) {
             prefix,
             config,
             pushName: message.pushName || 'Usuario',
+            senderJid: senderIdentity.jid || senderOriginalJid,
+            senderOriginalJid,
+            senderNumber,
+            senderResolved: senderIdentity.resolved,
+            senderResolveAttempts: senderIdentity.attempts,
+            botOwnerNumber,
+            isBotOwner,
         });
         commandStats.success += 1;
         await saveCommandStats();
