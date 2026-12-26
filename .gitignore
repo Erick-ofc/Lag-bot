@@ -13,8 +13,3 @@ storage/logros/*.tmp
 # Local command counters
 storage/command-stats.json
 storage/command-stats.json.tmp
-
-# Premium token registry (private runtime data)
-storage/premium/*.json
-storage/premium/*.tmp
-!storage/premium/.gitkeep
