@@ -3,7 +3,7 @@ import { createInterface } from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
 import { loadBotConfig } from './sessionConfig.js';
 import { getCommandStats, loadCommandStats } from './handler.js';
-import { connectSession } from '../lib/conexion.js';
+import { connectSession, isSessionRegistered } from '../lib/conexion.js';
 
 function showBanner() {
     const stats = getCommandStats();
@@ -39,7 +39,7 @@ await loadCommandStats();
 showBanner();
 try {
     const config = await loadBotConfig('principal');
-    const pairing = await selectPairing();
+    const registered = await isSessionRegistered('Principal');\n    const pairing = registered ? null : await selectPairing();
     await connectSession({
         tipo: 'Principal',
         sessionId: null,
