@@ -7,11 +7,12 @@ export const PAIRING_STEPS = [
     '『6』☞ Introduce el código y confirma.',
 ].join('\n');
 
-export async function sendPairingCode(conn, chatId, code, quoted, label = 'SUB-BOT') {
+export async function sendPairingCode(conn, chatId, code, quoted, label = 'SUB-BOT', requestId = '') {
     const body = [
         `*◢ CONEXIÓN - ${label} ◣*`,
         '',
-        `《✿》 Tu código de vinculación es: *${code}*`,
+        requestId ? `《✧》 Referencia: *${requestId}*` : '',
+        `《✿》 Código oficial de WhatsApp: *${code}*`,
         '',
         PAIRING_STEPS,
         '',
@@ -50,7 +51,7 @@ export function waitForPairingCode(start) {
 
         timer = setTimeout(() => {
             finish(new Error('No llegó el código de vinculación. Vuelve a intentarlo.'));
-        }, 65_000);
+        }, 100_000);
 
         Promise.resolve()
             .then(() => start(update => {
