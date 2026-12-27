@@ -28,7 +28,7 @@ async function listDirectory(input) {
     const entries = await readdir(target, { withFileTypes: true });
     return entries
         .sort((a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name))
-        .map(entry => \`\${entry.isDirectory() ? '[DIR] ' : '[FILE]'} \${entry.name}\`)
+        .map(entry => `${entry.isDirectory() ? '[DIR] ' : '[FILE]'} ${entry.name}`)
         .join('\n') || '(carpeta vacía)';
 }
 
@@ -45,12 +45,12 @@ async function readPluginFile(input) {
     return readFile(target, 'utf8');
 }
 
-const handler = async (msg, { conn, args, isOwner, config }) => {
+const handler = async (msg, { conn, args, isOwner }) => {
     const chatId = msg.key.remoteJid;
 
     if (!isOwner) {
         return conn.sendMessage(chatId, {
-            text: '《✧》 Este comando es solo para owners.\\n> Usa *.menu* si quieres ver los comandos que sí puedes usar'
+            text: '《✧》 Este comando es solo para owners.\n> Usa *.menu* si quieres ver los comandos que sí puedes usar'
         }, { quoted: msg });
     }
 
@@ -77,7 +77,7 @@ const handler = async (msg, { conn, args, isOwner, config }) => {
             const output = await listDirectory(target);
             const fence = String.fromCharCode(96).repeat(3);
             return conn.sendMessage(chatId, {
-                text: \`《✿》 CONTENIDO: \${target}\n\n\${fence}text\n\${output.slice(0, MAX_OUTPUT)}\n\${fence}\`
+                text: `《✿》 CONTENIDO: ${target}\n\n${fence}text\n${output.slice(0, MAX_OUTPUT)}\n${fence}`
             }, { quoted: msg });
         }
 
@@ -85,7 +85,7 @@ const handler = async (msg, { conn, args, isOwner, config }) => {
             const output = await readPluginFile(target);
             const fence = String.fromCharCode(96).repeat(3);
             return conn.sendMessage(chatId, {
-                text: \`《✿》 ARCHIVO: \${target}\n\n\${fence}js\n\${output}\n\${fence}\`
+                text: `《✿》 ARCHIVO: ${target}\n\n${fence}js\n${output}\n${fence}`
             }, { quoted: msg });
         }
 
@@ -94,7 +94,7 @@ const handler = async (msg, { conn, args, isOwner, config }) => {
         }, { quoted: msg });
     } catch (error) {
         return conn.sendMessage(chatId, {
-            text: \`《✧》 \${error.message}\`
+            text: `《✧》 ${error.message}`
         }, { quoted: msg });
     }
 };
