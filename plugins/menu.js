@@ -21,7 +21,7 @@ const CATEGORY_NAMES = {
 
 const clean = value => String(value || '')
     .normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9_-]/g, '');
 
@@ -103,19 +103,19 @@ const handler = async (msg, { conn, plugins, isOwner, isBotOwner, config, args =
             '',
             ...entries.map(item => {
                 const aliasText = item.aliases.length ? ` | Alias: ${item.aliases.map(alias => prefix[0] + alias).join(', ')}` : '';
-                return `『✧』 ${prefix[0]}${item.canonical}${aliasText}\\n${item.description}`;
+                return `『✧』 ${prefix[0]}${item.canonical}${aliasText}\n${item.description}`;
             }),
             '',
             '『❀』 Usa el botón para volver a las categorías.',
         ];
 
         const back = await sendList(
-            conn, chatId, msg, lines.join('\\n'), 'LAG System',
+            conn, chatId, msg, lines.join('\n'), 'LAG System',
             'Volver',
             [{ title: '『✧』 Volver a categorías', rowId: `${prefix[0]}menu categorias`, description: 'Ver todas las categorías disponibles' }]
         );
         if (back) return back;
-        return conn.sendMessage(chatId, { text: lines.join('\\n') }, { quoted: msg });
+        return conn.sendMessage(chatId, { text: lines.join('\n') }, { quoted: msg });
     }
 
     if (subcommand === 'categorias') {
@@ -133,7 +133,7 @@ const handler = async (msg, { conn, plugins, isOwner, isBotOwner, config, args =
         );
         if (sent) return sent;
         return conn.sendMessage(chatId, {
-            text: ['『✧』 CATEGORÍAS', ...rows.map(row => `• ${row.title}: ${row.rowId}`)].join('\\n'),
+            text: ['『✧』 CATEGORÍAS', ...rows.map(row => `• ${row.title}: ${row.rowId}`)].join('\n'),
         }, { quoted: msg });
     }
 
@@ -145,19 +145,19 @@ const handler = async (msg, { conn, plugins, isOwner, isBotOwner, config, args =
         `『❀』Prefijos: (${prefix.map(item => `'${item}'`).join(' · ')})`,
         '',
         'Powered by Lag System',
-    ].join('\\n');
+    ].join('\n');
 
     const sent = await sendList(
         conn, chatId, msg, greeting, 'Powered by Lag System',
         'Seleccionar categoría',
-        [{ title: 'Menú', rows: [{ title: '『✧』 Seleccionar categoría', rowId: `${prefix[0]}menu categorias`, description: 'Explora los comandos por categoría' }] }]
+        [{ title: '『✧』 Seleccionar categoría', rowId: `${prefix[0]}menu categorias`, description: 'Explora los comandos por categoría' }]
     );
     if (sent) return sent;
 
     return conn.sendMessage(chatId, {
-        text: greeting + '\\n\\n' + [...grouped.keys()].map(key =>
+        text: greeting + '\n\n' + [...grouped.keys()].map(key =>
             `• ${CATEGORY_NAMES[key] || key}: ${prefix[0]}menu categoria ${clean(key)}`
-        ).join('\\n'),
+        ).join('\n'),
         mentions: [msg.key.participant || chatId],
     }, { quoted: msg });
 };
