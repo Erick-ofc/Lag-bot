@@ -149,7 +149,9 @@ export default async function handler(sock, message, plugins, botConfig = config
     const sessionType = botConfig.tipo === 'Principal' ? 'principal' : botConfig.tipo === 'Main' ? 'main' : botConfig.tipo === 'Sub' ? 'subbots' : 'premium';
     const sessionKey = `${sessionType}:${botConfig.sessionId || 'principal'}`;
     const promptHandled = await consumePrompt({
-        sock, message, text, chatId, senderKey, sessionKey,
+        sock, message, text, chatId, senderKey,
+        senderAliases: [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid].filter(Boolean),
+        sessionKey,
         senderNumber: senderIdentity.phoneNumber,
         isFromMe: Boolean(message.key?.fromMe),
     });
