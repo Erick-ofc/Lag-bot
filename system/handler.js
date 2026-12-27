@@ -156,7 +156,6 @@ function createCommandConnection(sock, botConfig) {
 
 export default async function handler(sock, message, plugins, botConfig = config) {
     if (!message?.message) return;
-    if (message.key?.fromMe && botConfig.self !== true) return;
 
     const chatId = message.key.remoteJid;
     if (!chatId || chatId === 'status@broadcast' || chatId.endsWith('@broadcast')) return;
@@ -271,7 +270,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         : (botSocketIdentity?.jid || sock.user?.id || '');
     const senderNumber = senderIdentity.phoneNumber;
     const isBotOwner = Boolean(
-        (message.key?.fromMe && botConfig.self === true)
+        message.key?.fromMe
         || (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
         || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
     );
