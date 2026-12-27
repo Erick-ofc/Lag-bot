@@ -196,17 +196,43 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                 return;
             }
             if (selected === 'reenviadochannel') {
-                const enabled = config.reenviadochannel === false;
-                await saveFunction({ config, sessionId }, { reenviadochannel: enabled });
-                await conn.sendMessage(chatId, {
-                    text: `《✿》 Reenviado del canal ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\\nLas respuestas de los comandos mostrarán el canal de origen.' : ''}`,
-                });
+                await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                    '《❀》 ¿Quieres mostrar el reenviado del canal en las respuestas?',
+                    async value => {
+                        const choice = value.trim().toLowerCase();
+                        if (!['on', 'off'].includes(choice)) {
+                            await conn.sendMessage(chatId, { text: '《✧》 Opción no válida. Selecciona ON u OFF.' });
+                            return;
+                        }
+                        const enabled = choice === 'on';
+                        await saveFunction({ config, sessionId }, { reenviadochannel: enabled });
+                        await conn.sendMessage(chatId, {
+                            text: `《✿》 Reenviado del canal ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\\nLas respuestas de los comandos mostrarán el canal de origen.' : ''}`,
+                        });
+                    }, [
+                        { title: 'Activar (ON)', id: 'on' },
+                        { title: 'Desactivar (OFF)', id: 'off' },
+                    ]);
                 return;
             }
             if (selected === 'self') {
-                const enabled = config.self !== true;
-                await save({ config, sessionId }, { self: enabled });
-                await conn.sendMessage(chatId, { text: `《✿》 Modo Self ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\nAhora puedes enviar comandos desde la propia cuenta vinculada.' : ''}` });
+                await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                    '《❀》 ¿Quieres activar o desactivar el Modo Self?',
+                    async value => {
+                        const choice = value.trim().toLowerCase();
+                        if (!['on', 'off'].includes(choice)) {
+                            await conn.sendMessage(chatId, { text: '《✧》 Opción no válida. Selecciona ON u OFF.' });
+                            return;
+                        }
+                        const enabled = choice === 'on';
+                        await save({ config, sessionId }, { self: enabled });
+                        await conn.sendMessage(chatId, {
+                            text: `《✿》 Modo Self ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\\nAhora puedes enviar comandos desde la propia cuenta vinculada.' : ''}`,
+                        });
+                    }, [
+                        { title: 'Activar (ON)', id: 'on' },
+                        { title: 'Desactivar (OFF)', id: 'off' },
+                    ]);
                 return;
             }
             await conn.sendMessage(chatId, { text: 'Opción desconocida. Escribe .setbot para abrir el panel.' });
