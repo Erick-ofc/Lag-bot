@@ -83,7 +83,8 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
         chatId,
         senderKey: key,
         onAnswer: async (choice, answerMsg) => {
-            const selected = choice.toLowerCase().trim();
+            const rawChoice = String(choice || '').toLowerCase().trim();
+            const selected = menu.find(item => item.id === rawChoice || item.title.toLowerCase() === rawChoice)?.id || rawChoice;
             if (selected === 'prefix') {
                 await prompt({ ...context, config, sessionId }, conn, answerMsg,
                     '《❀》 Mándame tu prefijo nuevo. Pueden ser varios o uno, tienes (20) segundos para escribirlo. Ejemplo: . # !',
