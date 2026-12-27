@@ -5,18 +5,18 @@ export const PAIRING_STEPS = [
     '『4』☞ Pulsa Vincular un dispositivo',
     '『5』☞ Selecciona Vincular con número de teléfono',
     '『6』☞ Introduce el código y confirma.',
-].join('\\n');
+].join('\n');
 
 export async function sendPairingCode(conn, chatId, code, quoted, label = 'SUB-BOT') {
     const body = [
-        `*◢ CONEXIÓN - ${label} ◣*`,
+        \`*◢ CONEXIÓN - \${label} ◣*\`,
         '',
-        `《✿》 Tu código de vinculación es: *${code}*`,
+        \`《✿》 Tu código de vinculación es: *\${code}*\`,
         '',
         PAIRING_STEPS,
         '',
         '> Intenta introducirlo rápido. El código vence en 60 segundos; después ya no servirá.',
-    ].join('\\n');
+    ].join('\n');
 
     return conn.sendMessage(chatId, {
         interactive: {
