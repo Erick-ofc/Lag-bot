@@ -3,13 +3,13 @@ import { sendPairingCode, waitForPairingCode } from '../../system/pairing.js';
 
 const handler = async (msg, { conn, args, senderNumber, senderJid }) => {
     const chatId = msg.key.remoteJid;
-    const supplied = String(args[0] || '').replace(/\\D/g, '');
-    const detected = String(senderNumber || (String(senderJid || '').endsWith('@s.whatsapp.net') ? senderJid.split('@')[0] : '')).replace(/\\D/g, '');
+    const supplied = String(args[0] || '').replace(/\D/g, '');
+    const detected = String(senderNumber || (String(senderJid || '').endsWith('@s.whatsapp.net') ? senderJid.split('@')[0] : '')).replace(/\D/g, '');
     const phoneNumber = supplied || detected;
 
     if (!phoneNumber) {
         return conn.sendMessage(chatId, {
-            text: '《✧》No pude obtener tu número. Escribe tu número en .code, ejemplo: .code 549xxxx',
+            text: '《✧》No pude obtener tu número escribe tu número en .code ejemplo .code 549xxxx',
         }, { quoted: msg });
     }
     if (phoneNumber.length < 8 || phoneNumber.length > 15) {
@@ -24,7 +24,7 @@ const handler = async (msg, { conn, args, senderNumber, senderJid }) => {
         }));
         await sendPairingCode(conn, chatId, code, msg, 'SUB-BOTS');
     } catch (error) {
-        await conn.sendMessage(chatId, { text: `《✧》No se pudo iniciar la vinculación: ${error.message}` }, { quoted: msg });
+        await conn.sendMessage(chatId, { text: \`《✧》No se pudo iniciar la vinculación: \${error.message}\` }, { quoted: msg });
     }
 };
 
