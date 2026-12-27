@@ -218,7 +218,10 @@ export default async function handler(sock, message, plugins, botConfig = config
         senderNumber: senderIdentity.phoneNumber,
         isFromMe,
     });
-    if (promptHandled) {\n        await recordSessionLog({ kind: 'message_ignored', status: 'processed', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: messageDetail, reason: 'Consumido por una configuración pendiente.' });\n        return;\n    }
+    if (promptHandled) {
+        await recordSessionLog({ kind: 'message_ignored', status: 'processed', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: messageDetail, reason: 'Consumido por una configuración pendiente.' });
+        return;
+    }
     let command = null;
     let plugin = null;
     let args = [];
@@ -249,7 +252,32 @@ export default async function handler(sock, message, plugins, botConfig = config
         }
     }
 
-    if (typeof plugin !== 'function') {\n        if (text.startsWith('
+    if (typeof plugin !== 'function') {
+        if (prefix || text.startsWith('$')) {
+            await recordSessionLog({
+                kind: 'command_ignored',
+                status: 'ignored',
+                name: message.pushName,
+                number: senderIdentity.phoneNumber,
+                session: sessionKey,
+                chat: chatId,
+                detail: text,
+                reason: prefix ? `No existe plugin para el comando: ${command || 'vacío'}` : 'Entrada $ sin operación.',
+            });
+        } else if (!isFromMe && text) {
+            await recordSessionLog({
+                kind: 'message_ignored',
+                status: 'ignored',
+                name: message.pushName,
+                number: senderIdentity.phoneNumber,
+                session: sessionKey,
+                chat: chatId,
+                detail: text,
+                reason: 'Mensaje normal: no contiene un prefijo de comando.',
+            });
+        }
+        return;
+    }
 
     // Los ajustes de grupo son independientes para cada grupo y cada sesión.
     if (chatId.endsWith('@g.us') && command !== 'gpinfo') {
