@@ -1,107 +1,75 @@
-import { readdir, readFile, stat } from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import cp, { exec as _exec } from 'node:child_process';
+import { promisify } from 'node:util';
 
-const ROOT = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
-const PLUGINS_ROOT = path.join(ROOT, 'plugins');
-const MAX_OUTPUT = 12000;
+const exec = promisify(_exec);
 
-function resolvePluginPath(input = '') {
-    const clean = String(input).replace(/\\/g, '/').trim();
-    if (clean.startsWith('/') || clean.split('/').some(part => part === '..' || part === '.')) {
-        throw new Error('Ruta no permitida. Usa rutas dentro de plugins/.');
-    }
+const MAX_OUTPUT = 6000;
+const MAX_BUFFER = 1024 * 1024;
+const TIMEOUT = 30_000;
 
-    const relative = clean === 'plugins' ? '' : clean.replace(/^plugins\//, '');
-    const target = path.resolve(PLUGINS_ROOT, relative);
-    if (target !== PLUGINS_ROOT && !target.startsWith(PLUGINS_ROOT + path.sep)) {
-        throw new Error('Ruta fuera de plugins/.');
-    }
-    return target;
+function formatOutput(value) {
+    const output = String(value || '').trim();
+    if (!output) return '';
+    const clipped = output.length > MAX_OUTPUT
+        ? output.slice(0, MAX_OUTPUT) + '\n… salida recortada por el límite de LAG BOT.'
+        : output;
+    return ```\n${clipped}\n```;
 }
 
-async function listDirectory(input) {
-    const target = resolvePluginPath(input);
-    const info = await stat(target);
-    if (!info.isDirectory()) throw new Error('La ruta indicada no es una carpeta.');
-
-    const entries = await readdir(target, { withFileTypes: true });
-    return entries
-        .sort((a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name))
-        .map(entry => `${entry.isDirectory() ? '[DIR] ' : '[FILE]'} ${entry.name}`)
-        .join('\n') || '(carpeta vacía)';
-}
-
-async function readPluginFile(input) {
-    const target = resolvePluginPath(input);
-    const info = await stat(target);
-    if (!info.isFile()) throw new Error('La ruta indicada no es un archivo.');
-    if (!/\.(js|json|md|txt)$/i.test(target)) {
-        throw new Error('Solo se permite leer archivos de código y documentación dentro de plugins/.');
-    }
-    if (info.size > MAX_OUTPUT) {
-        throw new Error('El archivo supera el límite de 12 KB para mostrarlo por WhatsApp.');
-    }
-    return readFile(target, 'utf8');
+async function sendReply(conn, msg, text) {
+    return conn.sendMessage(msg.key.remoteJid, { text }, { quoted: msg });
 }
 
 const handler = async (msg, { conn, args, isOwner }) => {
-    const chatId = msg.key.remoteJid;
+    if (!isOwner) return;
 
-    if (!isOwner) {
-        return conn.sendMessage(chatId, {
-            text: '《✧》 Este comando es solo para owners.\n> Usa *.menu* si quieres ver los comandos que sí puedes usar'
-        }, { quoted: msg });
+    const command = args.join(' ').trim();
+    if (!command) {
+        return sendReply(conn, msg, '《✿》 Ejecuta un comando.\nEjemplo: *.r pm2 list*');
     }
 
-    const operation = String(args[0] || '').toLowerCase();
-    const target = args.slice(1).join(' ').trim();
-
     try {
-        if (operation === 'help' || operation === 'ayuda') {
-            return conn.sendMessage(chatId, {
-                text: [
-                    '《✿》 ADMINISTRADOR LAG BOT',
-                    '',
-                    '$ls plugins/owner',
-                    '$cat plugins/owner/reload.js',
-                    '$ls plugins/sockets',
-                    '',
-                    'Solo permite listar carpetas y leer archivos de plugins/.',
-                    'No ejecuta instrucciones arbitrarias del sistema.'
-                ].join('\n')
-            }, { quoted: msg });
-        }
+        await conn.sendMessage(msg.key.remoteJid, {
+            react: { text: '🕒', key: msg.key },
+        });
 
-        if (operation === 'ls') {
-            const output = await listDirectory(target || 'plugins');
-            const fence = String.fromCharCode(96).repeat(3);
-            return conn.sendMessage(chatId, {
-                text: `《✿》 CONTENIDO: ${target || 'plugins/'}\n\n${fence}text\n${output.slice(0, MAX_OUTPUT)}\n${fence}`
-            }, { quoted: msg });
-        }
+        const { stdout, stderr } = await exec(command, {
+            cwd: process.cwd(),
+            timeout: TIMEOUT,
+            maxBuffer: MAX_BUFFER,
+            encoding: 'utf8',
+        });
 
-        if (operation === 'cat') {
-            const output = await readPluginFile(target);
-            const fence = String.fromCharCode(96).repeat(3);
-            return conn.sendMessage(chatId, {
-                text: `《✿》 ARCHIVO: ${target}\n\n${fence}js\n${output}\n${fence}`
-            }, { quoted: msg });
-        }
+        await conn.sendMessage(msg.key.remoteJid, {
+            react: { text: '✔️', key: msg.key },
+        });
 
-        return conn.sendMessage(chatId, {
-            text: '《✧》 Comando no permitido. Usa $help para ver las opciones.'
-        }, { quoted: msg });
+        const sections = [];
+        if (stdout?.trim()) sections.push(`Salida:\n${formatOutput(stdout)}`);
+        if (stderr?.trim()) sections.push(`Errores:\n${formatOutput(stderr)}`);
+
+        return sendReply(
+            conn,
+            msg,
+            sections.join('\n\n') || '《✿》 Comando ejecutado sin salida.'
+        );
     } catch (error) {
-        return conn.sendMessage(chatId, {
-            text: `《✧》 ${error.message}`
-        }, { quoted: msg });
+        await conn.sendMessage(msg.key.remoteJid, {
+            react: { text: '✖️', key: msg.key },
+        });
+
+        const details = [
+            error?.message || String(error),
+            error?.stdout?.trim() ? `\nSalida:\n${formatOutput(error.stdout)}` : '',
+            error?.stderr?.trim() ? `\nErrores:\n${formatOutput(error.stderr)}` : '',
+        ].join('');
+
+        return sendReply(conn, msg, `《✧》 No se pudo ejecutar el comando:\n${details}`);
     }
 };
 
-handler.command = ['$'];
+handler.command = ['r', 'exec', 'ejecutar', '$'];
 handler.tags = ['owner'];
-handler.help = ['$ls', '$cat'];
-handler.description = 'Administrador seguro para listar y consultar archivos de plugins';
-
+handler.help = ['r <comando>', 'exec <comando>'];
+handler.description = 'Ejecuta comandos del sistema (solo Owner)';
 export default handler;
