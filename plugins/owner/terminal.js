@@ -7,12 +7,13 @@ const PLUGINS_ROOT = path.join(ROOT, 'plugins');
 const MAX_OUTPUT = 12000;
 
 function resolvePluginPath(input = '') {
-    const clean = String(input).replace(/\\\\/g, '/').trim();
+    const clean = String(input).replace(/\\/g, '/').trim();
     if (!clean || clean.startsWith('/') || clean.split('/').some(part => !part || part === '..' || part === '.')) {
         throw new Error('Ruta no permitida. Usa rutas dentro de plugins/.');
     }
 
-    const target = path.resolve(PLUGINS_ROOT, clean.replace(/^plugins\\//, ''));
+    const relative = clean.replace(/^plugins\//, '');
+    const target = path.resolve(PLUGINS_ROOT, relative);
     if (target !== PLUGINS_ROOT && !target.startsWith(PLUGINS_ROOT + path.sep)) {
         throw new Error('Ruta fuera de plugins/.');
     }
@@ -27,15 +28,15 @@ async function listDirectory(input) {
     const entries = await readdir(target, { withFileTypes: true });
     return entries
         .sort((a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name))
-        .map(entry => `${entry.isDirectory() ? '[DIR] ' : '[FILE]'} ${entry.name}`)
-        .join('\\n') || '(carpeta vacía)';
+        .map(entry => \`\${entry.isDirectory() ? '[DIR] ' : '[FILE]'} \${entry.name}\`)
+        .join('\n') || '(carpeta vacía)';
 }
 
 async function readPluginFile(input) {
     const target = resolvePluginPath(input);
     const info = await stat(target);
     if (!info.isFile()) throw new Error('La ruta indicada no es un archivo.');
-    if (!/\\.(js|json|md|txt)$/i.test(target)) {
+    if (!/\.(js|json|md|txt)$/i.test(target)) {
         throw new Error('Solo se permite leer archivos de código y documentación dentro de plugins/.');
     }
     if (info.size > MAX_OUTPUT) {
@@ -68,21 +69,23 @@ const handler = async (msg, { conn, args, isBotOwner, config }) => {
                     '',
                     'Solo permite listar carpetas y leer archivos de plugins/.',
                     'No ejecuta instrucciones arbitrarias del sistema.'
-                ].join('\\n')
+                ].join('\n')
             }, { quoted: msg });
         }
 
         if (operation === 'ls') {
             const output = await listDirectory(target);
+            const fence = String.fromCharCode(96).repeat(3);
             return conn.sendMessage(chatId, {
-                text: `《✿》 CONTENIDO: ${target || 'plugins'}\\n\\n\\`\\`\\`text\\n${output.slice(0, MAX_OUTPUT)}\\n\\`\\`\\``
+                text: \`《✿》 CONTENIDO: \${target}\n\n\${fence}text\n\${output.slice(0, MAX_OUTPUT)}\n\${fence}\`
             }, { quoted: msg });
         }
 
         if (operation === 'cat') {
             const output = await readPluginFile(target);
+            const fence = String.fromCharCode(96).repeat(3);
             return conn.sendMessage(chatId, {
-                text: `《✿》 ARCHIVO: ${target}\\n\\n\\`\\`\\`js\\n${output}\\n\\`\\`\\``
+                text: \`《✿》 ARCHIVO: \${target}\n\n\${fence}js\n\${output}\n\${fence}\`
             }, { quoted: msg });
         }
 
@@ -91,7 +94,7 @@ const handler = async (msg, { conn, args, isBotOwner, config }) => {
         }, { quoted: msg });
     } catch (error) {
         return conn.sendMessage(chatId, {
-            text: `《✧》 ${error.message}`
+            text: \`《✧》 \${error.message}\`
         }, { quoted: msg });
     }
 };
