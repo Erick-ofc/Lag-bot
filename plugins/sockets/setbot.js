@@ -34,7 +34,7 @@ async function prompt(context, conn, msg, question, onAnswer, options = []) {
 
 const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context }) => {
     const chatId = msg.key.remoteJid;
-    if (!isBotOwner) return conn.sendMessage(chatId, { text: '《✿》 Solo el propietario de esta sesión puede cambiar su configuración.' }, { quoted: msg });
+    if (!isBotOwner) return conn.sendMessage(chatId, { text: '《✧》 Este comando es solo para el dueño de este socket' }, { quoted: msg });
 
     const banner = config.banner;
     if (banner && /^https?:\/\//i.test(banner)) {
@@ -126,7 +126,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
 };
 
 handler.command = ['setbot'];
-handler.tags = ['owner'];
+handler.tags = ['socket-owner'];
 handler.help = ['setbot'];
 handler.description = 'Abre el panel interactivo de configuración del bot';
 export default handler;
