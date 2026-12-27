@@ -203,7 +203,7 @@ export default async function handler(sock, message, plugins, botConfig = config
     const messageDetail = text || Object.keys(message.message || {}).join(', ') || 'Mensaje sin texto';
     await recordSessionLog({
         kind: messageKind,
-        status: 'received',
+        status: messageKind === 'message_sent' ? 'sent' : 'received',
         name: message.pushName || (message.key?.fromMe ? 'Cuenta del bot' : 'Usuario'),
         number: senderIdentity.phoneNumber,
         session: sessionKey,
@@ -229,7 +229,10 @@ export default async function handler(sock, message, plugins, botConfig = config
 
     if (text.startsWith('$')) {
         const shellInput = text.slice(1).trim();
-        if (!shellInput) return;
+        if (!shellInput) {
+            await recordSessionLog({ kind: 'command_ignored', status: 'ignored', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'Falta el nombre de la operación después de $.' });
+            return;
+        }
         const [operation, ...rest] = shellInput.split(/\s+/);
         command = '$';
         args = [operation, ...rest].filter(Boolean);
@@ -293,6 +296,7 @@ export default async function handler(sock, message, plugins, botConfig = config
                 if (participant?.admin !== 'admin' && participant?.admin !== 'superadmin') { await recordSessionLog({ kind: 'command_ignored', status: 'blocked', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'onlyadmin está activado y el remitente no es administrador.' }); return; }
             } catch (error) {
                 console.error('[LAG BOT] No se pudieron comprobar los permisos del grupo:', error);
+                await recordSessionLog({ kind: 'command_ignored', status: 'error', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'No se pudieron comprobar los administradores del grupo.', error: error?.stack || error?.message });
                 return;
             }
         }
