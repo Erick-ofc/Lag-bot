@@ -40,7 +40,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
     const botName = config.nombre || config.name || 'LAG BOT';
     const panelMessage = {
         interactive: {
-            body: `Ξ《❀》 *panel de configuración de ${botName}*\\nAquí puedes configurar tu bot desde el botón de abajo, gracias por ser parte del sistema de bots de lag system - locos y asociados`,
+            body: `Ξ《❀》 *panel de configuración de ${botName}*\nAquí puedes configurar tu bot desde el botón de abajo, gracias por ser parte del sistema de bots de lag system - locos y asociados`,
             footer: 'LAG BOT · Powered by Lag System',
             nativeFlow: {
                 buttons: [{
@@ -59,7 +59,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
         },
     };
 
-    if (config.banner && /^https?:\\/\\//i.test(config.banner)) {
+    if (config.banner && /^https?:/i.test(config.banner)) {
         panelMessage.interactive.header = {
             title: botName,
             image: { url: config.banner },
@@ -71,7 +71,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
     } catch (error) {
         console.error('[LAG BOT] No se pudo enviar el panel interactivo:', error);
         await conn.sendMessage(chatId, {
-            text: `Ξ《❀》 *panel de configuración de ${botName}*\\nAquí puedes configurar tu bot desde el botón de abajo, gracias por ser parte del sistema de bots de lag system - locos y asociados\\n\\n《✧》 No se pudo cargar el selector interactivo.`,
+            text: `Ξ《❀》 *panel de configuración de ${botName}*\nAquí puedes configurar tu bot desde el botón de abajo, gracias por ser parte del sistema de bots de lag system - locos y asociados\n\n《✧》 No se pudo cargar el selector interactivo.`,
         }, { quoted: msg });
         return;
     }
@@ -151,7 +151,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                                 if (phone.length < 8 || phone.length > 15) return conn.sendMessage(chatId, { text: '《✧》 Número no válido. Usa entre 8 y 15 dígitos.' });
                                 const lidMap = { ...(config.lidMap || {}), [lid]: phone };
                                 await save({ config, sessionId }, { lidMap });
-                                await conn.sendMessage(chatId, { text: '《✿》 Traducción manual guardada.\\nLID: ' + lid + '\\nNúmero: ' + phone + '\\n\\nReinicia el bot para aplicar el cambio.' });
+                                await conn.sendMessage(chatId, { text: '《✿》 Traducción manual guardada.\nLID: ' + lid + '\nNúmero: ' + phone + '\n\nReinicia el bot para aplicar el cambio.' });
                             });
                     });
                 return;
