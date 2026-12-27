@@ -62,7 +62,7 @@ const handler = async (msg, { conn, isOwner, config }) => {
     } catch (error) {
         console.error('[LAG BOT] Error en actualización manual:', error);
         await conn.sendMessage(chatId, {
-            text: `《✧》 La actualización falló: ${error.message}\\nNo se reinició el bot.`
+            text: `《✧》 La actualización falló: ${error.message}\nNo se reinició el bot.`
         }, { quoted: msg });
     }
 };
