@@ -208,7 +208,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                         const enabled = choice === 'on';
                         await saveFunction({ config, sessionId }, { antiprivate: enabled });
                         await conn.sendMessage(chatId, {
-                            text: `《✿》 Antiprivado ${enabled ? 'activado' : 'desactivado'} para este bot.${enabled ? '\\nSolo se aplicará cuando la agenda de esta cuenta esté sincronizada.' : ''}`,
+                            text: `《✿》 Antiprivado ${enabled ? 'activado' : 'desactivado'} para este bot.${enabled ? '\nSolo se aplicará cuando la agenda de esta cuenta esté sincronizada.' : ''}`,
                         });
                     }, [
                         { title: 'Activar (ON)', id: 'on' },
@@ -248,7 +248,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                         const enabled = choice === 'on';
                         await save({ config, sessionId }, { self: enabled });
                         await conn.sendMessage(chatId, {
-                            text: `《✿》 Modo Self ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\\nAhora puedes enviar comandos desde la propia cuenta vinculada.' : ''}`,
+                            text: `《✿》 Modo Self ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\nAhora puedes enviar comandos desde la propia cuenta vinculada.' : ''}`,
                         });
                     }, [
                         { title: 'Activar (ON)', id: 'on' },
