@@ -37,15 +37,15 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
     if (!isBotOwner) return conn.sendMessage(chatId, { text: '《✿》 Solo el propietario de esta sesión puede cambiar su configuración.' }, { quoted: msg });
 
     const banner = config.banner;
-    if (banner && /^https?:\\/\\//i.test(banner)) {
+    if (banner && /^https?:\/\//i.test(banner)) {
         try {
-            await conn.sendMessage(chatId, { image: { url: banner }, caption: `《✿》 *${config.nombre || 'LAG BOT'} · SETBOT*\\nSelecciona qué deseas configurar.` }, { quoted: msg });
+            await conn.sendMessage(chatId, { image: { url: banner }, caption: `《✿》 *${config.nombre || 'LAG BOT'} · SETBOT*\nSelecciona qué deseas configurar.` }, { quoted: msg });
         } catch {
-            await conn.sendMessage(chatId, { text: `《✿》 *${config.nombre || 'LAG BOT'} · SETBOT*\\nSelecciona qué deseas configurar.` }, { quoted: msg });
+            await conn.sendMessage(chatId, { text: `《✿》 *${config.nombre || 'LAG BOT'} · SETBOT*\nSelecciona qué deseas configurar.` }, { quoted: msg });
         }
     }
     await conn.sendMessage(chatId, {
-        text: '《✿》 PANEL DE CONFIGURACIÓN\\nElige una sección. Puedes cancelar cualquier pregunta escribiendo cancelar.',
+        text: '《✿》 PANEL DE CONFIGURACIÓN\nElige una sección. Puedes cancelar cualquier pregunta escribiendo cancelar.',
         footer: 'LAG BOT · Configuración independiente por sesión',
         title: 'SETBOT',
         buttonText: 'Abrir configuración',
@@ -68,7 +68,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                         return;
                     }
                     await prompt({ ...context, config, sessionId }, conn, answerMsg, `Escribe tus ${count} prefijos separados por espacios. Ejemplo: . ! #`, async value => {
-                        const prefixes = [...new Set(value.trim().split(/[\\s,]+/).filter(Boolean))];
+                        const prefixes = [...new Set(value.trim().split(/[\s,]+/).filter(Boolean))];
                         if (prefixes.length !== count || prefixes.some(item => item.length > 5)) {
                             await conn.sendMessage(chatId, { text: `Debes escribir exactamente ${count} prefijos (máximo 5 caracteres cada uno).` });
                             return;
@@ -117,7 +117,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
             if (selected === 'self') {
                 const enabled = config.self !== true;
                 await save({ config, sessionId }, { self: enabled });
-                await conn.sendMessage(chatId, { text: `《✿》 Modo Self ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\\nAhora puedes enviar comandos desde la propia cuenta vinculada.' : ''}` });
+                await conn.sendMessage(chatId, { text: `《✿》 Modo Self ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\nAhora puedes enviar comandos desde la propia cuenta vinculada.' : ''}` });
                 return;
             }
             await conn.sendMessage(chatId, { text: 'Opción desconocida. Escribe .setbot para abrir el panel.' });
