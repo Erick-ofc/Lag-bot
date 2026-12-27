@@ -25,7 +25,7 @@ const handler = async (msg, { conn, args, isOwner }) => {
             `『✿』Comando: ${redeemCommand}`,
             '『✧』Si el bot no detecta tu número, agrega / y tu número al final.',
             'Ejemplo: .codepremium TOKEN / 549xxxxxxxx',
-        ].join('\\n');
+        ].join('\n');
 
         await conn.sendMessage(chatId, {
             interactive: {
