@@ -269,6 +269,9 @@ export default async function handler(sock, message, plugins, botConfig = config
         })
     );
 
+    // En modo Self, solo se aceptan comandos enviados por la propia cuenta del bot o su botowner.
+    if (botConfig.self === true && !isBotOwner) return;
+
     try {
         await plugin(message, {
             conn: createCommandConnection(sock, botConfig),
