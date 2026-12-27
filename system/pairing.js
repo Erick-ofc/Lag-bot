@@ -9,9 +9,9 @@ export const PAIRING_STEPS = [
 
 export async function sendPairingCode(conn, chatId, code, quoted, label = 'SUB-BOT') {
     const body = [
-        \`*◢ CONEXIÓN - \${label} ◣*\`,
+        `*◢ CONEXIÓN - ${label} ◣*`,
         '',
-        \`《✿》 Tu código de vinculación es: *\${code}*\`,
+        `《✿》 Tu código de vinculación es: *${code}*`,
         '',
         PAIRING_STEPS,
         '',
