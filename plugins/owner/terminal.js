@@ -8,11 +8,11 @@ const MAX_OUTPUT = 12000;
 
 function resolvePluginPath(input = '') {
     const clean = String(input).replace(/\\/g, '/').trim();
-    if (!clean || clean.startsWith('/') || clean.split('/').some(part => !part || part === '..' || part === '.')) {
+    if (clean.startsWith('/') || clean.split('/').some(part => part === '..' || part === '.')) {
         throw new Error('Ruta no permitida. Usa rutas dentro de plugins/.');
     }
 
-    const relative = clean.replace(/^plugins\//, '');
+    const relative = clean.replace(/^plugins\//, '').replace(/^\/$/, '');
     const target = path.resolve(PLUGINS_ROOT, relative);
     if (target !== PLUGINS_ROOT && !target.startsWith(PLUGINS_ROOT + path.sep)) {
         throw new Error('Ruta fuera de plugins/.');
@@ -74,10 +74,10 @@ const handler = async (msg, { conn, args, isOwner }) => {
         }
 
         if (operation === 'ls') {
-            const output = await listDirectory(target);
+            const output = await listDirectory(target || 'plugins');
             const fence = String.fromCharCode(96).repeat(3);
             return conn.sendMessage(chatId, {
-                text: `《✿》 CONTENIDO: ${target}\n\n${fence}text\n${output.slice(0, MAX_OUTPUT)}\n${fence}`
+                text: `《✿》 CONTENIDO: ${target || 'plugins/'}\n\n${fence}text\n${output.slice(0, MAX_OUTPUT)}\n${fence}`
             }, { quoted: msg });
         }
 
