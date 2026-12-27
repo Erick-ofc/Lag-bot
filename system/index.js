@@ -13,7 +13,7 @@ function showBanner() {
     console.log('────────────────────────────────────');
     console.log('🚀  Sistema principal iniciado');
     console.log(`✅  Comandos correctos: ${stats.success}`);
-    console.log(`⚠️  Comandos con error: ${stats.errors}`);
+    console.log(`⚠️  Comandos con errores: ${stats.errors}`);
     console.log('🖥️  Panel: Pterodactyl');
     console.log('────────────────────────────────────');
     console.log('');
