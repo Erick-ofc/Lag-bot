@@ -214,17 +214,6 @@ export default async function handler(sock, message, plugins, botConfig = config
         detail: messageDetail,
         reason: eventType,
     });
-    const promptHandled = await consumePrompt({
-        sock, message, text, chatId, senderKey,
-        senderAliases: [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid].filter(Boolean),
-        sessionKey,
-        senderNumber: senderIdentity.phoneNumber,
-        isFromMe,
-    });
-    if (promptHandled) {
-        await recordSessionLog({ kind: 'message_ignored', status: 'processed', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: messageDetail, reason: 'Consumido por una configuración pendiente.' });
-        return;
-    }
     let command = null;
     let plugin = null;
     let args = [];
@@ -258,7 +247,20 @@ export default async function handler(sock, message, plugins, botConfig = config
         }
     }
 
+    // Un comando válido tiene prioridad sobre cualquier respuesta de configuración pendiente.
+    // Así, una entrada como .ping o .p nunca queda consumida accidentalmente por un prompt.
     if (typeof plugin !== 'function') {
+        const promptHandled = await consumePrompt({
+            sock, message, text, chatId, senderKey,
+            senderAliases: [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid].filter(Boolean),
+            sessionKey,
+            senderNumber: senderIdentity.phoneNumber,
+            isFromMe,
+        });
+        if (promptHandled) {
+            await recordSessionLog({ kind: 'message_ignored', status: 'processed', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: messageDetail, reason: 'Consumido por una configuración pendiente.' });
+            return;
+        }
         if (prefix || text.startsWith('$')) {
             await recordSessionLog({
                 kind: 'command_ignored',
