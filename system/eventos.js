@@ -2,6 +2,49 @@ import { loadFunctionConfig, loadWelcomeConfig } from './intdb.js';
 
 const listeners = new Map();
 
+const WHATSAPP_LINK = /(?:https?:\\/\\/)?(?:www\\.)?(?:chat\\.whatsapp\\.com|wa\\.me|whatsapp\\.com)\\/[^\\s]+/i;
+const ANY_LINK = /(?:https?:\\/\\/|www\\.)[^\\s]+/i;
+const PLATFORM_DOMAINS = {
+    tiktok: /(?:tiktok\\.com|vm\\.tiktok\\.com)/i,
+    instagram: /instagram\\.com/i,
+    facebook: /(?:facebook\\.com|fb\\.watch)/i,
+    youtube: /(?:youtube\\.com|youtu\\.be)/i,
+    telegram: /(?:t\\.me|telegram\\.me)/i,
+};
+
+async function moderateAntilink(message, { sock, config }) {
+    if (!message?.message || message.key?.fromMe) return;
+    const chatId = message.key?.remoteJid || '';
+    if (!chatId.endsWith('@g.us')) return;
+    const settings = config?.antilink || { enabled: true, mode: 'whatsapp', platforms: [] };
+    if (settings.enabled === false) return;
+    const text = [
+        message.message.conversation,
+        message.message.extendedTextMessage?.text,
+        message.message.imageMessage?.caption,
+        message.message.videoMessage?.caption,
+        message.message.documentMessage?.caption,
+    ].filter(Boolean).join(' ');
+    const mode = settings.mode || 'whatsapp';
+    let hasLink = mode === 'all' ? ANY_LINK.test(text) : WHATSAPP_LINK.test(text);
+    if (mode === 'custom') {
+        hasLink = (settings.platforms || []).some(name => PLATFORM_DOMAINS[name] && PLATFORM_DOMAINS[name].test(text));
+    }
+    if (!hasLink) return;
+    try {
+        const metadata = await sock.groupMetadata(chatId);
+        const sender = message.key.participant || message.key.remoteJid;
+        const senderEntry = metadata.participants?.find(item => item.id === sender);
+        const botId = sock.user?.id;
+        const botEntry = metadata.participants?.find(item => item.id === botId || item.id?.split(':')[0] === botId?.split(':')[0]);
+        if (senderEntry?.admin || !botEntry?.admin) return;
+        await sock.sendMessage(chatId, { delete: message.key });
+        await sock.sendMessage(chatId, { text: '《✿》 Enlace eliminado por el antilink.' });
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo aplicar antilink:', error);
+    }
+}
+
 export function onBotEvent(eventName, callback) {
     if (typeof callback !== 'function') throw new TypeError('El callback del evento debe ser una función.');
     const name = String(eventName);
@@ -42,7 +85,14 @@ export function attachBotEvents(sock, context = {}) {
     };
 
     const participantHandler = update => forward('group-participants.update', update);
-    const messageHandler = update => forward('messages.upsert', update);
+    const messageHandler = update => {
+        if (update?.type === 'notify') {
+            for (const message of update.messages || []) {
+                void moderateAntilink(message, { ...context, sock });
+            }
+        }
+        forward('messages.upsert', update);
+    };
 
     sock.ev.on('group-participants.update', participantHandler);
     sock.ev.on('messages.upsert', messageHandler);
