@@ -51,7 +51,11 @@ export function waitForPairingCode(start) {
             await start(update => {
                 if (update.status === 'pairing-code') finish(null, update.code);
                 else if (update.status === 'pairing-error') finish(update.error || new Error('No se pudo generar el código.'));
-                else if (update.status === 'logged-out') finish(new Error('La sesión fue cerrada.'));
+                else if (update.status === 'logged-out') {
+                    const detail = update.error || 'WhatsApp cerró la conexión.';
+                    const code = update.statusCode ? ` (código ${update.statusCode})` : '';
+                    finish(new Error(`La sesión se cerró durante la vinculación: ${detail}${code}`));
+                }
             });
         } catch (error) {
             finish(error);
