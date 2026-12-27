@@ -5,6 +5,7 @@ import { saveFunctionConfig } from '../../system/intdb.js';
 const menu = [
     { title: 'Prefijos', id: 'prefix', description: 'Configura entre 1 y 3 prefijos' },
     { title: 'Antilink', id: 'antilink', description: 'WhatsApp, todas las plataformas o personalizado' },
+    { title: 'Antiprivado', id: 'antiprivate', description: 'Bloquea privados de números que no estén en la agenda' },
     { title: 'Nombre del bot', id: 'name', description: 'Cambia el nombre visible' },
     { title: 'Moneda', id: 'currency', description: 'Cambia la moneda del bot' },
     { title: 'Banner', id: 'banner', description: 'Cambia la imagen del panel' },
@@ -193,6 +194,26 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                                 await conn.sendMessage(chatId, { text: '《✿》 Traducción manual guardada.\nLID: ' + lid + '\nNúmero: ' + phone + '\n\nReinicia el bot para aplicar el cambio.' });
                             });
                     });
+                return;
+            }
+            if (selected === 'antiprivate') {
+                await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                    '《❀》 ¿Quieres activar o desactivar Antiprivado? Solo bloqueará números que no estén guardados en la agenda de esta cuenta. Si la agenda no está sincronizada, no bloqueará a nadie.',
+                    async value => {
+                        const choice = value.trim().toLowerCase();
+                        if (!['on', 'off'].includes(choice)) {
+                            await conn.sendMessage(chatId, { text: '《✧》 Opción no válida. Selecciona ON u OFF.' });
+                            return;
+                        }
+                        const enabled = choice === 'on';
+                        await saveFunction({ config, sessionId }, { antiprivate: enabled });
+                        await conn.sendMessage(chatId, {
+                            text: `《✿》 Antiprivado ${enabled ? 'activado' : 'desactivado'} para este bot.${enabled ? '\\nSolo se aplicará cuando la agenda de esta cuenta esté sincronizada.' : ''}`,
+                        });
+                    }, [
+                        { title: 'Activar (ON)', id: 'on' },
+                        { title: 'Desactivar (OFF)', id: 'off' },
+                    ]);
                 return;
             }
             if (selected === 'reenviadochannel') {
