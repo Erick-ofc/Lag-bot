@@ -45,12 +45,12 @@ async function readPluginFile(input) {
     return readFile(target, 'utf8');
 }
 
-const handler = async (msg, { conn, args, isBotOwner, config }) => {
+const handler = async (msg, { conn, args, isOwner, config }) => {
     const chatId = msg.key.remoteJid;
 
-    if (!isBotOwner || config.tipo !== 'Principal') {
+    if (!isOwner) {
         return conn.sendMessage(chatId, {
-            text: '《✧》 El administrador de archivos está reservado al propietario principal.'
+            text: '《✧》 Este comando es solo para owners.'
         }, { quoted: msg });
     }
 
