@@ -128,7 +128,7 @@ try {
                 console.log('');
 
                 if (restartNotice?.chatId && (update.sock || principalSession?.sock)) {
-                    const readyText = '『✰』Ya estoy listo y operando de nuevo jefe, listo para ejecutar comandos ദ്ദി（• ˕ •マ.ᐟ';
+                    const readyText = '《✿》 LAG BOT volvió a estar en línea y está listo para ejecutar comandos.';
                     (update.sock || principalSession.sock).sendMessage(restartNotice.chatId, { text: readyText })
                         .then(() => unlink(restartNoticePath))
                         .catch(error => console.error('[LAG BOT] No se pudo enviar el aviso de regreso:', error));
