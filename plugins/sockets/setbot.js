@@ -22,9 +22,9 @@ async function save(context, updates) {
     return saved;
 }
 
-async function prompt(context, conn, msg, question, onAnswer, options = []) {
+async function prompt(context, conn, msg, question, onAnswer, options = [], ttlMs = 2 * 60 * 1000) {
     const key = context.promptSenderKey || context.senderJid;
-    await askText({ sock: conn, chatId: msg.key.remoteJid, senderKey: key, sessionKey: context.sessionKey, question, options, quoted: msg });
+    await askText({ sock: conn, chatId: msg.key.remoteJid, senderKey: key, sessionKey: context.sessionKey, question, options, quoted: msg, ttlMs });
     setPromptHandler({
         sessionKey: context.sessionKey,
         chatId: msg.key.remoteJid,
@@ -85,22 +85,17 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
         onAnswer: async (choice, answerMsg) => {
             const selected = choice.toLowerCase().trim();
             if (selected === 'prefix') {
-                await prompt({ ...context, config, sessionId }, conn, answerMsg, '¿Cuántos prefijos quieres usar? Escribe 1, 2 o 3.', async countText => {
-                    const count = Number(countText.trim());
-                    if (![1, 2, 3].includes(count)) {
-                        await conn.sendMessage(chatId, { text: 'Cantidad no válida. Vuelve a escribir .setbot y elige Prefijos.' });
-                        return;
-                    }
-                    await prompt({ ...context, config, sessionId }, conn, answerMsg, `Escribe tus ${count} prefijos separados por espacios. Ejemplo: . ! #`, async value => {
-                        const prefixes = [...new Set(value.trim().split(/[\s,]+/).filter(Boolean))];
-                        if (prefixes.length !== count || prefixes.some(item => item.length > 5)) {
-                            await conn.sendMessage(chatId, { text: `Debes escribir exactamente ${count} prefijos (máximo 5 caracteres cada uno).` });
+                await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                    '《❀》 Mándame tu prefijo nuevo. Pueden ser varios o uno, tienes (20) segundos para escribirlo. Ejemplo: . # !',
+                    async value => {
+                        const prefixes = [...new Set(value.trim().split(/[\\s,]+/).filter(Boolean))];
+                        if (!prefixes.length || prefixes.length > 3 || prefixes.some(item => item.length > 5)) {
+                            await conn.sendMessage(chatId, { text: '《✧》 Prefijos no válidos. Envía de 1 a 3 prefijos, de máximo 5 caracteres cada uno.' });
                             return;
                         }
                         await save({ config, sessionId }, { prefix: prefixes });
-                        await conn.sendMessage(chatId, { text: `《✿》 Prefijos guardados: ${prefixes.join('  ')}` });
-                    });
-                });
+                        await conn.sendMessage(chatId, { text: `《❀》 Prefijos actualizados: ${prefixes.join('  ')}` });
+                    }, [], 20_000);
                 return;
             }
             if (selected === 'antilink') {
@@ -127,15 +122,46 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                 ]);
                 return;
             }
-            if (selected === 'name' || selected === 'currency' || selected === 'banner') {
-                const field = { name: 'nombre', currency: 'currency', banner: 'banner' }[selected];
-                const label = { name: 'nombre del bot', currency: 'moneda', banner: 'URL de imagen del banner' }[selected];
-                await prompt({ ...context, config, sessionId }, conn, answerMsg, `Escribe el nuevo ${label}.`, async value => {
-                    const clean = value.trim();
-                    if (!clean || clean.length > 300) return conn.sendMessage(chatId, { text: 'Valor no válido.' });
-                    await save({ config, sessionId }, { [field]: clean });
-                    await conn.sendMessage(chatId, { text: `《✿》 ${label} actualizado correctamente.` });
-                });
+            if (selected === 'currency') {
+                await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                    '《❀》 Escríbeme el nombre de la nueva moneda para este bot, tienes (20) segundos para escribirlo.',
+                    async value => {
+                        const currency = value.trim();
+                        if (!currency || currency.length > 20) {
+                            await conn.sendMessage(chatId, { text: '《✧》 Nombre de moneda no válido. Usa entre 1 y 20 caracteres.' });
+                            return;
+                        }
+                        await save({ config, sessionId }, { currency });
+                        await conn.sendMessage(chatId, { text: `《❀》 Moneda actualizada: ${currency}` });
+                    }, [], 20_000);
+                return;
+            }
+            if (selected === 'name') {
+                await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                    '《❀》 Escríbeme el nuevo nombre para este bot, tienes (20) segundos para escribirlo.',
+                    async value => {
+                        const nombre = value.trim();
+                        if (!nombre || nombre.length > 40) {
+                            await conn.sendMessage(chatId, { text: '《✧》 Nombre no válido. Usa entre 1 y 40 caracteres.' });
+                            return;
+                        }
+                        await save({ config, sessionId }, { nombre });
+                        await conn.sendMessage(chatId, { text: `《❀》 Nombre del bot actualizado: ${nombre}` });
+                    }, [], 20_000);
+                return;
+            }
+            if (selected === 'banner') {
+                await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                    '《❀》 Envíame la URL de tu nuevo banner. Puedes conseguirla enviando una foto al chat y respondiéndola con .tourl; después pega aquí la URL que te devuelva. Tienes (20) segundos para escribirla.',
+                    async value => {
+                        const banner = value.trim();
+                        if (!/^https?:\\/\\//i.test(banner) || banner.length > 2000) {
+                            await conn.sendMessage(chatId, { text: '《✧》 URL no válida. Usa el enlace que te devuelve .tourl.' });
+                            return;
+                        }
+                        await save({ config, sessionId }, { banner });
+                        await conn.sendMessage(chatId, { text: '《❀》 Banner actualizado correctamente. Ya aparecerá en el próximo panel.' });
+                    }, [], 20_000);
                 return;
             }
             if (selected === 'lidmap') {
