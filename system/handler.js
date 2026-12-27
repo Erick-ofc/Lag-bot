@@ -159,16 +159,17 @@ export default async function handler(sock, message, plugins, botConfig = config
         }
     }
 
-    try {
-        const activity = await recordActivity(message, plugin ? command : null);
-        if (activity?.unlocked?.length) {
-            await notifyUnlocked(sock, message, activity.unlocked, activity.progress);
-        }
-    } catch (error) {
-        console.error('[LAG BOT] No se pudo guardar la actividad/notificar logros:', error);
-    }
-
     if (typeof plugin !== 'function') return;
+
+    // El registro de logros corre en segundo plano y solo para comandos válidos.
+    // Así no bloquea la respuesta del bot en cada mensaje normal.
+    if (command) {
+        recordActivity(message, command)
+            .then(activity => activity?.unlocked?.length
+                ? notifyUnlocked(sock, message, activity.unlocked, activity.progress)
+                : null)
+            .catch(error => console.error('[LAG BOT] Error registrando logros:', error));
+    }
 
     const isRootPrincipal = botConfig.tipo === 'Principal';
     const botSocketIdentity = isRootPrincipal
@@ -186,6 +187,17 @@ export default async function handler(sock, message, plugins, botConfig = config
         || (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
         || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
     );
+    const configuredOwners = Array.isArray(botConfig.owner) ? botConfig.owner : [];
+    const senderDigits = String(senderNumber || '').replace(/\\D/g, '');
+    const isOwner = isBotOwner || configuredOwners.some(owner => {
+        const value = String(owner || '').trim();
+        if (!value) return false;
+        if (value.includes('@lid') || value.includes('@s.whatsapp.net')) {
+            return value === senderIdentity.jid || value === senderOriginalJid;
+        }
+        const digits = value.replace(/\\D/g, '');
+        return Boolean(digits && senderDigits && digits === senderDigits);
+    });
 
     try {
         await plugin(message, {
@@ -203,6 +215,7 @@ export default async function handler(sock, message, plugins, botConfig = config
             botOwnerNumber,
             botOwnerJid,
             isBotOwner,
+            isOwner,
             isFromMe: Boolean(message.key?.fromMe),
             sessionType,
             sessionId: botConfig.sessionId || 'principal',
