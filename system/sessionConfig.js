@@ -37,6 +37,10 @@ export async function loadBotConfig(tipo = 'principal', sessionId = null, baseCo
         prefix: Array.isArray(saved.prefix) && saved.prefix.length ? saved.prefix : baseConfig.prefix,
         currency: saved.currency || baseConfig.currency,
         sessionId: sessionId || 'principal',
+        self: saved.self === true,
+        antilink: saved.antilink && typeof saved.antilink === 'object'
+            ? saved.antilink
+            : { enabled: true, mode: 'whatsapp', platforms: [] },
     };
     await writeJson(path, value);
     const functionsPath = join(dir, 'config', 'funciones.json');
@@ -47,7 +51,7 @@ export async function loadBotConfig(tipo = 'principal', sessionId = null, baseCo
 }
 export async function saveBotConfig(tipo, sessionId, updates = {}, baseConfig = rootConfig) {
     const current = await loadBotConfig(tipo, sessionId, baseConfig);
-    const allowed = ['nombre', 'nombre2', 'banner', 'botowner', 'owner', 'prefix', 'currency', 'version', 'creador', 'canalId', 'canalNombre'];
+    const allowed = ['nombre', 'nombre2', 'banner', 'botowner', 'owner', 'prefix', 'currency', 'version', 'creador', 'canalId', 'canalNombre', 'self', 'antilink'];
     const next = { ...current };
     for (const key of allowed) if (updates[key] !== undefined) next[key] = updates[key];
     await writeJson(join(resolveDir(tipo, sessionId), 'config', 'bot.json'), next);
