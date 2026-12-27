@@ -85,7 +85,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                     const modes = { whatsapp: { enabled: true, mode: 'whatsapp' }, todos: { enabled: true, mode: 'all' }, personalizado: { enabled: true, mode: 'custom' }, apagar: { enabled: false, mode: 'whatsapp' } };
                     if (!modes[mode]) return conn.sendMessage(chatId, { text: 'Opción no válida. Usa: whatsapp, todos, personalizado o apagar.' });
                     const antilink = modes[mode];
-                    if (mode === 'custom') {
+                    if (mode === 'personalizado') {
                         await prompt({ ...context, config, sessionId }, conn, answerMsg, 'Escribe las plataformas separadas por comas (ejemplo: tiktok, instagram, youtube).', async platforms => {
                             antilink.platforms = platforms.split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
                             await save({ config, sessionId }, { antilink });
