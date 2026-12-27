@@ -128,6 +128,18 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
     }
 }
 
+async function recordPassiveActivity(sock, message) {
+    if (message.key?.fromMe) return;
+    try {
+        const result = await recordActivity(message, null);
+        if (result?.unlocked?.length) {
+            await notifyUnlocked(sock, message, result.unlocked, result.progress);
+        }
+    } catch (error) {
+        console.error('[LAG BOT] Error registrando actividad para logros:', error);
+    }
+}
+
 function createCommandConnection(sock, botConfig) {
     return new Proxy(sock, {
         get(target, property) {
@@ -289,6 +301,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         });
         if (promptHandled) {
             await recordSessionLog({ kind: 'message_ignored', status: 'processed', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: messageDetail, reason: 'Consumido por una configuración pendiente.' });
+            await recordPassiveActivity(sock, message);
             return;
         }
         if (prefix || text.startsWith('$')) {
@@ -314,6 +327,7 @@ export default async function handler(sock, message, plugins, botConfig = config
                 reason: 'Mensaje normal: no contiene un prefijo de comando.',
             });
         }
+        await recordPassiveActivity(sock, message);
         return;
     }
 
