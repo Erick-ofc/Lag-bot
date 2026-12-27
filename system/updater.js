@@ -49,7 +49,29 @@ export async function updateFromGitHub() {
 
     if (saved.commit === latestSha) {
         log('Ya tienes la última versión.');
-        return { updated: false, files: 0, commit: latestSha };
+        return { updated: false, files: 0, changedFiles: [], commit: latestSha };
+    }
+
+    let changedFiles = [];
+    try {
+        const compareUrl = saved.commit
+            ? `https://api.github.com/repos/${OWNER}/${REPO}/compare/${saved.commit}...${latestSha}`
+            : `https://api.github.com/repos/${OWNER}/${REPO}/commits/${latestSha}`;
+        const changesResponse = await fetch(compareUrl, {
+            headers: {
+                Accept: 'application/vnd.github+json',
+                'User-Agent': 'LAG-BOT-Updater',
+            },
+            signal: AbortSignal.timeout(20000),
+        });
+        if (changesResponse.ok) {
+            const changesData = await changesResponse.json();
+            changedFiles = (changesData.files || [])
+                .map(file => file.filename)
+                .filter(Boolean);
+        }
+    } catch (error) {
+        log('No se pudo obtener la lista detallada de archivos modificados.');
     }
 
     log('Hay una actualización. Descargando archivos del repositorio...');
@@ -115,6 +137,7 @@ export async function updateFromGitHub() {
     return {
         updated: true,
         files: written,
+        changedFiles,
         commit: latestSha,
         dependenciesChanged,
     };
