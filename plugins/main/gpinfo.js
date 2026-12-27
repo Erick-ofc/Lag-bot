@@ -6,6 +6,15 @@ const options = [
     { key: 'antilink', title: 'Antilink', label: 'antilink', description: 'Elimina enlaces según la configuración del grupo' },
 ];
 
+const displayOptions = [
+    ...options,
+    { label: 'gacha', available: false },
+    { label: 'Bienvenida', available: false },
+    { label: 'nsfw', available: false },
+    { label: 'despedidas', available: false },
+    { label: 'economy', available: false },
+];
+
 const sessionType = tipo => tipo === 'Principal' ? 'principal' : tipo === 'Main' ? 'main' : tipo === 'Sub' ? 'subbots' : 'premium';
 const mark = value => value ? '『✔️』' : '『✖️』';
 const normalize = value => String(value || '').split('@')[0].split(':')[0];
@@ -29,7 +38,7 @@ async function sendInfo(msg, context, settings, metadata, isAdmin) {
         '║『❀』Toda la configuración',
         '║『✧』 y ajustes del grupo aquí.',
         '║『✿』 *Configuraciones del grupo:*',
-        ...options.map(item => `║『✿』 *${item.label}* ${mark(settings[item.key])}`),
+        ...displayOptions.map(item => `║『✿』 *${item.label}* ${item.available === false ? '『✖️』' : mark(settings[item.key])}`),
         '║',
         '╰────',
         '*Descripción:*',
