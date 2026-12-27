@@ -12,10 +12,10 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "^6.7.18",
     "pino": "^9.6.0",
     "qrcode-terminal": "^0.12.0",
     "adm-zip": "^0.5.16",
-    "readline-sync": "^1.4.10"
+    "readline-sync": "^1.4.10",
+    "baileys": "^7.3.1"
   }
 }
