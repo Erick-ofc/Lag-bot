@@ -30,15 +30,26 @@ function dependencySnapshot(pkg) {
     });
 }
 
+async function sameFile(file, data) {
+    try {
+        const current = await readFile(file);
+        return current.equals(data);
+    } catch (error) {
+        if (error.code === 'ENOENT') return false;
+        throw error;
+    }
+}
+
 export async function updateFromGitHub() {
     await mkdir(STATE_DIR, { recursive: true });
-    log('Consultando la versión más reciente en GitHub...');
+    log('Consultando GitHub y verificando los archivos instalados...');
 
+    const headers = {
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'LAG-BOT-Updater',
+    };
     const response = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits/${BRANCH}`, {
-        headers: {
-            Accept: 'application/vnd.github+json',
-            'User-Agent': 'LAG-BOT-Updater',
-        },
+        headers,
         signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`GitHub respondió HTTP ${response.status}`);
@@ -47,34 +58,9 @@ export async function updateFromGitHub() {
     const latestSha = latest.sha;
     const saved = await readJson(STATE_FILE);
 
-    if (saved.commit === latestSha) {
-        log('Ya tienes la última versión.');
-        return { updated: false, files: 0, changedFiles: [], commit: latestSha };
-    }
-
-    let changedFiles = [];
-    try {
-        const compareUrl = saved.commit
-            ? `https://api.github.com/repos/${OWNER}/${REPO}/compare/${saved.commit}...${latestSha}`
-            : `https://api.github.com/repos/${OWNER}/${REPO}/commits/${latestSha}`;
-        const changesResponse = await fetch(compareUrl, {
-            headers: {
-                Accept: 'application/vnd.github+json',
-                'User-Agent': 'LAG-BOT-Updater',
-            },
-            signal: AbortSignal.timeout(20000),
-        });
-        if (changesResponse.ok) {
-            const changesData = await changesResponse.json();
-            changedFiles = (changesData.files || [])
-                .map(file => file.filename)
-                .filter(Boolean);
-        }
-    } catch (error) {
-        log('No se pudo obtener la lista detallada de archivos modificados.');
-    }
-
-    log('Hay una actualización. Descargando archivos del repositorio...');
+    // No confiamos únicamente en el SHA guardado: el servidor puede tener
+    // archivos faltantes, modificados o una actualización aplicada a medias.
+    log('Descargando el paquete para comparar el contenido real...');
     const zipResponse = await fetch(`https://codeload.github.com/${OWNER}/${REPO}/zip/refs/heads/${BRANCH}`, {
         headers: { 'User-Agent': 'LAG-BOT-Updater' },
         signal: AbortSignal.timeout(60000),
@@ -82,12 +68,13 @@ export async function updateFromGitHub() {
     if (!zipResponse.ok) throw new Error(`No se pudo descargar el repositorio (HTTP ${zipResponse.status})`);
 
     const archive = new AdmZip(Buffer.from(await zipResponse.arrayBuffer()));
+    const changedFiles = [];
     let written = 0;
 
     for (const entry of archive.getEntries()) {
         if (entry.isDirectory) continue;
 
-        const normalized = entry.entryName.replace(/\\/g, '/');
+        const normalized = entry.entryName.replace(/\\\\/g, '/');
         const parts = normalized.split('/');
         if (parts.length < 2) continue;
         parts.shift();
@@ -100,8 +87,12 @@ export async function updateFromGitHub() {
         const destination = path.resolve(ROOT, relativePath);
         if (destination !== ROOT && !destination.startsWith(ROOT + path.sep)) continue;
 
+        const data = entry.getData();
+        if (await sameFile(destination, data)) continue;
+
         await mkdir(path.dirname(destination), { recursive: true });
-        await writeFile(destination, entry.getData());
+        await writeFile(destination, data);
+        changedFiles.push(relativePath);
         written++;
     }
 
@@ -133,12 +124,16 @@ export async function updateFromGitHub() {
         updatedAt: new Date().toISOString(),
     }, null, 2));
 
-    log(`Actualización descargada correctamente: ${written} archivos.`);
+    const updated = written > 0 || dependenciesChanged;
+    if (!updated) log('Los archivos instalados coinciden con GitHub.');
+    else log(`Actualización aplicada: ${written} archivos corregidos o descargados.`);
+
     return {
-        updated: true,
+        updated,
         files: written,
         changedFiles,
         commit: latestSha,
         dependenciesChanged,
+        previousCommit: saved.commit || null,
     };
 }
