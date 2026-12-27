@@ -251,6 +251,7 @@ export default async function handler(sock, message, plugins, botConfig = config
             sessionId: botConfig.sessionId || 'principal',
             sessionKey,
             promptSenderKey: senderKey,
+            promptSenderAliases: [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid].filter(Boolean),
         });
         commandStats.success += 1;
         await saveCommandStats();
