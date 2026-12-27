@@ -29,6 +29,7 @@ async function prompt(context, conn, msg, question, onAnswer, options = [], ttlM
         sessionKey: context.sessionKey,
         chatId: msg.key.remoteJid,
         senderKey: key,
+        senderAliases: context.promptSenderAliases || [],
         onAnswer,
     });
 }
@@ -82,6 +83,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
         sessionKey: context.sessionKey,
         chatId,
         senderKey: key,
+        senderAliases: context.promptSenderAliases || [],
         onAnswer: async (choice, answerMsg) => {
             const rawChoice = String(choice || '').toLowerCase().trim();
             const selected = menu.find(item => item.id === rawChoice || item.title.toLowerCase() === rawChoice)?.id || rawChoice;
