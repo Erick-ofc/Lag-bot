@@ -10,7 +10,7 @@ const handler = async (msg, { conn, isOwner, config }) => {
     }
 
     await conn.sendMessage(chatId, {
-        text: '《✿》 Buscando y descargando actualizaciones desde GitHub...'
+        text: '《✿》 Buscando y descargando actualizaciones...'
     }, { quoted: msg });
 
     try {
@@ -22,22 +22,35 @@ const handler = async (msg, { conn, isOwner, config }) => {
             }, { quoted: msg });
         }
 
-        await conn.sendMessage(chatId, {
-            text: [
-                '《✿》 ACTUALIZACIÓN DESCARGADA',
-                '',
-                `《✓》 Archivos aplicados: ${result.files}`,
-                `《✓》 Dependencias: ${result.dependenciesChanged ? 'actualizadas' : 'sin cambios'}`,
-                '',
-                'El bot se reiniciará para cargar la nueva versión.'
-            ].join('\n')
-        }, { quoted: msg });
+        const prefixes = Array.isArray(config.prefix) && config.prefix.length
+            ? config.prefix
+            : ['.'];
+        const prefix = prefixes[0];
 
-        setTimeout(() => process.exit(1), 1200);
+        await conn.sendMessage(chatId, {
+            interactive: {
+                body: [
+                    '*《✧》 LAG BOT actualizado correctamente.*',
+                    '',
+                    `《✿》 Archivos actualizados: ${result.files}`,
+                    `《✿》 Dependencias: ${result.dependenciesChanged ? 'actualizadas' : 'sin cambios'}`,
+                    '',
+                    'Pulsa el botón para reiniciar y aplicar los cambios.'
+                ].join('\\n'),
+                footer: '🐉 Powered by LAG SYSTEM',
+                nativeFlow: {
+                    buttons: [{
+                        type: 'quick_reply',
+                        id: `${prefix}restart`,
+                        text: '《✧》 Reiniciar LAG BOT',
+                    }],
+                },
+            },
+        }, { quoted: msg });
     } catch (error) {
         console.error('[LAG BOT] Error en actualización manual:', error);
         await conn.sendMessage(chatId, {
-            text: `《✧》 La actualización falló: ${error.message}\nNo se reinició el bot.`
+            text: `《✧》 La actualización falló: ${error.message}\\nNo se reinició el bot.`
         }, { quoted: msg });
     }
 };
@@ -45,6 +58,6 @@ const handler = async (msg, { conn, isOwner, config }) => {
 handler.command = ['update', 'actualizar'];
 handler.tags = ['owner'];
 handler.help = ['update'];
-handler.description = 'Descarga la última versión directamente desde GitHub';
+handler.description = 'Descarga actualizaciones y permite reiniciar desde un botón';
 
 export default handler;
