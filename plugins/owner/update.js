@@ -54,7 +54,7 @@ const handler = async (msg, { conn, isOwner, config }) => {
                     buttons: [{
                         type: 'quick_reply',
                         id: `${prefix}restart`,
-                        text: '《✧》 Reiniciar LAG BOT',
+                        text: '❀ Reiniciar bot',
                     }],
                 },
             },
