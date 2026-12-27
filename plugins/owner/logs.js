@@ -4,8 +4,8 @@ const handler = async (msg, { conn, args, isOwner, sessionKey }) => {
     const chatId = msg.key.remoteJid;
     if (!isOwner) return conn.sendMessage(chatId, { text: '《✧》 Este comando es exclusivo para owners.' }, { quoted: msg });
     const rawAmount = args[0];
-    if (!rawAmount || !/^\\d+$/.test(rawAmount) || Number(rawAmount) < 1) {
-        return conn.sendMessage(chatId, { text: '《✿》 Uso: *.logs <cantidad>*\\nEjemplo: *.logs 50*' }, { quoted: msg });
+    if (!rawAmount || !/^\d+$/.test(rawAmount) || Number(rawAmount) < 1) {
+        return conn.sendMessage(chatId, { text: '《✿》 Uso: *.logs <cantidad>*\nEjemplo: *.logs 50*' }, { quoted: msg });
     }
     const requested = Number(rawAmount);
     if (!Number.isSafeInteger(requested)) return conn.sendMessage(chatId, { text: '《✧》 Cantidad no válida.' }, { quoted: msg });
@@ -20,7 +20,7 @@ const handler = async (msg, { conn, args, isOwner, sessionKey }) => {
             `Recibidos: ${counts.message_received || 0} · Enviados: ${counts.message_sent || 0} · Comandos: ${counts.command || 0}`,
             'Orden: más reciente → más antiguo.',
             '',
-        ].join('\\n');
+        ].join('\n');
         const lines = logs.map((entry, index) => {
             const date = entry.date ? new Date(entry.date).toLocaleString('es-AR') : 'Fecha desconocida';
             return [
@@ -30,12 +30,12 @@ const handler = async (msg, { conn, args, isOwner, sessionKey }) => {
                 `Chat: ${entry.chat}`,
                 `Detalle: ${entry.detail || entry.command || 'No disponible'}`,
                 `Motivo: ${entry.reason || 'No especificado'}`,
-                entry.error ? `Error: ${String(entry.error).split('\\n')[0].slice(0, 180)}` : '',
-            ].filter(Boolean).join('\\n');
+                entry.error ? `Error: ${String(entry.error).split('\n')[0].slice(0, 180)}` : '',
+            ].filter(Boolean).join('\n');
         });
-        const output = header + lines.join('\\n\\n');
+        const output = header + lines.join('\n\n');
         if (requested > 1000 || output.length > 60000) {
-            const source = '// LAG BOT - Registros de actividad\\nexport default ' + JSON.stringify(logs, null, 2) + ';\\n';
+            const source = '// LAG BOT - Registros de actividad\nexport default ' + JSON.stringify(logs, null, 2) + ';\n';
             return conn.sendMessage(chatId, { document: Buffer.from(source, 'utf8'), mimetype: 'application/javascript', fileName: 'lagbot-activity-logs.js', caption: header + 'Se adjunta el archivo con los registros.' }, { quoted: msg });
         }
         return conn.sendMessage(chatId, { text: output }, { quoted: msg });
