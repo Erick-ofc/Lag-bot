@@ -108,7 +108,7 @@ const handler = async (msg, { conn, config, senderJid, senderNumber, pushName })
                 pack: metadata.pack,
                 author: metadata.author,
             }).add(mediaBuffer);
-            stickerMessage = { sticker: tagged };
+            stickerMessage = {\n                sticker: tagged,\n                isAnimated: Boolean(found.media.isAnimated),\n            };
         } else {
             const sticker = new Sticker(mediaBuffer, {
                 pack: metadata.pack,
