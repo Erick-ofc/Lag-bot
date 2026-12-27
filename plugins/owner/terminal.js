@@ -12,7 +12,7 @@ function resolvePluginPath(input = '') {
         throw new Error('Ruta no permitida. Usa rutas dentro de plugins/.');
     }
 
-    const relative = clean.replace(/^plugins\//, '').replace(/^\/$/, '');
+    const relative = clean === 'plugins' ? '' : clean.replace(/^plugins\//, '');
     const target = path.resolve(PLUGINS_ROOT, relative);
     if (target !== PLUGINS_ROOT && !target.startsWith(PLUGINS_ROOT + path.sep)) {
         throw new Error('Ruta fuera de plugins/.');
