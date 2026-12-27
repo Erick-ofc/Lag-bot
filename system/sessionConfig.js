@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import rootConfig from '../config.js';
-import { DEFAULT_FUNCTIONS, loadWelcomeConfig } from './intdb.js';
+import { loadFunctionConfig, loadWelcomeConfig } from './intdb.js';
 
 const root = fileURLToPath(new URL('../storage/sesiones/', import.meta.url));
 const types = new Set(['principal', 'main', 'subbots', 'premium']);
@@ -43,10 +43,10 @@ export async function loadBotConfig(tipo = 'principal', sessionId = null, baseCo
             : { enabled: true, mode: 'whatsapp', platforms: [] },
     };
     await writeJson(path, value);
-    const functionsPath = join(dir, 'config', 'funciones.json');
-    const functions = await readJson(functionsPath, {});
-    await writeJson(functionsPath, Object.fromEntries(Object.entries(DEFAULT_FUNCTIONS).map(([key, fallback]) => [key, typeof functions[key] === 'boolean' ? functions[key] : fallback])));
-    await loadWelcomeConfig(tipo === 'principal' ? 'principal' : `${tipo}/${sessionId}`);
+    const functionSessionPath = tipo === 'principal' ? 'principal' : `${tipo}/${sessionId}`;
+    const functions = await loadFunctionConfig(functionSessionPath, { tipo });
+    value.reenviadochannel = functions.reenviadochannel !== false;
+    await loadWelcomeConfig(functionSessionPath);
     return value;
 }
 export async function saveBotConfig(tipo, sessionId, updates = {}, baseConfig = rootConfig) {
