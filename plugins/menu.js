@@ -112,7 +112,7 @@ const handler = async (msg, { conn, plugins, isOwner, isBotOwner, config, args =
         const back = await sendList(
             conn, chatId, msg, lines.join('\\n'), 'LAG System',
             'Volver',
-            [{ title: 'Navegación', rows: [{ title: '『✧』 Volver a categorías', rowId: `${prefix[0]}menu categorias`, description: 'Ver todas las categorías disponibles' }] }]
+            [{ title: '『✧』 Volver a categorías', rowId: `${prefix[0]}menu categorias`, description: 'Ver todas las categorías disponibles' }]
         );
         if (back) return back;
         return conn.sendMessage(chatId, { text: lines.join('\\n') }, { quoted: msg });
