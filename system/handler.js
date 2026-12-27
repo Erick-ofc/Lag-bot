@@ -201,11 +201,14 @@ export default async function handler(sock, message, plugins, botConfig = config
     const sessionKey = `${sessionType}:${botConfig.sessionId || 'principal'}`;
     const messageKind = message.key?.fromMe || eventType === 'append' ? 'message_sent' : 'message_received';
     const messageDetail = text || Object.keys(message.message || {}).join(', ') || 'Mensaje sin texto';
+    // En mensajes enviados, mostrar el número de la cuenta conectada, no el destinatario.
+    // Solo afecta la presentación del log; no modifica JIDs ni identidades internas.
+    const botPhoneNumber = String(sock.user?.id || '').split('@')[0].split(':')[0].replace(/\\D/g, '') || 'No disponible';
     await recordSessionLog({
         kind: messageKind,
         status: messageKind === 'message_sent' ? 'sent' : 'received',
-        name: message.pushName || (message.key?.fromMe ? 'Cuenta del bot' : 'Usuario'),
-        number: senderIdentity.phoneNumber,
+        name: messageKind === 'message_sent' ? 'Cuenta del bot' : (message.pushName || 'Usuario'),
+        number: messageKind === 'message_sent' ? botPhoneNumber : senderIdentity.phoneNumber,
         session: sessionKey,
         chat: chatId,
         detail: messageDetail,
