@@ -23,7 +23,7 @@ const handler = async (msg, { conn, config = {}, botOwnerNumber, botOwnerJid }) 
         `『❒』 *Tipo:* ${botType}`,
         `『❒』 *Dueño:* ${ownerLabel}`,
         `> *Canal* ${CHANNEL_URL}`,
-    ].join('\\n');
+    ].join('\n');
 
     let imageUrl = '';
     try {
