@@ -7,22 +7,22 @@ const logPath = join(root, 'storage', 'logs', 'commands.jsonl');
 let queue = Promise.resolve();
 
 function clean(value, max = 500) {
-    return String(value ?? '').replace(/[\\r\\n\\t]+/g, ' ').trim().slice(0, max) || 'No disponible';
+    return String(value ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max) || 'No disponible';
 }
 
 function printBox(entry) {
-    const color = entry.error ? '\\x1b[31m' : '\\x1b[32m';
-    const reset = '\\x1b[0m';
+    const color = entry.error ? '\x1b[31m' : '\x1b[32m';
+    const reset = '\x1b[0m';
     const lines = [
         '╔══════════════《 LAG BOT · LOG 》══════════════╗',
         `║ Nombre = ${clean(entry.name, 42)}`,
         `║ Número = ${clean(entry.number, 42)}`,
         `║ Comando ejecutado = ${clean(entry.command, 34)}`,
-        `║ CMD error = ${clean(entry.error ? entry.error.split('\\n')[0] : 'Ninguno', 42)}`,
+        `║ CMD error = ${clean(entry.error ? entry.error.split('\n')[0] : 'Ninguno', 42)}`,
         `║ Fecha = ${clean(entry.date, 38)}`,
         '╚══════════════════════════════════════════════╝',
     ];
-    const output = lines.join('\\n');
+    const output = lines.join('\n');
     if (entry.error) console.error(color + output + reset);
     else console.log(color + output + reset);
 }
@@ -39,7 +39,7 @@ export async function recordCommandLog(data) {
     };
 
     printBox(entry);
-    const line = JSON.stringify(entry) + '\\n';
+    const line = JSON.stringify(entry) + '\n';
     queue = queue.then(async () => {
         await mkdir(dirname(logPath), { recursive: true });
         await appendFile(logPath, line, 'utf8');
@@ -53,7 +53,7 @@ export async function recordCommandLog(data) {
 export async function getRecentCommandLogs(amount) {
     try {
         const content = await readFile(logPath, 'utf8');
-        const rows = content.split('\\n').filter(Boolean);
+        const rows = content.split('\n').filter(Boolean);
         const result = [];
         for (let index = rows.length - 1; index >= 0 && result.length < amount; index--) {
             try {
