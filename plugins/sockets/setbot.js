@@ -89,7 +89,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                 await prompt({ ...context, config, sessionId }, conn, answerMsg,
                     '《❀》 Mándame tu prefijo nuevo. Pueden ser varios o uno, tienes (20) segundos para escribirlo. Ejemplo: . # !',
                     async value => {
-                        const prefixes = [...new Set(value.trim().split(/[\\s,]+/).filter(Boolean))];
+                        const prefixes = [...new Set(value.trim().split(/[\s,]+/).filter(Boolean))];
                         if (!prefixes.length || prefixes.length > 3 || prefixes.some(item => item.length > 5)) {
                             await conn.sendMessage(chatId, { text: '《✧》 Prefijos no válidos. Envía de 1 a 3 prefijos, de máximo 5 caracteres cada uno.' });
                             return;
@@ -156,7 +156,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                     '《❀》 Envíame la URL de tu nuevo banner. Puedes conseguirla enviando una foto al chat y respondiéndola con .tourl; después pega aquí la URL que te devuelva. Tienes (20) segundos para escribirla.',
                     async value => {
                         const banner = value.trim();
-                        if (!/^https?:\\/\\//i.test(banner) || banner.length > 2000) {
+                        if (!/^https?:\/\//i.test(banner) || banner.length > 2000) {
                             await conn.sendMessage(chatId, { text: '《✧》 URL no válida. Usa el enlace que te devuelve .tourl.' });
                             return;
                         }
