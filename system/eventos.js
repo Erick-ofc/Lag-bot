@@ -1,4 +1,5 @@
 import { loadFunctionConfig, loadWelcomeConfig } from './intdb.js';
+import { loadGroupConfig } from './groupConfig.js';
 
 const listeners = new Map();
 
@@ -16,6 +17,8 @@ async function moderateAntilink(message, { sock, config }) {
     if (!message?.message || message.key?.fromMe) return;
     const chatId = message.key?.remoteJid || '';
     if (!chatId.endsWith('@g.us')) return;
+    const groupSettings = await loadGroupConfig(config?.tipo || 'Principal', config?.sessionId || 'principal', chatId);
+    if (groupSettings.antilink === false) return;
     const settings = config?.antilink || { enabled: true, mode: 'whatsapp', platforms: [] };
     if (settings.enabled === false) return;
     const text = [
