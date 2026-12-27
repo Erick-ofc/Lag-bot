@@ -186,11 +186,21 @@ const handler = async (msg, {
 
     if (config.banner) {
         interactive.interactive.header = {
+            title: botName,
             image: { url: config.banner },
         };
     }
 
-    return conn.sendMessage(chatId, interactive, { quoted: msg });
+    try {
+        return await conn.sendMessage(chatId, interactive, { quoted: msg });
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo enviar el menú interactivo:', error);
+        // Fallback legible si WhatsApp rechaza el formato interactivo.
+        return conn.sendMessage(chatId, {
+            text: greeting + '\\n\\n《✧》 No se pudo cargar el selector interactivo.',
+            mentions: [senderJid],
+        }, { quoted: msg });
+    }
 };
 
 handler.command = ['menu', 'help', 'ayuda'];
