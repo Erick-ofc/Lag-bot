@@ -1,5 +1,5 @@
 const CATEGORY_NAMES = {
-    main: 'Generales',
+    main: 'Main',
     general: 'Generales',
     info: 'Información',
     tools: 'Herramientas',
