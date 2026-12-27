@@ -884,243 +884,243 @@
     },
     {
       "id": "variedad_0001",
-      "nombre": "Probando cosas 1",
-      "descripcion": "Utiliza 1 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 3
-    },
-    {
-      "id": "variedad_0002",
-      "nombre": "Curioso 2",
-      "descripcion": "Utiliza 2 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 3
-    },
-    {
-      "id": "variedad_0003",
-      "nombre": "Explorador 3",
-      "descripcion": "Utiliza 3 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 3
-    },
-    {
-      "id": "variedad_0004",
-      "nombre": "Multifunción 4",
-      "descripcion": "Utiliza 4 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 4
-    },
-    {
-      "id": "variedad_0005",
-      "nombre": "Experto 5",
+      "nombre": "Explorador 5",
       "descripcion": "Utiliza 5 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
       "objetivo": 5
     },
     {
-      "id": "variedad_0006",
-      "nombre": "Probando cosas 6",
-      "descripcion": "Utiliza 6 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 6
-    },
-    {
-      "id": "variedad_0007",
-      "nombre": "Curioso 7",
-      "descripcion": "Utiliza 7 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 7
-    },
-    {
-      "id": "variedad_0008",
-      "nombre": "Explorador 8",
-      "descripcion": "Utiliza 8 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 8
-    },
-    {
-      "id": "variedad_0009",
-      "nombre": "Multifunción 9",
-      "descripcion": "Utiliza 9 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 9
-    },
-    {
-      "id": "variedad_0010",
-      "nombre": "Experto 10",
-      "descripcion": "Utiliza 10 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 10
-    },
-    {
-      "id": "variedad_0011",
-      "nombre": "Probando cosas 11",
-      "descripcion": "Utiliza 11 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 11
-    },
-    {
-      "id": "variedad_0012",
-      "nombre": "Curioso 12",
-      "descripcion": "Utiliza 12 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 12
-    },
-    {
-      "id": "variedad_0013",
-      "nombre": "Explorador 13",
-      "descripcion": "Utiliza 13 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 13
-    },
-    {
-      "id": "variedad_0014",
-      "nombre": "Multifunción 14",
+      "id": "variedad_0002",
+      "nombre": "Explorador 14",
       "descripcion": "Utiliza 14 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
       "objetivo": 14
     },
     {
-      "id": "variedad_0015",
-      "nombre": "Experto 15",
-      "descripcion": "Utiliza 15 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 15
-    },
-    {
-      "id": "variedad_0016",
-      "nombre": "Probando cosas 16",
-      "descripcion": "Utiliza 16 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 16
-    },
-    {
-      "id": "variedad_0017",
-      "nombre": "Curioso 17",
-      "descripcion": "Utiliza 17 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 17
-    },
-    {
-      "id": "variedad_0018",
-      "nombre": "Explorador 18",
-      "descripcion": "Utiliza 18 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 18
-    },
-    {
-      "id": "variedad_0019",
-      "nombre": "Multifunción 19",
-      "descripcion": "Utiliza 19 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 19
-    },
-    {
-      "id": "variedad_0020",
-      "nombre": "Experto 20",
-      "descripcion": "Utiliza 20 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 20
-    },
-    {
-      "id": "variedad_0021",
-      "nombre": "Probando cosas 21",
-      "descripcion": "Utiliza 21 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 21
-    },
-    {
-      "id": "variedad_0022",
-      "nombre": "Curioso 22",
-      "descripcion": "Utiliza 22 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 22
-    },
-    {
-      "id": "variedad_0023",
-      "nombre": "Explorador 23",
-      "descripcion": "Utiliza 23 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 23
-    },
-    {
-      "id": "variedad_0024",
-      "nombre": "Multifunción 24",
-      "descripcion": "Utiliza 24 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 24
-    },
-    {
-      "id": "variedad_0025",
-      "nombre": "Experto 25",
-      "descripcion": "Utiliza 25 comandos diferentes.",
-      "categoria": "variedad",
-      "tipo": "variedad",
-      "objetivo": 25
-    },
-    {
-      "id": "variedad_0026",
-      "nombre": "Probando cosas 26",
+      "id": "variedad_0003",
+      "nombre": "Explorador 26",
       "descripcion": "Utiliza 26 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
       "objetivo": 26
     },
     {
-      "id": "variedad_0027",
-      "nombre": "Curioso 27",
-      "descripcion": "Utiliza 27 comandos diferentes.",
+      "id": "variedad_0004",
+      "nombre": "Explorador 40",
+      "descripcion": "Utiliza 40 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 27
+      "objetivo": 40
+    },
+    {
+      "id": "variedad_0005",
+      "nombre": "Explorador 56",
+      "descripcion": "Utiliza 56 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 56
+    },
+    {
+      "id": "variedad_0006",
+      "nombre": "Explorador 73",
+      "descripcion": "Utiliza 73 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 73
+    },
+    {
+      "id": "variedad_0007",
+      "nombre": "Explorador 93",
+      "descripcion": "Utiliza 93 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 93
+    },
+    {
+      "id": "variedad_0008",
+      "nombre": "Explorador 113",
+      "descripcion": "Utiliza 113 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 113
+    },
+    {
+      "id": "variedad_0009",
+      "nombre": "Explorador 135",
+      "descripcion": "Utiliza 135 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 135
+    },
+    {
+      "id": "variedad_0010",
+      "nombre": "Explorador 158",
+      "descripcion": "Utiliza 158 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 158
+    },
+    {
+      "id": "variedad_0011",
+      "nombre": "Explorador 182",
+      "descripcion": "Utiliza 182 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 182
+    },
+    {
+      "id": "variedad_0012",
+      "nombre": "Explorador 208",
+      "descripcion": "Utiliza 208 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 208
+    },
+    {
+      "id": "variedad_0013",
+      "nombre": "Explorador 234",
+      "descripcion": "Utiliza 234 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 234
+    },
+    {
+      "id": "variedad_0014",
+      "nombre": "Explorador 262",
+      "descripcion": "Utiliza 262 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 262
+    },
+    {
+      "id": "variedad_0015",
+      "nombre": "Explorador 290",
+      "descripcion": "Utiliza 290 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 290
+    },
+    {
+      "id": "variedad_0016",
+      "nombre": "Explorador 320",
+      "descripcion": "Utiliza 320 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 320
+    },
+    {
+      "id": "variedad_0017",
+      "nombre": "Explorador 350",
+      "descripcion": "Utiliza 350 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 350
+    },
+    {
+      "id": "variedad_0018",
+      "nombre": "Explorador 382",
+      "descripcion": "Utiliza 382 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 382
+    },
+    {
+      "id": "variedad_0019",
+      "nombre": "Explorador 414",
+      "descripcion": "Utiliza 414 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 414
+    },
+    {
+      "id": "variedad_0020",
+      "nombre": "Explorador 447",
+      "descripcion": "Utiliza 447 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 447
+    },
+    {
+      "id": "variedad_0021",
+      "nombre": "Explorador 481",
+      "descripcion": "Utiliza 481 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 481
+    },
+    {
+      "id": "variedad_0022",
+      "nombre": "Explorador 516",
+      "descripcion": "Utiliza 516 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 516
+    },
+    {
+      "id": "variedad_0023",
+      "nombre": "Explorador 552",
+      "descripcion": "Utiliza 552 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 552
+    },
+    {
+      "id": "variedad_0024",
+      "nombre": "Explorador 588",
+      "descripcion": "Utiliza 588 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 588
+    },
+    {
+      "id": "variedad_0025",
+      "nombre": "Explorador 625",
+      "descripcion": "Utiliza 625 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 625
+    },
+    {
+      "id": "variedad_0026",
+      "nombre": "Explorador 663",
+      "descripcion": "Utiliza 663 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 663
+    },
+    {
+      "id": "variedad_0027",
+      "nombre": "Explorador 701",
+      "descripcion": "Utiliza 701 comandos diferentes.",
+      "categoria": "variedad",
+      "tipo": "variedad",
+      "objetivo": 701
     },
     {
       "id": "variedad_0028",
-      "nombre": "Explorador 28",
-      "descripcion": "Utiliza 28 comandos diferentes.",
+      "nombre": "Explorador 741",
+      "descripcion": "Utiliza 741 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 28
+      "objetivo": 741
     },
     {
       "id": "variedad_0029",
-      "nombre": "Multifunción 29",
-      "descripcion": "Utiliza 29 comandos diferentes.",
+      "nombre": "Explorador 781",
+      "descripcion": "Utiliza 781 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 29
+      "objetivo": 781
     },
     {
       "id": "variedad_0030",
-      "nombre": "Experto 30",
-      "descripcion": "Utiliza 30 comandos diferentes.",
+      "nombre": "Explorador 822",
+      "descripcion": "Utiliza 822 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 30
+      "objetivo": 822
     },
     {
       "id": "antiguedad_0003",
@@ -1614,803 +1614,803 @@
     },
     {
       "id": "comandos_0001",
-      "nombre": "Primer comando 1",
-      "descripcion": "Utiliza 1 comando reconocido.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1
-    },
-    {
-      "id": "comandos_0002",
-      "nombre": "Manos a la obra 2",
-      "descripcion": "Utiliza 2 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2
-    },
-    {
-      "id": "comandos_0003",
-      "nombre": "Comandante 3",
-      "descripcion": "Utiliza 3 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3
-    },
-    {
-      "id": "comandos_0004",
-      "nombre": "Maestro de comandos 4",
-      "descripcion": "Utiliza 4 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4
-    },
-    {
-      "id": "comandos_0005",
-      "nombre": "Leyenda del sistema 5",
-      "descripcion": "Utiliza 5 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5
-    },
-    {
-      "id": "comandos_0006",
-      "nombre": "Primer comando 6",
-      "descripcion": "Utiliza 6 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 6
-    },
-    {
-      "id": "comandos_0007",
-      "nombre": "Manos a la obra 7",
-      "descripcion": "Utiliza 7 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 7
-    },
-    {
-      "id": "comandos_0008",
-      "nombre": "Comandante 8",
-      "descripcion": "Utiliza 8 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 8
-    },
-    {
-      "id": "comandos_0009",
-      "nombre": "Maestro de comandos 9",
-      "descripcion": "Utiliza 9 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 9
-    },
-    {
-      "id": "comandos_0010",
-      "nombre": "Leyenda del sistema 10",
-      "descripcion": "Utiliza 10 comandos reconocidos.",
+      "nombre": "Uso constante 10",
+      "descripcion": "Utiliza 10 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 10
     },
     {
-      "id": "comandos_0011",
-      "nombre": "Primer comando 20",
-      "descripcion": "Utiliza 20 comandos reconocidos.",
+      "id": "comandos_0002",
+      "nombre": "Uso constante 28",
+      "descripcion": "Utiliza 28 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 20
+      "objetivo": 28
     },
     {
-      "id": "comandos_0012",
-      "nombre": "Manos a la obra 30",
-      "descripcion": "Utiliza 30 comandos reconocidos.",
+      "id": "comandos_0003",
+      "nombre": "Uso constante 52",
+      "descripcion": "Utiliza 52 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 30
+      "objetivo": 52
     },
     {
-      "id": "comandos_0013",
-      "nombre": "Comandante 40",
-      "descripcion": "Utiliza 40 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 40
-    },
-    {
-      "id": "comandos_0014",
-      "nombre": "Maestro de comandos 50",
-      "descripcion": "Utiliza 50 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 50
-    },
-    {
-      "id": "comandos_0015",
-      "nombre": "Leyenda del sistema 60",
-      "descripcion": "Utiliza 60 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 60
-    },
-    {
-      "id": "comandos_0016",
-      "nombre": "Primer comando 70",
-      "descripcion": "Utiliza 70 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 70
-    },
-    {
-      "id": "comandos_0017",
-      "nombre": "Manos a la obra 80",
-      "descripcion": "Utiliza 80 comandos reconocidos.",
+      "id": "comandos_0004",
+      "nombre": "Uso constante 80",
+      "descripcion": "Utiliza 80 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 80
     },
     {
-      "id": "comandos_0018",
-      "nombre": "Comandante 90",
-      "descripcion": "Utiliza 90 comandos reconocidos.",
+      "id": "comandos_0005",
+      "nombre": "Uso constante 112",
+      "descripcion": "Utiliza 112 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 90
+      "objetivo": 112
     },
     {
-      "id": "comandos_0019",
-      "nombre": "Maestro de comandos 100",
-      "descripcion": "Utiliza 100 comandos reconocidos.",
+      "id": "comandos_0006",
+      "nombre": "Uso constante 147",
+      "descripcion": "Utiliza 147 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 100
+      "objetivo": 147
     },
     {
-      "id": "comandos_0020",
-      "nombre": "Leyenda del sistema 110",
-      "descripcion": "Utiliza 110 comandos reconocidos.",
+      "id": "comandos_0007",
+      "nombre": "Uso constante 185",
+      "descripcion": "Utiliza 185 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 110
+      "objetivo": 185
     },
     {
-      "id": "comandos_0021",
-      "nombre": "Primer comando 120",
-      "descripcion": "Utiliza 120 comandos reconocidos.",
+      "id": "comandos_0008",
+      "nombre": "Uso constante 226",
+      "descripcion": "Utiliza 226 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 120
+      "objetivo": 226
     },
     {
-      "id": "comandos_0022",
-      "nombre": "Manos a la obra 130",
-      "descripcion": "Utiliza 130 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 130
-    },
-    {
-      "id": "comandos_0023",
-      "nombre": "Comandante 140",
-      "descripcion": "Utiliza 140 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 140
-    },
-    {
-      "id": "comandos_0024",
-      "nombre": "Maestro de comandos 150",
-      "descripcion": "Utiliza 150 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 150
-    },
-    {
-      "id": "comandos_0025",
-      "nombre": "Leyenda del sistema 160",
-      "descripcion": "Utiliza 160 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 160
-    },
-    {
-      "id": "comandos_0026",
-      "nombre": "Primer comando 170",
-      "descripcion": "Utiliza 170 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 170
-    },
-    {
-      "id": "comandos_0027",
-      "nombre": "Manos a la obra 180",
-      "descripcion": "Utiliza 180 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 180
-    },
-    {
-      "id": "comandos_0028",
-      "nombre": "Comandante 190",
-      "descripcion": "Utiliza 190 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 190
-    },
-    {
-      "id": "comandos_0029",
-      "nombre": "Maestro de comandos 200",
-      "descripcion": "Utiliza 200 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 200
-    },
-    {
-      "id": "comandos_0030",
-      "nombre": "Leyenda del sistema 210",
-      "descripcion": "Utiliza 210 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 210
-    },
-    {
-      "id": "comandos_0031",
-      "nombre": "Primer comando 220",
-      "descripcion": "Utiliza 220 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 220
-    },
-    {
-      "id": "comandos_0032",
-      "nombre": "Manos a la obra 230",
-      "descripcion": "Utiliza 230 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 230
-    },
-    {
-      "id": "comandos_0033",
-      "nombre": "Comandante 240",
-      "descripcion": "Utiliza 240 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 240
-    },
-    {
-      "id": "comandos_0034",
-      "nombre": "Maestro de comandos 250",
-      "descripcion": "Utiliza 250 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 250
-    },
-    {
-      "id": "comandos_0035",
-      "nombre": "Leyenda del sistema 260",
-      "descripcion": "Utiliza 260 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 260
-    },
-    {
-      "id": "comandos_0036",
-      "nombre": "Primer comando 270",
-      "descripcion": "Utiliza 270 comandos reconocidos.",
+      "id": "comandos_0009",
+      "nombre": "Uso constante 270",
+      "descripcion": "Utiliza 270 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 270
     },
     {
-      "id": "comandos_0037",
-      "nombre": "Manos a la obra 280",
-      "descripcion": "Utiliza 280 comandos reconocidos.",
+      "id": "comandos_0010",
+      "nombre": "Uso constante 316",
+      "descripcion": "Utiliza 316 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 280
+      "objetivo": 316
     },
     {
-      "id": "comandos_0038",
-      "nombre": "Comandante 290",
-      "descripcion": "Utiliza 290 comandos reconocidos.",
+      "id": "comandos_0011",
+      "nombre": "Uso constante 365",
+      "descripcion": "Utiliza 365 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 290
+      "objetivo": 365
     },
     {
-      "id": "comandos_0039",
-      "nombre": "Maestro de comandos 300",
-      "descripcion": "Utiliza 300 comandos reconocidos.",
+      "id": "comandos_0012",
+      "nombre": "Uso constante 416",
+      "descripcion": "Utiliza 416 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 300
+      "objetivo": 416
     },
     {
-      "id": "comandos_0040",
-      "nombre": "Leyenda del sistema 310",
-      "descripcion": "Utiliza 310 comandos reconocidos.",
+      "id": "comandos_0013",
+      "nombre": "Uso constante 469",
+      "descripcion": "Utiliza 469 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 310
+      "objetivo": 469
     },
     {
-      "id": "comandos_0041",
-      "nombre": "Primer comando 320",
-      "descripcion": "Utiliza 320 comandos reconocidos.",
+      "id": "comandos_0014",
+      "nombre": "Uso constante 524",
+      "descripcion": "Utiliza 524 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 320
+      "objetivo": 524
     },
     {
-      "id": "comandos_0042",
-      "nombre": "Manos a la obra 330",
-      "descripcion": "Utiliza 330 comandos reconocidos.",
+      "id": "comandos_0015",
+      "nombre": "Uso constante 581",
+      "descripcion": "Utiliza 581 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 330
+      "objetivo": 581
     },
     {
-      "id": "comandos_0043",
-      "nombre": "Comandante 340",
-      "descripcion": "Utiliza 340 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 340
-    },
-    {
-      "id": "comandos_0044",
-      "nombre": "Maestro de comandos 350",
-      "descripcion": "Utiliza 350 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 350
-    },
-    {
-      "id": "comandos_0045",
-      "nombre": "Leyenda del sistema 360",
-      "descripcion": "Utiliza 360 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 360
-    },
-    {
-      "id": "comandos_0046",
-      "nombre": "Primer comando 370",
-      "descripcion": "Utiliza 370 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 370
-    },
-    {
-      "id": "comandos_0047",
-      "nombre": "Manos a la obra 380",
-      "descripcion": "Utiliza 380 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 380
-    },
-    {
-      "id": "comandos_0048",
-      "nombre": "Comandante 390",
-      "descripcion": "Utiliza 390 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 390
-    },
-    {
-      "id": "comandos_0049",
-      "nombre": "Maestro de comandos 400",
-      "descripcion": "Utiliza 400 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 400
-    },
-    {
-      "id": "comandos_0050",
-      "nombre": "Leyenda del sistema 410",
-      "descripcion": "Utiliza 410 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 410
-    },
-    {
-      "id": "comandos_0051",
-      "nombre": "Primer comando 420",
-      "descripcion": "Utiliza 420 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 420
-    },
-    {
-      "id": "comandos_0052",
-      "nombre": "Manos a la obra 430",
-      "descripcion": "Utiliza 430 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 430
-    },
-    {
-      "id": "comandos_0053",
-      "nombre": "Comandante 440",
-      "descripcion": "Utiliza 440 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 440
-    },
-    {
-      "id": "comandos_0054",
-      "nombre": "Maestro de comandos 450",
-      "descripcion": "Utiliza 450 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 450
-    },
-    {
-      "id": "comandos_0055",
-      "nombre": "Leyenda del sistema 460",
-      "descripcion": "Utiliza 460 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 460
-    },
-    {
-      "id": "comandos_0056",
-      "nombre": "Primer comando 470",
-      "descripcion": "Utiliza 470 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 470
-    },
-    {
-      "id": "comandos_0057",
-      "nombre": "Manos a la obra 480",
-      "descripcion": "Utiliza 480 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 480
-    },
-    {
-      "id": "comandos_0058",
-      "nombre": "Comandante 490",
-      "descripcion": "Utiliza 490 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 490
-    },
-    {
-      "id": "comandos_0059",
-      "nombre": "Maestro de comandos 500",
-      "descripcion": "Utiliza 500 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 500
-    },
-    {
-      "id": "comandos_0060",
-      "nombre": "Leyenda del sistema 510",
-      "descripcion": "Utiliza 510 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 510
-    },
-    {
-      "id": "comandos_0061",
-      "nombre": "Primer comando 520",
-      "descripcion": "Utiliza 520 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 520
-    },
-    {
-      "id": "comandos_0062",
-      "nombre": "Manos a la obra 530",
-      "descripcion": "Utiliza 530 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 530
-    },
-    {
-      "id": "comandos_0063",
-      "nombre": "Comandante 540",
-      "descripcion": "Utiliza 540 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 540
-    },
-    {
-      "id": "comandos_0064",
-      "nombre": "Maestro de comandos 550",
-      "descripcion": "Utiliza 550 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 550
-    },
-    {
-      "id": "comandos_0065",
-      "nombre": "Leyenda del sistema 560",
-      "descripcion": "Utiliza 560 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 560
-    },
-    {
-      "id": "comandos_0066",
-      "nombre": "Primer comando 570",
-      "descripcion": "Utiliza 570 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 570
-    },
-    {
-      "id": "comandos_0067",
-      "nombre": "Manos a la obra 580",
-      "descripcion": "Utiliza 580 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 580
-    },
-    {
-      "id": "comandos_0068",
-      "nombre": "Comandante 590",
-      "descripcion": "Utiliza 590 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 590
-    },
-    {
-      "id": "comandos_0069",
-      "nombre": "Maestro de comandos 600",
-      "descripcion": "Utiliza 600 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 600
-    },
-    {
-      "id": "comandos_0070",
-      "nombre": "Leyenda del sistema 610",
-      "descripcion": "Utiliza 610 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 610
-    },
-    {
-      "id": "comandos_0071",
-      "nombre": "Primer comando 620",
-      "descripcion": "Utiliza 620 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 620
-    },
-    {
-      "id": "comandos_0072",
-      "nombre": "Manos a la obra 630",
-      "descripcion": "Utiliza 630 comandos reconocidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 630
-    },
-    {
-      "id": "comandos_0073",
-      "nombre": "Comandante 640",
-      "descripcion": "Utiliza 640 comandos reconocidos.",
+      "id": "comandos_0016",
+      "nombre": "Uso constante 640",
+      "descripcion": "Utiliza 640 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 640
     },
     {
-      "id": "comandos_0074",
-      "nombre": "Maestro de comandos 650",
-      "descripcion": "Utiliza 650 comandos reconocidos.",
+      "id": "comandos_0017",
+      "nombre": "Uso constante 701",
+      "descripcion": "Utiliza 701 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 650
+      "objetivo": 701
+    },
+    {
+      "id": "comandos_0018",
+      "nombre": "Uso constante 764",
+      "descripcion": "Utiliza 764 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 764
+    },
+    {
+      "id": "comandos_0019",
+      "nombre": "Uso constante 828",
+      "descripcion": "Utiliza 828 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 828
+    },
+    {
+      "id": "comandos_0020",
+      "nombre": "Uso constante 894",
+      "descripcion": "Utiliza 894 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 894
+    },
+    {
+      "id": "comandos_0021",
+      "nombre": "Uso constante 962",
+      "descripcion": "Utiliza 962 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 962
+    },
+    {
+      "id": "comandos_0022",
+      "nombre": "Uso constante 1032",
+      "descripcion": "Utiliza 1032 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1032
+    },
+    {
+      "id": "comandos_0023",
+      "nombre": "Uso constante 1103",
+      "descripcion": "Utiliza 1103 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1103
+    },
+    {
+      "id": "comandos_0024",
+      "nombre": "Uso constante 1176",
+      "descripcion": "Utiliza 1176 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1176
+    },
+    {
+      "id": "comandos_0025",
+      "nombre": "Uso constante 1250",
+      "descripcion": "Utiliza 1250 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1250
+    },
+    {
+      "id": "comandos_0026",
+      "nombre": "Uso constante 1326",
+      "descripcion": "Utiliza 1326 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1326
+    },
+    {
+      "id": "comandos_0027",
+      "nombre": "Uso constante 1403",
+      "descripcion": "Utiliza 1403 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1403
+    },
+    {
+      "id": "comandos_0028",
+      "nombre": "Uso constante 1482",
+      "descripcion": "Utiliza 1482 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1482
+    },
+    {
+      "id": "comandos_0029",
+      "nombre": "Uso constante 1562",
+      "descripcion": "Utiliza 1562 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1562
+    },
+    {
+      "id": "comandos_0030",
+      "nombre": "Uso constante 1643",
+      "descripcion": "Utiliza 1643 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1643
+    },
+    {
+      "id": "comandos_0031",
+      "nombre": "Uso constante 1726",
+      "descripcion": "Utiliza 1726 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1726
+    },
+    {
+      "id": "comandos_0032",
+      "nombre": "Uso constante 1810",
+      "descripcion": "Utiliza 1810 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1810
+    },
+    {
+      "id": "comandos_0033",
+      "nombre": "Uso constante 1896",
+      "descripcion": "Utiliza 1896 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1896
+    },
+    {
+      "id": "comandos_0034",
+      "nombre": "Uso constante 1983",
+      "descripcion": "Utiliza 1983 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 1983
+    },
+    {
+      "id": "comandos_0035",
+      "nombre": "Uso constante 2071",
+      "descripcion": "Utiliza 2071 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2071
+    },
+    {
+      "id": "comandos_0036",
+      "nombre": "Uso constante 2160",
+      "descripcion": "Utiliza 2160 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2160
+    },
+    {
+      "id": "comandos_0037",
+      "nombre": "Uso constante 2251",
+      "descripcion": "Utiliza 2251 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2251
+    },
+    {
+      "id": "comandos_0038",
+      "nombre": "Uso constante 2342",
+      "descripcion": "Utiliza 2342 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2342
+    },
+    {
+      "id": "comandos_0039",
+      "nombre": "Uso constante 2436",
+      "descripcion": "Utiliza 2436 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2436
+    },
+    {
+      "id": "comandos_0040",
+      "nombre": "Uso constante 2530",
+      "descripcion": "Utiliza 2530 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2530
+    },
+    {
+      "id": "comandos_0041",
+      "nombre": "Uso constante 2625",
+      "descripcion": "Utiliza 2625 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2625
+    },
+    {
+      "id": "comandos_0042",
+      "nombre": "Uso constante 2722",
+      "descripcion": "Utiliza 2722 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2722
+    },
+    {
+      "id": "comandos_0043",
+      "nombre": "Uso constante 2820",
+      "descripcion": "Utiliza 2820 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2820
+    },
+    {
+      "id": "comandos_0044",
+      "nombre": "Uso constante 2919",
+      "descripcion": "Utiliza 2919 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 2919
+    },
+    {
+      "id": "comandos_0045",
+      "nombre": "Uso constante 3019",
+      "descripcion": "Utiliza 3019 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3019
+    },
+    {
+      "id": "comandos_0046",
+      "nombre": "Uso constante 3120",
+      "descripcion": "Utiliza 3120 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3120
+    },
+    {
+      "id": "comandos_0047",
+      "nombre": "Uso constante 3222",
+      "descripcion": "Utiliza 3222 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3222
+    },
+    {
+      "id": "comandos_0048",
+      "nombre": "Uso constante 3326",
+      "descripcion": "Utiliza 3326 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3326
+    },
+    {
+      "id": "comandos_0049",
+      "nombre": "Uso constante 3430",
+      "descripcion": "Utiliza 3430 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3430
+    },
+    {
+      "id": "comandos_0050",
+      "nombre": "Uso constante 3536",
+      "descripcion": "Utiliza 3536 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3536
+    },
+    {
+      "id": "comandos_0051",
+      "nombre": "Uso constante 3642",
+      "descripcion": "Utiliza 3642 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3642
+    },
+    {
+      "id": "comandos_0052",
+      "nombre": "Uso constante 3750",
+      "descripcion": "Utiliza 3750 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3750
+    },
+    {
+      "id": "comandos_0053",
+      "nombre": "Uso constante 3858",
+      "descripcion": "Utiliza 3858 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3858
+    },
+    {
+      "id": "comandos_0054",
+      "nombre": "Uso constante 3968",
+      "descripcion": "Utiliza 3968 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 3968
+    },
+    {
+      "id": "comandos_0055",
+      "nombre": "Uso constante 4079",
+      "descripcion": "Utiliza 4079 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4079
+    },
+    {
+      "id": "comandos_0056",
+      "nombre": "Uso constante 4191",
+      "descripcion": "Utiliza 4191 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4191
+    },
+    {
+      "id": "comandos_0057",
+      "nombre": "Uso constante 4303",
+      "descripcion": "Utiliza 4303 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4303
+    },
+    {
+      "id": "comandos_0058",
+      "nombre": "Uso constante 4417",
+      "descripcion": "Utiliza 4417 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4417
+    },
+    {
+      "id": "comandos_0059",
+      "nombre": "Uso constante 4532",
+      "descripcion": "Utiliza 4532 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4532
+    },
+    {
+      "id": "comandos_0060",
+      "nombre": "Uso constante 4648",
+      "descripcion": "Utiliza 4648 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4648
+    },
+    {
+      "id": "comandos_0061",
+      "nombre": "Uso constante 4764",
+      "descripcion": "Utiliza 4764 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4764
+    },
+    {
+      "id": "comandos_0062",
+      "nombre": "Uso constante 4882",
+      "descripcion": "Utiliza 4882 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 4882
+    },
+    {
+      "id": "comandos_0063",
+      "nombre": "Uso constante 5000",
+      "descripcion": "Utiliza 5000 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5000
+    },
+    {
+      "id": "comandos_0064",
+      "nombre": "Uso constante 5120",
+      "descripcion": "Utiliza 5120 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5120
+    },
+    {
+      "id": "comandos_0065",
+      "nombre": "Uso constante 5240",
+      "descripcion": "Utiliza 5240 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5240
+    },
+    {
+      "id": "comandos_0066",
+      "nombre": "Uso constante 5362",
+      "descripcion": "Utiliza 5362 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5362
+    },
+    {
+      "id": "comandos_0067",
+      "nombre": "Uso constante 5484",
+      "descripcion": "Utiliza 5484 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5484
+    },
+    {
+      "id": "comandos_0068",
+      "nombre": "Uso constante 5607",
+      "descripcion": "Utiliza 5607 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5607
+    },
+    {
+      "id": "comandos_0069",
+      "nombre": "Uso constante 5732",
+      "descripcion": "Utiliza 5732 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5732
+    },
+    {
+      "id": "comandos_0070",
+      "nombre": "Uso constante 5857",
+      "descripcion": "Utiliza 5857 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5857
+    },
+    {
+      "id": "comandos_0071",
+      "nombre": "Uso constante 5983",
+      "descripcion": "Utiliza 5983 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5983
+    },
+    {
+      "id": "comandos_0072",
+      "nombre": "Uso constante 6109",
+      "descripcion": "Utiliza 6109 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 6109
+    },
+    {
+      "id": "comandos_0073",
+      "nombre": "Uso constante 6237",
+      "descripcion": "Utiliza 6237 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 6237
+    },
+    {
+      "id": "comandos_0074",
+      "nombre": "Uso constante 6366",
+      "descripcion": "Utiliza 6366 comandos válidos.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 6366
     },
     {
       "id": "comandos_0075",
-      "nombre": "Leyenda del sistema 660",
-      "descripcion": "Utiliza 660 comandos reconocidos.",
+      "nombre": "Uso constante 6495",
+      "descripcion": "Utiliza 6495 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 660
+      "objetivo": 6495
     },
     {
       "id": "comandos_0076",
-      "nombre": "Primer comando 670",
-      "descripcion": "Utiliza 670 comandos reconocidos.",
+      "nombre": "Uso constante 6626",
+      "descripcion": "Utiliza 6626 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 670
+      "objetivo": 6626
     },
     {
       "id": "comandos_0077",
-      "nombre": "Manos a la obra 680",
-      "descripcion": "Utiliza 680 comandos reconocidos.",
+      "nombre": "Uso constante 6757",
+      "descripcion": "Utiliza 6757 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 680
+      "objetivo": 6757
     },
     {
       "id": "comandos_0078",
-      "nombre": "Comandante 690",
-      "descripcion": "Utiliza 690 comandos reconocidos.",
+      "nombre": "Uso constante 6889",
+      "descripcion": "Utiliza 6889 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 690
+      "objetivo": 6889
     },
     {
       "id": "comandos_0079",
-      "nombre": "Maestro de comandos 700",
-      "descripcion": "Utiliza 700 comandos reconocidos.",
+      "nombre": "Uso constante 7022",
+      "descripcion": "Utiliza 7022 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 700
+      "objetivo": 7022
     },
     {
       "id": "comandos_0080",
-      "nombre": "Leyenda del sistema 710",
-      "descripcion": "Utiliza 710 comandos reconocidos.",
+      "nombre": "Uso constante 7155",
+      "descripcion": "Utiliza 7155 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 710
+      "objetivo": 7155
     },
     {
       "id": "comandos_0081",
-      "nombre": "Primer comando 720",
-      "descripcion": "Utiliza 720 comandos reconocidos.",
+      "nombre": "Uso constante 7290",
+      "descripcion": "Utiliza 7290 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 720
+      "objetivo": 7290
     },
     {
       "id": "comandos_0082",
-      "nombre": "Manos a la obra 730",
-      "descripcion": "Utiliza 730 comandos reconocidos.",
+      "nombre": "Uso constante 7425",
+      "descripcion": "Utiliza 7425 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 730
+      "objetivo": 7425
     },
     {
       "id": "comandos_0083",
-      "nombre": "Comandante 740",
-      "descripcion": "Utiliza 740 comandos reconocidos.",
+      "nombre": "Uso constante 7562",
+      "descripcion": "Utiliza 7562 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 740
+      "objetivo": 7562
     },
     {
       "id": "comandos_0084",
-      "nombre": "Maestro de comandos 750",
-      "descripcion": "Utiliza 750 comandos reconocidos.",
+      "nombre": "Uso constante 7699",
+      "descripcion": "Utiliza 7699 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 750
+      "objetivo": 7699
     },
     {
       "id": "comandos_0085",
-      "nombre": "Leyenda del sistema 760",
-      "descripcion": "Utiliza 760 comandos reconocidos.",
+      "nombre": "Uso constante 7837",
+      "descripcion": "Utiliza 7837 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 760
+      "objetivo": 7837
     },
     {
       "id": "comandos_0086",
-      "nombre": "Primer comando 770",
-      "descripcion": "Utiliza 770 comandos reconocidos.",
+      "nombre": "Uso constante 7975",
+      "descripcion": "Utiliza 7975 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 770
+      "objetivo": 7975
     },
     {
       "id": "comandos_0087",
-      "nombre": "Manos a la obra 780",
-      "descripcion": "Utiliza 780 comandos reconocidos.",
+      "nombre": "Uso constante 8115",
+      "descripcion": "Utiliza 8115 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 780
+      "objetivo": 8115
     },
     {
       "id": "comandos_0088",
-      "nombre": "Comandante 790",
-      "descripcion": "Utiliza 790 comandos reconocidos.",
+      "nombre": "Uso constante 8255",
+      "descripcion": "Utiliza 8255 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 790
+      "objetivo": 8255
     },
     {
       "id": "comandos_0089",
-      "nombre": "Maestro de comandos 800",
-      "descripcion": "Utiliza 800 comandos reconocidos.",
+      "nombre": "Uso constante 8396",
+      "descripcion": "Utiliza 8396 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 800
+      "objetivo": 8396
     },
     {
       "id": "comandos_0090",
-      "nombre": "Leyenda del sistema 810",
-      "descripcion": "Utiliza 810 comandos reconocidos.",
+      "nombre": "Uso constante 8538",
+      "descripcion": "Utiliza 8538 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 810
+      "objetivo": 8538
     },
     {
       "id": "comandos_0091",
-      "nombre": "Primer comando 820",
-      "descripcion": "Utiliza 820 comandos reconocidos.",
+      "nombre": "Uso constante 8681",
+      "descripcion": "Utiliza 8681 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 820
+      "objetivo": 8681
     },
     {
       "id": "comandos_0092",
-      "nombre": "Manos a la obra 830",
-      "descripcion": "Utiliza 830 comandos reconocidos.",
+      "nombre": "Uso constante 8824",
+      "descripcion": "Utiliza 8824 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 830
+      "objetivo": 8824
     },
     {
       "id": "comandos_0093",
-      "nombre": "Comandante 840",
-      "descripcion": "Utiliza 840 comandos reconocidos.",
+      "nombre": "Uso constante 8969",
+      "descripcion": "Utiliza 8969 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 840
+      "objetivo": 8969
     },
     {
       "id": "comandos_0094",
-      "nombre": "Maestro de comandos 850",
-      "descripcion": "Utiliza 850 comandos reconocidos.",
+      "nombre": "Uso constante 9114",
+      "descripcion": "Utiliza 9114 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 850
+      "objetivo": 9114
     },
     {
       "id": "comandos_0095",
-      "nombre": "Leyenda del sistema 860",
-      "descripcion": "Utiliza 860 comandos reconocidos.",
+      "nombre": "Uso constante 9259",
+      "descripcion": "Utiliza 9259 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 860
+      "objetivo": 9259
     },
     {
       "id": "comandos_0096",
-      "nombre": "Primer comando 870",
-      "descripcion": "Utiliza 870 comandos reconocidos.",
+      "nombre": "Uso constante 9406",
+      "descripcion": "Utiliza 9406 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 870
+      "objetivo": 9406
     },
     {
       "id": "comandos_0097",
-      "nombre": "Manos a la obra 880",
-      "descripcion": "Utiliza 880 comandos reconocidos.",
+      "nombre": "Uso constante 9553",
+      "descripcion": "Utiliza 9553 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 880
+      "objetivo": 9553
     },
     {
       "id": "comandos_0098",
-      "nombre": "Comandante 890",
-      "descripcion": "Utiliza 890 comandos reconocidos.",
+      "nombre": "Uso constante 9702",
+      "descripcion": "Utiliza 9702 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 890
+      "objetivo": 9702
     },
     {
       "id": "comandos_0099",
-      "nombre": "Maestro de comandos 900",
-      "descripcion": "Utiliza 900 comandos reconocidos.",
+      "nombre": "Uso constante 9850",
+      "descripcion": "Utiliza 9850 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 900
+      "objetivo": 9850
     },
     {
       "id": "comandos_0100",
-      "nombre": "Leyenda del sistema 910",
-      "descripcion": "Utiliza 910 comandos reconocidos.",
+      "nombre": "Uso constante 10000",
+      "descripcion": "Utiliza 10000 comandos válidos.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 910
+      "objetivo": 10000
     }
   ]
 }
