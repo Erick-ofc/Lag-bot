@@ -16,38 +16,72 @@ function showBanner() {
     console.log(`《✿》Comandos con error: ${stats.errors}`);
     console.log('');
 }
-async function ask(question) {
-    const rl = createInterface({ input: stdin, output: stdout });
-    try { return (await rl.question(question)).trim(); }
-    finally { rl.close(); }
+
+// Una sola interfaz durante toda la elección: permite recibir entradas
+// desde la consola de Pterodactyl aunque stdin no sea un TTY.
+const rl = createInterface({ input: stdin, output: stdout });
+function ask(question) {
+    return rl.question(question).then(answer => answer.trim());
 }
+
+function normalizePhone(value) {
+    return String(value || '').replace(/\D/g, '');
+}
+
+function isPhoneNumber(value) {
+    return /^\d{8,15}$/.test(value);
+}
+
 async function selectPairing() {
-    const configuredMode = String(process.env.LAG_PAIRING_MODE || '').toLowerCase();
-    if (configuredMode === 'qr') return { mode: 'qr' };
-    if (configuredMode === 'code') {
-        const phoneNumber = String(process.env.LAG_PHONE_NUMBER || '').replace(/\D/g, '');
-        if (/^\d{8,15}$/.test(phoneNumber)) return { mode: 'code', phoneNumber };
-        throw new Error('Configura LAG_PHONE_NUMBER con código de país y LAG_PAIRING_MODE=code.');
-    }
-    if (!stdin.isTTY || !stdout.isTTY) {
-        throw new Error('En servidor configura LAG_PAIRING_MODE=qr o code y, para code, LAG_PHONE_NUMBER.');
-    }
+    console.log('《✿》Selecciona el método de vinculación:');
+    console.log('');
+    console.log('[1] Escanear código QR');
+    console.log('[2] Vincular mediante código');
+    console.log('');
+
     while (true) {
-        const answer = await ask('Vinculación: [1] QR  [2] Código de 8 caracteres: ');
-        if (answer === '1') return { mode: 'qr' };
-        if (answer === '2') {
-            const phoneNumber = (await ask('Número con código de país (solo números): ')).replace(/\D/g, '');
-            if (/^\d{8,15}$/.test(phoneNumber)) return { mode: 'code', phoneNumber };
-            console.log('《✧》Número no válido. Inténtalo otra vez.');
-        } else console.log('《✧》Elige 1 o 2.');
+        const answer = await ask('Selecciona una opción (1 o 2):');
+        const trimmed = answer.trim();
+
+        if (trimmed === '1') return { mode: 'qr' };
+
+        // Acepta también "2 549..." en una sola entrada o directamente
+        // un número telefónico para elegir automáticamente el modo código.
+        const combined = trimmed.match(/^2[\s,:;-]+(.+)$/);
+        if (combined) {
+            const phoneNumber = normalizePhone(combined[1]);
+            if (isPhoneNumber(phoneNumber)) return { mode: 'code', phoneNumber };
+            console.log('《✧》Número no válido. Incluye el código de país.');
+            continue;
+        }
+
+        if (trimmed === '2') {
+            while (true) {
+                const rawPhone = await ask('Número con código de país (puedes incluir +):');
+                const phoneNumber = normalizePhone(rawPhone);
+                if (isPhoneNumber(phoneNumber)) return { mode: 'code', phoneNumber };
+                console.log('《✧》Número no válido. Inténtalo otra vez.');
+            }
+        }
+
+        const phoneNumber = normalizePhone(trimmed);
+        if (isPhoneNumber(phoneNumber)) {
+            console.log('《✿》Número detectado. Se usará la vinculación mediante código.');
+            return { mode: 'code', phoneNumber };
+        }
+
+        console.log('《✧》Escribe 1 para QR, 2 para código o introduce directamente el número.');
     }
 }
+
 await loadCommandStats();
 showBanner();
+
 try {
     const config = await loadBotConfig('principal');
     const registered = await isSessionRegistered('Principal');
     const pairing = registered ? null : await selectPairing();
+
     await connectSession({
         tipo: 'Principal',
         sessionId: null,
@@ -76,4 +110,6 @@ try {
 } catch (error) {
     console.error('[LAG BOT] No se pudo iniciar:', error);
     process.exitCode = 1;
+} finally {
+    rl.close();
 }
