@@ -228,7 +228,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                         const enabled = choice === 'on';
                         await saveFunction({ config, sessionId }, { reenviadochannel: enabled });
                         await conn.sendMessage(chatId, {
-                            text: `《✿》 Reenviado del canal ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\\nLas respuestas de los comandos mostrarán el canal de origen.' : ''}`,
+                            text: `《✿》 Reenviado del canal ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\nLas respuestas de los comandos mostrarán el canal de origen.' : ''}`,
                         });
                     }, [
                         { title: 'Activar (ON)', id: 'on' },
