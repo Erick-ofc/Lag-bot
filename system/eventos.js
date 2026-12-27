@@ -2,14 +2,14 @@ import { loadFunctionConfig, loadWelcomeConfig } from './intdb.js';
 
 const listeners = new Map();
 
-const WHATSAPP_LINK = /(?:https?:\\/\\/)?(?:www\\.)?(?:chat\\.whatsapp\\.com|wa\\.me|whatsapp\\.com)\\/[^\\s]+/i;
-const ANY_LINK = /(?:https?:\\/\\/|www\\.)[^\\s]+/i;
+const WHATSAPP_LINK = /(?:https?:\/\/)?(?:www\.)?(?:chat\.whatsapp\.com|wa\.me|whatsapp\.com)\/[^\s]+/i;
+const ANY_LINK = /(?:https?:\/\/|www\.)[^\s]+/i;
 const PLATFORM_DOMAINS = {
-    tiktok: /(?:tiktok\\.com|vm\\.tiktok\\.com)/i,
-    instagram: /instagram\\.com/i,
-    facebook: /(?:facebook\\.com|fb\\.watch)/i,
-    youtube: /(?:youtube\\.com|youtu\\.be)/i,
-    telegram: /(?:t\\.me|telegram\\.me)/i,
+    tiktok: /(?:tiktok\.com|vm\.tiktok\.com)/i,
+    instagram: /instagram\.com/i,
+    facebook: /(?:facebook\.com|fb\.watch)/i,
+    youtube: /(?:youtube\.com|youtu\.be)/i,
+    telegram: /(?:t\.me|telegram\.me)/i,
 };
 
 async function moderateAntilink(message, { sock, config }) {
