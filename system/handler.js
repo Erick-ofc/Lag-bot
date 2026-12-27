@@ -123,7 +123,7 @@ export default async function handler(sock, message, plugins, botConfig = config
     const senderOriginalJid = getMessageSenderJid(message);
     let senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
     const manualPhone = senderOriginalJid.endsWith('@lid') ? botConfig.lidMap?.[senderOriginalJid] : null;
-    if (manualPhone && /^\\d{8,15}$/.test(String(manualPhone))) {
+    if (manualPhone && /^\d{8,15}$/.test(String(manualPhone))) {
         const phoneJid = String(manualPhone) + '@s.whatsapp.net';
         senderIdentity = { ...senderIdentity, jid: phoneJid, phoneJid, phoneNumber: String(manualPhone), resolved: true, manual: true };
     }
@@ -195,7 +195,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
     );
     const configuredOwners = Array.isArray(botConfig.owner) ? botConfig.owner : [];
-    const senderDigits = String(senderNumber || '').replace(/\\D/g, '');
+    const senderDigits = String(senderNumber || '').replace(/\D/g, '');
     const isOwner = Boolean(
         configuredOwners.some(owner => {
         const value = String(owner || '').trim();
@@ -203,7 +203,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         if (value.includes('@lid') || value.includes('@s.whatsapp.net')) {
             return value === senderIdentity.jid || value === senderOriginalJid;
         }
-        const digits = value.replace(/\\D/g, '');
+        const digits = value.replace(/\D/g, '');
         return Boolean(digits && senderDigits && digits === senderDigits);
         })
     );
