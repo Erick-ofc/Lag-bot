@@ -5,11 +5,13 @@ export async function askText({ sock, chatId, senderKey, sessionKey, question, o
     const key = `${sessionKey}|${chatId}|${senderKey}`;
     pending.set(key, { expires: Date.now() + TTL, options: new Set(options.map(item => String(item.id))), resolve: null });
     const payload = options.length ? {
-        text: question,
-        footer: 'LAG BOT · Responde escribiendo o eligiendo una opción',
-        title: 'CONFIGURACIÓN',
-        buttonText: 'Elegir opción',
-        sections: [{ title: 'Opciones', rows: options.map(item => ({ title: item.title, rowId: String(item.id), description: item.description || '' })) }],
+        list: {
+            title: 'CONFIGURACIÓN',
+            body: question,
+            footer: 'LAG BOT · Responde escribiendo o eligiendo una opción',
+            buttonText: 'Elegir opción',
+            sections: [{ title: 'Opciones', rows: options.map(item => ({ title: item.title, id: String(item.id), description: item.description || '' })) }],
+        },
     } : { text: question };
     await sock.sendMessage(chatId, payload, quoted ? { quoted } : {});
 }
