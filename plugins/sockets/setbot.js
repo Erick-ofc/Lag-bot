@@ -1,5 +1,6 @@
 import { askText, setPromptHandler } from '../../system/promptManager.js';
 import { saveBotConfig } from '../../system/sessionConfig.js';
+import { saveFunctionConfig } from '../../system/intdb.js';
 
 const menu = [
     { title: 'Prefijos', id: 'prefix', description: 'Configura entre 1 y 3 prefijos' },
@@ -8,6 +9,7 @@ const menu = [
     { title: 'Moneda', id: 'currency', description: 'Cambia la moneda del bot' },
     { title: 'Banner', id: 'banner', description: 'Cambia la imagen del panel' },
     { title: 'Modo Self', id: 'self', description: 'Permite comandos enviados desde la propia cuenta' },
+    { title: 'Reenviado del canal', id: 'reenviadochannel', description: 'Muestra u oculta el origen del canal en las respuestas' },
     { title: 'Traductor manual LID', id: 'lidmap', description: 'Asocia una LID con su número para reconocer al botowner' },
 ];
 
@@ -18,6 +20,14 @@ function sessionContext(tipo) {
 async function save(context, updates) {
     const tipo = sessionContext(context.config.tipo);
     const saved = await saveBotConfig(tipo, context.sessionId, updates, context.config);
+    Object.assign(context.config, saved);
+    return saved;
+}
+
+async function saveFunction(context, updates) {
+    const tipo = sessionContext(context.config.tipo);
+    const sessionPath = tipo === 'principal' ? 'principal' : `${tipo}/${context.sessionId}`;
+    const saved = await saveFunctionConfig(sessionPath, updates);
     Object.assign(context.config, saved);
     return saved;
 }
@@ -183,6 +193,14 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                                 await conn.sendMessage(chatId, { text: '《✿》 Traducción manual guardada.\nLID: ' + lid + '\nNúmero: ' + phone + '\n\nReinicia el bot para aplicar el cambio.' });
                             });
                     });
+                return;
+            }
+            if (selected === 'reenviadochannel') {
+                const enabled = config.reenviadochannel === false;
+                await saveFunction({ config, sessionId }, { reenviadochannel: enabled });
+                await conn.sendMessage(chatId, {
+                    text: `《✿》 Reenviado del canal ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\\nLas respuestas de los comandos mostrarán el canal de origen.' : ''}`,
+                });
                 return;
             }
             if (selected === 'self') {
