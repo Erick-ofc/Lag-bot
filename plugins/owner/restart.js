@@ -12,7 +12,7 @@ const handler = async (msg, { conn, isOwner }) => {
     }
 
     await conn.sendMessage(chatId, {
-        text: '《❀》Reiniciando socket porfavor espera un poco en lo que revivo xd ദ്ദി（• ˕ •マ.ᐟ'
+        text: '《❀》 Reiniciando LAG BOT... Por favor, espera.'
     }, { quoted: msg });
 
     const storageDir = path.join(process.cwd(), 'storage');
