@@ -44,7 +44,7 @@ const handler = async (msg, { conn, args, senderNumber, senderJid }) => {
                     if (codeSent && !finalNoticeSent) {
                         finalNoticeSent = true;
                         await conn.sendMessage(chatId, {
-                            text: '《✧》WhatsApp cerró la conexión antes de confirmar la vinculación. No se borraron las credenciales. Ejecuta .code para reintentar.',
+                            text: '《✧》WhatsApp cerró la conexión antes de confirmar la vinculación. Si este intento creó una sesión temporal incompleta, se limpió; cualquier sesión previa se conservó. Ejecuta .code para reintentar.',
                         }, { quoted: msg });
                     }
                 } else if (update.status === 'pairing-restarting') {
