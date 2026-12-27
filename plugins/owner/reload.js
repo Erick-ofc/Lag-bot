@@ -1,11 +1,11 @@
 import { reloadAllPlugins } from '../../lib/conexion.js';
 
-const handler = async (msg, { conn, isBotOwner, config }) => {
+const handler = async (msg, { conn, isOwner, config }) => {
     const chatId = msg.key.remoteJid;
 
-    if (!isBotOwner || config.tipo !== 'Principal') {
+    if (!isOwner) {
         return conn.sendMessage(chatId, {
-            text: '《✧》 Este comando está reservado al propietario principal de LAG BOT.'
+            text: '《✧》 Este comando es solo para owners.'
         }, { quoted: msg });
     }
 
