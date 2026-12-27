@@ -1,9 +1,9 @@
 const pending = new Map();
 const TTL = 2 * 60 * 1000;
 
-export async function askText({ sock, chatId, senderKey, sessionKey, question, options = [], quoted }) {
+export async function askText({ sock, chatId, senderKey, sessionKey, question, options = [], quoted, ttlMs = TTL }) {
     const key = `${sessionKey}|${chatId}|${senderKey}`;
-    pending.set(key, { expires: Date.now() + TTL, options: new Set(options.map(item => String(item.id))), resolve: null });
+    pending.set(key, { expires: Date.now() + ttlMs, options: new Set(options.map(item => String(item.id))), resolve: null });
     const payload = options.length ? {
         list: {
             title: 'CONFIGURACIÓN',
