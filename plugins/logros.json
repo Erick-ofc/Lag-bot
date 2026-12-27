@@ -328,7 +328,7 @@
       "descripcion": "Mantén actividad en 1 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
-      "objetivo": 1
+      "objetivo": 2
     },
     {
       "id": "dias_0002",
@@ -888,7 +888,7 @@
       "descripcion": "Utiliza 1 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 1
+      "objetivo": 3
     },
     {
       "id": "variedad_0002",
@@ -896,7 +896,7 @@
       "descripcion": "Utiliza 2 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 2
+      "objetivo": 3
     },
     {
       "id": "variedad_0003",
@@ -1368,7 +1368,7 @@
       "descripcion": "Conéctate durante 1 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
-      "objetivo": 1
+      "objetivo": 2
     },
     {
       "id": "racha_0002",
