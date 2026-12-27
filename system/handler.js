@@ -202,6 +202,7 @@ export default async function handler(sock, message, plugins, botConfig = config
     try {
         await plugin(message, {
             conn: sock,
+            plugins,
             args,
             command,
             prefix,
