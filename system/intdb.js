@@ -17,6 +17,7 @@ export const DEFAULT_FUNCTIONS = Object.freeze({
     antiprivate: false,
     welcome: false,
     despedidas: false,
+    reenviadochannel: true,
 });
 
 function safeSessionPath(value) {
