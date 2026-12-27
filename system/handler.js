@@ -192,7 +192,8 @@ export default async function handler(sock, message, plugins, botConfig = config
     const configuredOwners = Array.isArray(botConfig.owner) ? botConfig.owner : [];
     const senderDigits = String(senderNumber || '').replace(/\\D/g, '');
     const isOwner = Boolean(
-        (botConfig.tipo === 'Principal' && senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
+        isBotOwner
+        || (botConfig.tipo === 'Principal' && senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
         || configuredOwners.some(owner => {
         const value = String(owner || '').trim();
         if (!value) return false;
