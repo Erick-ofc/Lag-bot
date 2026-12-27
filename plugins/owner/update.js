@@ -31,10 +31,10 @@ const handler = async (msg, { conn, isOwner, config }) => {
             ? result.changedFiles
             : [];
         const fileLines = changedFiles.length
-            ? changedFiles.slice(0, 12).map(file => `《✓》 ${file}`)
+            ? changedFiles.slice(0, 12).map(file => `🥦${file}`)
             : [`《✓》 ${result.files} archivos aplicados (detalle no disponible)`];
         if (changedFiles.length > 12) {
-            fileLines.push(`《✧》 Y ${changedFiles.length - 12} archivos más...`);
+            fileLines.push(`🥦... y ${changedFiles.length - 12} archivos más`);
         }
 
         await conn.sendMessage(chatId, {
