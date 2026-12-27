@@ -1,5 +1,5 @@
-import { startSubbotSession } from '../../lib/sub.js';
-import { sendPairingCode, waitForPairingCode } from '../../system/pairing.js';
+import { requestSubbotPairingCode } from '../../lib/sub.js';
+import { sendPairingCode } from '../../system/pairing.js';
 
 const handler = async (msg, { conn, args, senderNumber, senderJid }) => {
     const chatId = msg.key.remoteJid;
@@ -16,15 +16,42 @@ const handler = async (msg, { conn, args, senderNumber, senderJid }) => {
         return conn.sendMessage(chatId, { text: '《✧》Número no válido. Usa el código de país seguido de los dígitos, sin + ni espacios.' }, { quoted: msg });
     }
 
+    let codeSent = false;
+    let connected = false;
+    let finalNoticeSent = false;
+
+    const notifyConnected = async () => {
+        if (!codeSent || !connected || finalNoticeSent) return;
+        finalNoticeSent = true;
+        await conn.sendMessage(chatId, {
+            text: '《✿》 *SUB-BOT VINCULADO CORRECTAMENTE*\nLa conexión quedó abierta y el bot ya está listo.',
+        }, { quoted: msg });
+    };
+
     try {
-        const code = await waitForPairingCode(onStatus => startSubbotSession({
+        const code = await requestSubbotPairingCode({
             sessionId: phoneNumber,
-            pairing: { mode: 'code', phoneNumber },
-            onStatus,
-        }));
+            phoneNumber,
+            onStatus: async update => {
+                if (update.status === 'open') {
+                    connected = true;
+                    await notifyConnected();
+                } else if (update.status === 'pairing-error' && codeSent && !finalNoticeSent) {
+                    finalNoticeSent = true;
+                    await conn.sendMessage(chatId, {
+                        text: '《✧》El código fue enviado, pero WhatsApp cerró la conexión antes de confirmar la vinculación. Vuelve a intentarlo.',
+                    }, { quoted: msg });
+                }
+            },
+        });
+
         await sendPairingCode(conn, chatId, code, msg, 'SUB-BOTS');
+        codeSent = true;
+        await notifyConnected();
     } catch (error) {
-        await conn.sendMessage(chatId, { text: `《✧》No se pudo iniciar la vinculación: ${error.message}` }, { quoted: msg });
+        await conn.sendMessage(chatId, {
+            text: `《✧》No se pudo iniciar la vinculación: ${error.message}`,
+        }, { quoted: msg });
     }
 };
 
