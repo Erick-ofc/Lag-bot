@@ -103,5 +103,15 @@ export function attachBotEvents(sock, context = {}) {
     disposers.push(() => sock.ev.off('group-participants.update', participantHandler));
     disposers.push(() => sock.ev.off('messages.upsert', messageHandler));
 
+    // Cada sesión registra sus propios eventos de plugins, sin compartir sockets.
+    for (const entry of context.pluginEvents || []) {
+        const eventHandler = payload => {
+            Promise.resolve(entry.callback(payload, { ...context, sock, eventName: entry.eventName }))
+                .catch(error => console.error(`[LAG BOT] Error en evento ${entry.eventName} (${entry.source}):`, error));
+        };
+        sock.ev.on(entry.eventName, eventHandler);
+        disposers.push(() => sock.ev.off(entry.eventName, eventHandler));
+    }
+
     return () => disposers.forEach(dispose => dispose());
 }
