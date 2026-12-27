@@ -121,7 +121,12 @@ export default async function handler(sock, message, plugins, botConfig = config
 
     const text = getMessageText(message).trim();
     const senderOriginalJid = getMessageSenderJid(message);
-    const senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
+    let senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
+    const manualPhone = senderOriginalJid.endsWith('@lid') ? botConfig.lidMap?.[senderOriginalJid] : null;
+    if (manualPhone && /^\\d{8,15}$/.test(String(manualPhone))) {
+        const phoneJid = String(manualPhone) + '@s.whatsapp.net';
+        senderIdentity = { ...senderIdentity, jid: phoneJid, phoneJid, phoneNumber: String(manualPhone), resolved: true, manual: true };
+    }
     const senderKey = message.key?.fromMe ? (sock.user?.id || senderOriginalJid) : (senderIdentity.jid || senderOriginalJid);
     const sessionType = botConfig.tipo === 'Principal' ? 'principal' : botConfig.tipo === 'Main' ? 'main' : botConfig.tipo === 'Sub' ? 'subbots' : 'premium';
     const sessionKey = `${sessionType}:${botConfig.sessionId || 'principal'}`;
