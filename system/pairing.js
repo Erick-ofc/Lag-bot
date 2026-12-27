@@ -33,32 +33,37 @@ export async function sendPairingCode(conn, chatId, code, quoted, label = 'SUB-B
     }, { quoted });
 }
 
+// Espera únicamente la generación del código, pero mantiene el observador activo
+// para comunicar también los eventos posteriores (open o cierre).
 export function waitForPairingCode(start) {
-    return new Promise(async (resolve, reject) => {
+    return new Promise((resolve, reject) => {
         let settled = false;
-        const timer = setTimeout(() => {
-            if (settled) return;
-            settled = true;
-            reject(new Error('No llegó el código de vinculación. Vuelve a intentarlo.'));
-        }, 65_000);
+        let timer;
+
         const finish = (error, value) => {
             if (settled) return;
             settled = true;
             clearTimeout(timer);
-            error ? reject(error) : resolve(value);
+            if (error) reject(error);
+            else resolve(value);
         };
-        try {
-            await start(update => {
-                if (update.status === 'pairing-code') finish(null, update.code);
-                else if (update.status === 'pairing-error') finish(update.error || new Error('No se pudo generar el código.'));
-                else if (update.status === 'logged-out') {
+
+        timer = setTimeout(() => {
+            finish(new Error('No llegó el código de vinculación. Vuelve a intentarlo.'));
+        }, 65_000);
+
+        Promise.resolve()
+            .then(() => start(update => {
+                if (update?.status === 'pairing-code') {
+                    finish(null, update.code);
+                } else if (update?.status === 'pairing-error') {
+                    finish(update.error || new Error('No se pudo generar el código.'));
+                } else if (update?.status === 'logged-out') {
                     const detail = update.error || 'WhatsApp cerró la conexión.';
                     const code = update.statusCode ? ` (código ${update.statusCode})` : '';
                     finish(new Error(`La sesión se cerró durante la vinculación: ${detail}${code}`));
                 }
-            });
-        } catch (error) {
-            finish(error);
-        }
+            }))
+            .catch(error => finish(error));
     });
 }
