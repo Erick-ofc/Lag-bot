@@ -13,13 +13,13 @@ const handler = async (msg, { conn, args, isOwner }) => {
             text: [
                 '《✿》 TOKEN PREMIUM GENERADO',
                 '',
-                `『✧』Token: ${result.token}`,
-                `『✧』Duración: ${days} días desde que se vincule`,
+                \`『✧』Token: \${result.token}\`,
+                \`『✧』Duración: \${days} días desde que se vincule\`,
                 '『✧』Uso único: sí',
-            ].join('\\n'),
+            ].join('\n'),
         }, { quoted: msg });
     } catch (error) {
-        await conn.sendMessage(chatId, { text: `《✧》${error.message}` }, { quoted: msg });
+        await conn.sendMessage(chatId, { text: \`《✧》\${error.message}\` }, { quoted: msg });
     }
 };
 
