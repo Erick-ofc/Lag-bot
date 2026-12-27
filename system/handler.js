@@ -134,7 +134,239 @@ export default async function handler(sock, message, plugins, botConfig = config
     let args = [];
     let prefix = '';
 
-    if (text) {
+    if (text.startsWith('
+        if (prefix) {
+            const input = text.slice(prefix.length).trim();
+            if (input) {
+                const [commandName, ...rest] = input.split(/\s+/);
+                command = commandName.toLowerCase();
+                args = rest;
+
+                if (command === 'mis' && args[0]?.toLowerCase() === 'logros') {
+                    command = 'mislogros';
+                    args = args.slice(1);
+                }
+                plugin = plugins.get(command) || null;
+            }
+        }
+    }
+
+    try {
+        const activity = await recordActivity(message, plugin ? command : null);
+        if (activity?.unlocked?.length) {
+            await notifyUnlocked(sock, message, activity.unlocked, activity.progress);
+        }
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo guardar la actividad/notificar logros:', error);
+    }
+
+    if (typeof plugin !== 'function') return;
+
+    const isRootPrincipal = botConfig.tipo === 'Principal';
+    const botSocketIdentity = isRootPrincipal
+        ? null
+        : await resolveLid(sock, sock.user?.id || '', { attempts: 3 });
+    const botOwnerNumber = isRootPrincipal
+        ? getBotOwner({ tipo: botConfig.tipo, rootConfig: botConfig, socketUser: sock.user })
+        : botSocketIdentity?.phoneNumber || null;
+    const botOwnerJid = isRootPrincipal
+        ? (botOwnerNumber ? `${botOwnerNumber}@s.whatsapp.net` : '')
+        : (botSocketIdentity?.jid || sock.user?.id || '');
+    const senderNumber = senderIdentity.phoneNumber;
+    const isBotOwner = Boolean(
+        (message.key?.fromMe && botConfig.self === true)
+        || (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
+        || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
+    );
+
+    try {
+        await plugin(message, {
+            conn: sock,
+            args,
+            command,
+            prefix,
+            config: botConfig,
+            pushName: message.pushName || 'Usuario',
+            senderJid: senderIdentity.jid || senderOriginalJid,
+            senderOriginalJid,
+            senderNumber,
+            senderResolved: senderIdentity.resolved,
+            senderResolveAttempts: senderIdentity.attempts,
+            botOwnerNumber,
+            botOwnerJid,
+            isBotOwner,
+            isFromMe: Boolean(message.key?.fromMe),
+            sessionType,
+            sessionId: botConfig.sessionId || 'principal',
+            sessionKey,
+            promptSenderKey: senderKey,
+        });
+        commandStats.success += 1;
+        await saveCommandStats();
+    } catch (error) {
+        commandStats.errors += 1;
+        await saveCommandStats();
+        console.error(`[LAG BOT] Error en el comando ${command}:`, error);
+    }
+}
+)) {
+        const shellInput = text.slice(1).trim();
+        if (!shellInput) return;
+        const [commandName, ...rest] = shellInput.split(/\\s+/);
+        command = '
+        if (prefix) {
+            const input = text.slice(prefix.length).trim();
+            if (input) {
+                const [commandName, ...rest] = input.split(/\s+/);
+                command = commandName.toLowerCase();
+                args = rest;
+
+                if (command === 'mis' && args[0]?.toLowerCase() === 'logros') {
+                    command = 'mislogros';
+                    args = args.slice(1);
+                }
+                plugin = plugins.get(command) || null;
+            }
+        }
+    }
+
+    try {
+        const activity = await recordActivity(message, plugin ? command : null);
+        if (activity?.unlocked?.length) {
+            await notifyUnlocked(sock, message, activity.unlocked, activity.progress);
+        }
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo guardar la actividad/notificar logros:', error);
+    }
+
+    if (typeof plugin !== 'function') return;
+
+    const isRootPrincipal = botConfig.tipo === 'Principal';
+    const botSocketIdentity = isRootPrincipal
+        ? null
+        : await resolveLid(sock, sock.user?.id || '', { attempts: 3 });
+    const botOwnerNumber = isRootPrincipal
+        ? getBotOwner({ tipo: botConfig.tipo, rootConfig: botConfig, socketUser: sock.user })
+        : botSocketIdentity?.phoneNumber || null;
+    const botOwnerJid = isRootPrincipal
+        ? (botOwnerNumber ? `${botOwnerNumber}@s.whatsapp.net` : '')
+        : (botSocketIdentity?.jid || sock.user?.id || '');
+    const senderNumber = senderIdentity.phoneNumber;
+    const isBotOwner = Boolean(
+        (message.key?.fromMe && botConfig.self === true)
+        || (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
+        || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
+    );
+
+    try {
+        await plugin(message, {
+            conn: sock,
+            args,
+            command,
+            prefix,
+            config: botConfig,
+            pushName: message.pushName || 'Usuario',
+            senderJid: senderIdentity.jid || senderOriginalJid,
+            senderOriginalJid,
+            senderNumber,
+            senderResolved: senderIdentity.resolved,
+            senderResolveAttempts: senderIdentity.attempts,
+            botOwnerNumber,
+            botOwnerJid,
+            isBotOwner,
+            isFromMe: Boolean(message.key?.fromMe),
+            sessionType,
+            sessionId: botConfig.sessionId || 'principal',
+            sessionKey,
+            promptSenderKey: senderKey,
+        });
+        commandStats.success += 1;
+        await saveCommandStats();
+    } catch (error) {
+        commandStats.errors += 1;
+        await saveCommandStats();
+        console.error(`[LAG BOT] Error en el comando ${command}:`, error);
+    }
+}
+;
+        args = [commandName, ...rest].filter(Boolean);
+        plugin = plugins.get('
+        if (prefix) {
+            const input = text.slice(prefix.length).trim();
+            if (input) {
+                const [commandName, ...rest] = input.split(/\s+/);
+                command = commandName.toLowerCase();
+                args = rest;
+
+                if (command === 'mis' && args[0]?.toLowerCase() === 'logros') {
+                    command = 'mislogros';
+                    args = args.slice(1);
+                }
+                plugin = plugins.get(command) || null;
+            }
+        }
+    }
+
+    try {
+        const activity = await recordActivity(message, plugin ? command : null);
+        if (activity?.unlocked?.length) {
+            await notifyUnlocked(sock, message, activity.unlocked, activity.progress);
+        }
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo guardar la actividad/notificar logros:', error);
+    }
+
+    if (typeof plugin !== 'function') return;
+
+    const isRootPrincipal = botConfig.tipo === 'Principal';
+    const botSocketIdentity = isRootPrincipal
+        ? null
+        : await resolveLid(sock, sock.user?.id || '', { attempts: 3 });
+    const botOwnerNumber = isRootPrincipal
+        ? getBotOwner({ tipo: botConfig.tipo, rootConfig: botConfig, socketUser: sock.user })
+        : botSocketIdentity?.phoneNumber || null;
+    const botOwnerJid = isRootPrincipal
+        ? (botOwnerNumber ? `${botOwnerNumber}@s.whatsapp.net` : '')
+        : (botSocketIdentity?.jid || sock.user?.id || '');
+    const senderNumber = senderIdentity.phoneNumber;
+    const isBotOwner = Boolean(
+        (message.key?.fromMe && botConfig.self === true)
+        || (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
+        || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
+    );
+
+    try {
+        await plugin(message, {
+            conn: sock,
+            args,
+            command,
+            prefix,
+            config: botConfig,
+            pushName: message.pushName || 'Usuario',
+            senderJid: senderIdentity.jid || senderOriginalJid,
+            senderOriginalJid,
+            senderNumber,
+            senderResolved: senderIdentity.resolved,
+            senderResolveAttempts: senderIdentity.attempts,
+            botOwnerNumber,
+            botOwnerJid,
+            isBotOwner,
+            isFromMe: Boolean(message.key?.fromMe),
+            sessionType,
+            sessionId: botConfig.sessionId || 'principal',
+            sessionKey,
+            promptSenderKey: senderKey,
+        });
+        commandStats.success += 1;
+        await saveCommandStats();
+    } catch (error) {
+        commandStats.errors += 1;
+        await saveCommandStats();
+        console.error(`[LAG BOT] Error en el comando ${command}:`, error);
+    }
+}
+) || null;
+    } else if (text) {
         prefix = botConfig.prefix.find(item => text.startsWith(item)) || '';
         if (prefix) {
             const input = text.slice(prefix.length).trim();
