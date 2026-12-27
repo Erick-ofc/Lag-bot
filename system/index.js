@@ -1,6 +1,5 @@
 import qrcode from 'qrcode-terminal';
-import { createInterface } from 'node:readline/promises';
-import { stdin, stdout } from 'node:process';
+import readlineSync from 'readline-sync';
 import { loadBotConfig } from './sessionConfig.js';
 import { getCommandStats, loadCommandStats } from './handler.js';
 import { connectSession, isSessionRegistered } from '../lib/conexion.js';
@@ -17,37 +16,38 @@ function showBanner() {
     console.log('');
 }
 
-// Una sola interfaz durante toda la elección: permite recibir entradas
-// desde la consola de Pterodactyl aunque stdin no sea un TTY.
-const rl = createInterface({ input: stdin, output: stdout });
 function ask(question) {
-    return rl.question(question).then(answer => answer.trim());
+    return readlineSync.question(question).trim();
 }
 
 function normalizePhone(value) {
-    return String(value || '').replace(/\D/g, '');
+    let phone = String(value || '').replace(/\\D/g, '').replace(/^00/, '');
+    // En Argentina, WhatsApp usa 549 para números móviles.
+    if (phone.startsWith('54') && !phone.startsWith('549')) {
+        const national = phone.slice(2);
+        if (national.length >= 10 && national.length <= 11) phone = '549' + national;
+    }
+    return phone;
 }
 
 function isPhoneNumber(value) {
-    return /^\d{8,15}$/.test(value);
+    return /^\\d{8,15}$/.test(value);
 }
 
-async function selectPairing() {
+function selectPairing() {
     console.log('《✿》Selecciona el método de vinculación:');
     console.log('');
     console.log('[1] Escanear código QR');
     console.log('[2] Vincular mediante código');
     console.log('');
+    console.log('También puedes escribir directamente el número con código de país.');
+    console.log('');
 
     while (true) {
-        const answer = await ask('Selecciona una opción (1 o 2):');
-        const trimmed = answer.trim();
+        const answer = ask('Selecciona una opción (1 o 2):');
+        if (answer === '1') return { mode: 'qr' };
 
-        if (trimmed === '1') return { mode: 'qr' };
-
-        // Acepta también "2 549..." en una sola entrada o directamente
-        // un número telefónico para elegir automáticamente el modo código.
-        const combined = trimmed.match(/^2[\s,:;-]+(.+)$/);
+        const combined = answer.match(/^2[\\s,:;-]+(.+)$/);
         if (combined) {
             const phoneNumber = normalizePhone(combined[1]);
             if (isPhoneNumber(phoneNumber)) return { mode: 'code', phoneNumber };
@@ -55,16 +55,16 @@ async function selectPairing() {
             continue;
         }
 
-        if (trimmed === '2') {
+        if (answer === '2') {
             while (true) {
-                const rawPhone = await ask('Número con código de país (puedes incluir +):');
+                const rawPhone = ask('Número con código de país (puedes incluir +):');
                 const phoneNumber = normalizePhone(rawPhone);
                 if (isPhoneNumber(phoneNumber)) return { mode: 'code', phoneNumber };
                 console.log('《✧》Número no válido. Inténtalo otra vez.');
             }
         }
 
-        const phoneNumber = normalizePhone(trimmed);
+        const phoneNumber = normalizePhone(answer);
         if (isPhoneNumber(phoneNumber)) {
             console.log('《✿》Número detectado. Se usará la vinculación mediante código.');
             return { mode: 'code', phoneNumber };
@@ -80,7 +80,7 @@ showBanner();
 try {
     const config = await loadBotConfig('principal');
     const registered = await isSessionRegistered('Principal');
-    const pairing = registered ? null : await selectPairing();
+    const pairing = registered ? null : selectPairing();
 
     await connectSession({
         tipo: 'Principal',
@@ -94,7 +94,8 @@ try {
             } else if (update.status === 'pairing-code') {
                 console.log('');
                 console.log('《✿》Código de vinculación:');
-                console.log(String(update.code).replace(/(.{4})/, '$1-'));
+                console.log(String(update.code).match(/.{1,4}/g)?.join('-') || update.code);
+                console.log('《✿》Escríbelo en WhatsApp > Dispositivos vinculados > Vincular con número.');
             } else if (update.status === 'pairing-error') {
                 console.error('[LAG BOT] Error solicitando código:', update.error?.message || update.error);
             } else if (update.status === 'open') {
@@ -110,6 +111,4 @@ try {
 } catch (error) {
     console.error('[LAG BOT] No se pudo iniciar:', error);
     process.exitCode = 1;
-} finally {
-    rl.close();
 }
