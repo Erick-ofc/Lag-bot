@@ -50,7 +50,7 @@ const handler = async (msg, { conn, args, isOwner, config }) => {
 
     if (!isOwner) {
         return conn.sendMessage(chatId, {
-            text: '《✧》 Este comando es solo para owners.'
+            text: '《✧》 Este comando es solo para owners.\\n> Usa *.menu* si quieres ver los comandos que sí puedes usar'
         }, { quoted: msg });
     }
 
