@@ -3,7 +3,7 @@ import { recordActivity } from '../lib/achievementSystem.js';
 import { resolveLid, getMessageSenderJid } from '../lib/lidResolver.js';
 import { getBotOwner } from './intdb.js';
 import { consumePrompt } from './promptManager.js';
-import { recordCommandLog } from './commandLogs.js';
+import { recordCommandLog, recordSessionLog } from './commandLogs.js';
 import { loadGroupConfig } from './groupConfig.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -155,7 +155,7 @@ function createCommandConnection(sock, botConfig) {
     });
 }
 
-export default async function handler(sock, message, plugins, botConfig = config) {
+export default async function handler(sock, message, plugins, botConfig = config, eventType = 'notify') {
     if (!message?.message) return;
 
     const chatId = message.key.remoteJid;
@@ -199,6 +199,18 @@ export default async function handler(sock, message, plugins, botConfig = config
     const senderKey = senderIdentity.jid || senderOriginalJid;
     const sessionType = botConfig.tipo === 'Principal' ? 'principal' : botConfig.tipo === 'Main' ? 'main' : botConfig.tipo === 'Sub' ? 'subbots' : 'premium';
     const sessionKey = `${sessionType}:${botConfig.sessionId || 'principal'}`;
+    const messageKind = message.key?.fromMe || eventType === 'append' ? 'message_sent' : 'message_received';
+    const messageDetail = text || Object.keys(message.message || {}).join(', ') || 'Mensaje sin texto';
+    await recordSessionLog({
+        kind: messageKind,
+        status: 'received',
+        name: message.pushName || (message.key?.fromMe ? 'Cuenta del bot' : 'Usuario'),
+        number: senderIdentity.phoneNumber,
+        session: sessionKey,
+        chat: chatId,
+        detail: messageDetail,
+        reason: eventType,
+    });
     const promptHandled = await consumePrompt({
         sock, message, text, chatId, senderKey,
         senderAliases: [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid].filter(Boolean),
@@ -206,7 +218,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         senderNumber: senderIdentity.phoneNumber,
         isFromMe,
     });
-    if (promptHandled) return;
+    if (promptHandled) {\n        await recordSessionLog({ kind: 'message_ignored', status: 'processed', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: messageDetail, reason: 'Consumido por una configuración pendiente.' });\n        return;\n    }
     let command = null;
     let plugin = null;
     let args = [];
@@ -237,7 +249,119 @@ export default async function handler(sock, message, plugins, botConfig = config
         }
     }
 
-    if (typeof plugin !== 'function') return;
+    if (typeof plugin !== 'function') {\n        if (text.startsWith('
+
+    // Los ajustes de grupo son independientes para cada grupo y cada sesión.
+    if (chatId.endsWith('@g.us') && command !== 'gpinfo') {
+        const groupSettings = await loadGroupConfig(sessionType, botConfig.sessionId || 'principal', chatId);
+        if (groupSettings.bot === false) { await recordSessionLog({ kind: 'command_ignored', status: 'blocked', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'Bot desactivado en la configuración de este grupo.' }); return; }
+        if (groupSettings.onlyadmin === true) {
+            try {
+                const metadata = await sock.groupMetadata(chatId);
+                const senderIds = [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid];
+                const normalize = value => String(value || '').split('@')[0].split(':')[0];
+                const senderSet = new Set(senderIds.filter(Boolean).map(normalize));
+                const participant = (metadata.participants || []).find(item => senderSet.has(normalize(item.id)));
+                if (participant?.admin !== 'admin' && participant?.admin !== 'superadmin') { await recordSessionLog({ kind: 'command_ignored', status: 'blocked', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'onlyadmin está activado y el remitente no es administrador.' }); return; }
+            } catch (error) {
+                console.error('[LAG BOT] No se pudieron comprobar los permisos del grupo:', error);
+                return;
+            }
+        }
+    }
+
+    // Los logros se registran sin avisos automáticos para evitar spam.
+    // Los alias comparten el nombre principal del plugin y no cuentan por separado.
+    if (command) {
+        const canonicalCommand = String(
+            plugin.help?.[0] || plugin.command?.[0] || command
+        ).toLowerCase();
+        recordActivity(message, canonicalCommand)
+            .catch(error => console.error('[LAG BOT] Error registrando logros:', error));
+    }
+
+    const isRootPrincipal = botConfig.tipo === 'Principal';
+    const botSocketIdentity = isRootPrincipal
+        ? null
+        : await resolveLid(sock, sock.user?.id || '', { attempts: 3 });
+    const botOwnerNumber = isRootPrincipal
+        ? getBotOwner({ tipo: botConfig.tipo, rootConfig: botConfig, socketUser: sock.user })
+        : botSocketIdentity?.phoneNumber || null;
+    const botOwnerJid = isRootPrincipal
+        ? (botOwnerNumber ? `${botOwnerNumber}@s.whatsapp.net` : '')
+        : (botSocketIdentity?.jid || sock.user?.id || '');
+    const senderNumber = senderIdentity.phoneNumber;
+    const isBotOwner = Boolean(
+        isFromMe
+        || (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
+        || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
+    );
+    const configuredOwners = Array.isArray(botConfig.owner) ? botConfig.owner : [];
+    const senderDigits = String(senderNumber || '').replace(/\D/g, '');
+    const isOwner = Boolean(
+        configuredOwners.some(owner => {
+        const value = String(owner || '').trim();
+        if (!value) return false;
+        if (value.includes('@lid') || value.includes('@s.whatsapp.net')) {
+            return value === senderIdentity.jid || value === senderOriginalJid;
+        }
+        const digits = value.replace(/\D/g, '');
+        return Boolean(digits && senderDigits && digits === senderDigits);
+        })
+    );
+
+    // En modo Self, solo se aceptan comandos enviados por la propia cuenta del bot o su botowner.
+    if (botConfig.self === true && !isBotOwner) { await recordSessionLog({ kind: 'command_ignored', status: 'blocked', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'Modo Self activo: remitente no autorizado.' }); return; }
+
+    try {
+        await plugin(message, {
+            conn: createCommandConnection(sock, botConfig),
+            plugins,
+            args,
+            command,
+            prefix,
+            config: botConfig,
+            pushName: message.pushName || 'Usuario',
+            senderJid: senderIdentity.jid || senderOriginalJid,
+            senderOriginalJid,
+            senderNumber,
+            senderResolved: senderIdentity.resolved,
+            senderResolveAttempts: senderIdentity.attempts,
+            botOwnerNumber,
+            botOwnerJid,
+            isBotOwner,
+            isOwner,
+            isFromMe,
+            sessionType,
+            sessionId: botConfig.sessionId || 'principal',
+            sessionKey,
+            promptSenderKey: senderKey,
+            promptSenderAliases: [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid].filter(Boolean),
+        });
+        commandStats.success += 1;
+        await saveCommandStats();
+        await recordCommandLog({
+            name: message.pushName || 'Usuario',
+            number: senderIdentity.phoneNumber,
+            command: [prefix + command, ...args].join(' '),
+            session: sessionKey,
+            chat: chatId,
+        });
+    } catch (error) {
+        commandStats.errors += 1;
+        await saveCommandStats();
+        await recordCommandLog({
+            name: message.pushName || 'Usuario',
+            number: senderIdentity.phoneNumber,
+            command: [prefix + command, ...args].join(' '),
+            error: error?.stack || error?.message || String(error),
+            session: sessionKey,
+            chat: chatId,
+        });
+        console.error(`[LAG BOT] Error en el comando ${command}:`, error);
+    }
+}
+) || prefix) await recordSessionLog({ kind: 'command_ignored', status: 'ignored', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: prefix ? `No existe plugin para el comando: ${command || 'vacío'}` : 'Entrada $ sin operación.' });\n        return;\n    }
 
     // Los ajustes de grupo son independientes para cada grupo y cada sesión.
     if (chatId.endsWith('@g.us') && command !== 'gpinfo') {
