@@ -8,7 +8,7 @@ const handler = async (msg, { conn, config = {}, botOwnerNumber, botOwnerJid }) 
     const botType = config.tipo || config.type || 'Bot';
 
     // En los subbots, el propietario es el número de la cuenta que está conectada.
-    const ownerNumber = String(botOwnerNumber || '').replace(/\\D/g, '');
+    const ownerNumber = String(botOwnerNumber || '').replace(/\D/g, '');
     const ownerJid = ownerNumber
         ? `${ownerNumber}@s.whatsapp.net`
         : (botOwnerJid || '');
@@ -23,7 +23,7 @@ const handler = async (msg, { conn, config = {}, botOwnerNumber, botOwnerJid }) 
         `『❒』 *Tipo:* ${botType}`,
         `『❒』 *Dueño:* ${ownerLabel}`,
         `> *Canal* ${CHANNEL_URL}`,
-    ].join('\\n');
+    ].join('\n');
 
     // Botinfo siempre utiliza el banner configurado, nunca la foto de perfil.
     const bannerUrl = config.banner || '';
