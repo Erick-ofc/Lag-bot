@@ -17,6 +17,7 @@
     "adm-zip": "^0.5.16",
     "readline-sync": "^1.4.10",
     "baileys": "^7.3.1",
-    "wa-sticker-formatter": "^5.0.0"
+    "wa-sticker-formatter": "^5.0.0",
+    "ffmpeg-static": "^5.2.0"
   }
 }
