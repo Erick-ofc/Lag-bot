@@ -158,15 +158,26 @@ const handler = async (msg, {
         'Powered by Lag System',
     ].join('\n');
 
+    const categoryRows = [...grouped.entries()].map(([key, entries]) => ({
+        title: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
+        description: `${entries.length} ${entries.length === 1 ? 'comando' : 'comandos'}`,
+        id: `${prefix}menu categoria ${clean(key)}`,
+    }));
+
     const interactive = {
         interactive: {
             body: greeting,
             footer: 'Powered by Lag System',
             nativeFlow: {
                 buttons: [{
-                    type: 'quick_reply',
-                    id: `${prefix}menu categorias`,
-                    text: 'Seleccionar categoría',
+                    type: 'single_select',
+                    paramsJson: JSON.stringify({
+                        title: 'Seleccionar categoría',
+                        sections: [{
+                            title: 'Categorías disponibles',
+                            rows: categoryRows,
+                        }],
+                    }),
                 }],
             },
         },
