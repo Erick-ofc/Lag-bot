@@ -10,7 +10,7 @@ const CATEGORY_NAMES = {
     group: 'Grupos',
     grupos: 'Grupos',
     admin: 'Administración',
-    owner: 'Administración',
+    owner: 'Owners',
     'socket-owner': 'Mi socket',
     economy: 'Economía',
     economia: 'Economía',
