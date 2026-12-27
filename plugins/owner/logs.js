@@ -1,6 +1,6 @@
 import { getRecentCommandLogs } from '../../system/commandLogs.js';
 
-const handler = async (msg, { conn, args, isOwner }) => {
+const handler = async (msg, { conn, args, isOwner, sessionKey }) => {
     const chatId = msg.key.remoteJid;
     if (!isOwner) {
         return conn.sendMessage(chatId, {
@@ -22,13 +22,14 @@ const handler = async (msg, { conn, args, isOwner }) => {
 
     const amount = Math.min(requested, 10000);
     try {
-        const logs = await getRecentCommandLogs(amount);
+        const logs = await getRecentCommandLogs(amount, sessionKey);
         if (!logs.length) {
             return conn.sendMessage(chatId, { text: '《✿》 Todavía no hay logs guardados.' }, { quoted: msg });
         }
 
         const header = [
             '《✿》 *LAG BOT · REGISTROS*',
+            `Bot/Sesión: ${sessionKey || 'principal:principal'}`, 
             `Mostrando ${logs.length} de los últimos ${requested} solicitados.`,
             'Orden: más reciente → más antiguo.',
             '',
