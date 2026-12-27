@@ -3,6 +3,7 @@ import { recordActivity } from '../lib/achievementSystem.js';
 import { resolveLid, getMessageSenderJid } from '../lib/lidResolver.js';
 import { getBotOwner } from './intdb.js';
 import { consumePrompt } from './promptManager.js';
+import { loadGroupConfig } from './groupConfig.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -228,6 +229,25 @@ export default async function handler(sock, message, plugins, botConfig = config
     }
 
     if (typeof plugin !== 'function') return;
+
+    // Los ajustes de grupo son independientes para cada grupo y cada sesión.
+    if (chatId.endsWith('@g.us') && command !== 'gpinfo') {
+        const groupSettings = await loadGroupConfig(sessionType, botConfig.sessionId || 'principal', chatId);
+        if (groupSettings.bot === false) return;
+        if (groupSettings.onlyadmin === true) {
+            try {
+                const metadata = await sock.groupMetadata(chatId);
+                const senderIds = [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid];
+                const normalize = value => String(value || '').split('@')[0].split(':')[0];
+                const senderSet = new Set(senderIds.filter(Boolean).map(normalize));
+                const participant = (metadata.participants || []).find(item => senderSet.has(normalize(item.id)));
+                if (participant?.admin !== 'admin' && participant?.admin !== 'superadmin') return;
+            } catch (error) {
+                console.error('[LAG BOT] No se pudieron comprobar los permisos del grupo:', error);
+                return;
+            }
+        }
+    }
 
     // Los logros se registran sin avisos automáticos para evitar spam.
     // Los alias comparten el nombre principal del plugin y no cuentan por separado.
