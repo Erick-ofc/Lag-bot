@@ -7,12 +7,16 @@ import { connectSession, isSessionRegistered } from '../lib/conexion.js';
 function showBanner() {
     const stats = getCommandStats();
     console.log('');
-    console.log('╔══════════════════════════════════════╗');
-    console.log('║               LAG BOT                ║');
-    console.log('║          LOCOS Y ASOCIADOS            ║');
-    console.log('╚══════════════════════════════════════╝');
-    console.log(`《✿》Comandos correctos: ${stats.success}`);
-    console.log(`《✿》Comandos con error: ${stats.errors}`);
+    console.log('╔════════════════════════════════════════════╗');
+    console.log('║                                            ║');
+    console.log('║                 LAG BOT                    ║');
+    console.log('║             LOCOS Y ASOCIADOS              ║');
+    console.log('║                                            ║');
+    console.log('╚════════════════════════════════════════════╝');
+    console.log('《✿》 Sistema principal iniciado');
+    console.log(`《✿》 Comandos correctos : ${stats.success}`);
+    console.log(`《✿》 Comandos con error : ${stats.errors}`);
+    console.log('《✿》 Administrador: consola Pterodactyl');
     console.log('');
 }
 
@@ -22,7 +26,6 @@ function ask(question) {
 
 function normalizePhone(value) {
     let phone = String(value || '').replace(/\D/g, '').replace(/^00/, '');
-    // En Argentina, WhatsApp usa 549 para números móviles.
     if (phone.startsWith('54') && !phone.startsWith('549')) {
         const national = phone.slice(2);
         if (national.length >= 10 && national.length <= 11) phone = '549' + national;
@@ -35,42 +38,44 @@ function isPhoneNumber(value) {
 }
 
 function selectPairing() {
-    console.log('《✿》Selecciona el método de vinculación:');
+    console.log('╭────────────────────────────────────────────╮');
+    console.log('│           VINCULACIÓN DE WHATSAPP          │');
+    console.log('╰────────────────────────────────────────────╯');
     console.log('');
-    console.log('[1] Escanear código QR');
-    console.log('[2] Vincular mediante código');
+    console.log('《1》 Escanear código QR');
+    console.log('《2》 Vincular con código de 8 dígitos');
     console.log('');
-    console.log('También puedes escribir directamente el número con código de país.');
+    console.log('《✿》 También puedes escribir directamente tu número con código de país.');
     console.log('');
 
     while (true) {
-        const answer = ask('Selecciona una opción (1 o 2):');
+        const answer = ask('《LAG BOT》 Selecciona una opción: ');
         if (answer === '1') return { mode: 'qr' };
 
         const combined = answer.match(/^2[\s,:;-]+(.+)$/);
         if (combined) {
             const phoneNumber = normalizePhone(combined[1]);
             if (isPhoneNumber(phoneNumber)) return { mode: 'code', phoneNumber };
-            console.log('《✧》Número no válido. Incluye el código de país.');
+            console.log('《✧》 Número no válido. Incluye el código de país.');
             continue;
         }
 
         if (answer === '2') {
             while (true) {
-                const rawPhone = ask('Número con código de país (puedes incluir +):');
+                const rawPhone = ask('《✿》 Número con código de país: ');
                 const phoneNumber = normalizePhone(rawPhone);
                 if (isPhoneNumber(phoneNumber)) return { mode: 'code', phoneNumber };
-                console.log('《✧》Número no válido. Inténtalo otra vez.');
+                console.log('《✧》 Número no válido. Inténtalo otra vez.');
             }
         }
 
         const phoneNumber = normalizePhone(answer);
         if (isPhoneNumber(phoneNumber)) {
-            console.log('《✿》Número detectado. Se usará la vinculación mediante código.');
+            console.log('《✿》 Número detectado. Se usará el código de vinculación.');
             return { mode: 'code', phoneNumber };
         }
 
-        console.log('《✧》Escribe 1 para QR, 2 para código o introduce directamente el número.');
+        console.log('《✧》 Escribe 1, 2 o introduce directamente el número.');
     }
 }
 
@@ -89,23 +94,29 @@ try {
         pairing,
         onStatus(update) {
             if (update.status === 'qr') {
-                console.log('《✿》Escanea el QR desde Dispositivos vinculados:');
+                console.log('《✿》 Escanea el QR desde WhatsApp > Dispositivos vinculados:');
                 qrcode.generate(update.qr, { small: true });
             } else if (update.status === 'pairing-code') {
                 console.log('');
-                console.log('《✿》Código de vinculación:');
-                console.log(String(update.code).match(/.{1,4}/g)?.join('-') || update.code);
-                console.log('《✿》Escríbelo en WhatsApp > Dispositivos vinculados > Vincular con número.');
+                console.log('╭────────────────────────────────────────────╮');
+                console.log('│             CÓDIGO DE VINCULACIÓN          │');
+                console.log('╰────────────────────────────────────────────╯');
+                console.log(`《✿》 ${String(update.code).match(/.{1,4}/g)?.join('-') || update.code}`);
+                console.log('《✿》 WhatsApp > Dispositivos vinculados > Vincular con número.');
             } else if (update.status === 'pairing-error') {
-                console.error('[LAG BOT] Error solicitando código:', update.error?.message || update.error);
+                console.error('《✧》 Error solicitando el código:', update.error?.message || update.error);
             } else if (update.status === 'open') {
-                console.log(`《✿》${config.nombre} conectado correctamente.`);
-                console.log(`Número vinculado: ${update.user?.id || 'No disponible'}`);
+                console.log('');
+                console.log('《✿》 CONEXIÓN ESTABLECIDA');
+                console.log(`《✿》 Bot: ${config.nombre}`);
+                console.log(`《✿》 Número: ${update.user?.id || 'No disponible'}`);
+                console.log('《✿》 LAG BOT está en línea.');
+                console.log('');
             } else if (update.status === 'logged-out') {
-                console.error('[LAG BOT] WhatsApp cerró la sesión. Vuelve a vincularla.');
+                console.error('《✧》 WhatsApp cerró la sesión. Debes volver a vincularla.');
             } else if (update.status === 'closed') {
-                console.error('[LAG BOT] Conexión cerrada. Código:', update.statusCode ?? 'desconocido');
-                console.error('[LAG BOT] Motivo:', update.error || 'No se recibió detalle');
+                console.error('《✧》 Conexión cerrada. Código:', update.statusCode ?? 'desconocido');
+                console.error('《✧》 Motivo:', update.error || 'No se recibió detalle');
             }
         },
     });
