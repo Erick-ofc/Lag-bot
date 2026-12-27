@@ -18,7 +18,7 @@ const handler = async (msg, { conn, isOwner, config }) => {
 
         if (!result.updated) {
             return conn.sendMessage(chatId, {
-                text: '《✿》 LAG BOT ya tiene la última versión. No hay nada que actualizar.'
+                text: '《✿》 El bot ya está en su ultima version actual'
             }, { quoted: msg });
         }
 
@@ -48,7 +48,7 @@ const handler = async (msg, { conn, isOwner, config }) => {
                     `《✿》 Dependencias: ${result.dependenciesChanged ? 'actualizadas' : 'sin cambios'}`,
                     '',
                     'Pulsa el botón para reiniciar y aplicar los cambios.'
-                ].join('\\n'),
+                ].join('\n'),
                 footer: '🐉 Powered by LAG SYSTEM',
                 nativeFlow: {
                     buttons: [{
