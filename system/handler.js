@@ -95,10 +95,12 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
 
     try {
         await sock.sendMessage(chatId, {
-            text,
+            replyButtons: {
+                body: text,
+                footer: 'LAG BOT · Sistema de logros',
+                buttons: [{ id: '.mislogros', text: 'Ver mis logros' }],
+            },
             mentions: [userJid],
-            footer: 'LAG BOT · Sistema de logros',
-            buttons: [{ text: 'Ver mis logros', id: '.mislogros' }],
         }, { quoted: message });
     } catch (error) {
         console.error('[LAG BOT] No se pudo enviar el aviso interactivo:', error);
