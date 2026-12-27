@@ -37,25 +37,46 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
     const chatId = msg.key.remoteJid;
     if (!isBotOwner) return conn.sendMessage(chatId, { text: '《✧》 Este comando es solo para el dueño de este socket' }, { quoted: msg });
 
-    const banner = config.banner;
-    if (banner && /^https?:\/\//i.test(banner)) {
-        try {
-            await conn.sendMessage(chatId, { image: { url: banner }, caption: `《✿》 *${config.nombre || 'LAG BOT'} · SETBOT*\nSelecciona qué deseas configurar.` }, { quoted: msg });
-        } catch {
-            await conn.sendMessage(chatId, { text: `《✿》 *${config.nombre || 'LAG BOT'} · SETBOT*\nSelecciona qué deseas configurar.` }, { quoted: msg });
-        }
-    }
-    await conn.sendMessage(chatId, {
-        list: {
-            title: 'SETBOT',
-            body: '《✿》 PANEL DE CONFIGURACIÓN\\nElige una sección. Puedes cancelar cualquier pregunta escribiendo cancelar.',
-            footer: 'LAG BOT · Configuración independiente por sesión',
-            buttonText: 'Abrir configuración',
-            sections: [{ title: 'Personalización', rows: menu.map(item => ({ title: item.title, id: item.id, description: item.description })) }],
+    const botName = config.nombre || config.name || 'LAG BOT';
+    const panelMessage = {
+        interactive: {
+            body: `Ξ《❀》 *panel de configuración de ${botName}*\\nAquí puedes configurar tu bot desde el botón de abajo, gracias por ser parte del sistema de bots de lag system - locos y asociados`,
+            footer: 'LAG BOT · Powered by Lag System',
+            nativeFlow: {
+                buttons: [{
+                    type: 'single_select',
+                    title: 'Configurar mi bot',
+                    sections: [{
+                        title: 'Opciones de configuración',
+                        rows: menu.map(item => ({
+                            title: item.title,
+                            id: item.id,
+                            description: item.description,
+                        })),
+                    }],
+                }],
+            },
         },
-    }, { quoted: msg });
+    };
 
-    // El menú se procesa mediante la respuesta de lista enviada por WhatsApp.
+    if (config.banner && /^https?:\\/\\//i.test(config.banner)) {
+        panelMessage.interactive.header = {
+            title: botName,
+            image: { url: config.banner },
+        };
+    }
+
+    try {
+        await conn.sendMessage(chatId, panelMessage, { quoted: msg });
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo enviar el panel interactivo:', error);
+        await conn.sendMessage(chatId, {
+            text: `Ξ《❀》 *panel de configuración de ${botName}*\\nAquí puedes configurar tu bot desde el botón de abajo, gracias por ser parte del sistema de bots de lag system - locos y asociados\\n\\n《✧》 No se pudo cargar el selector interactivo.`,
+        }, { quoted: msg });
+        return;
+    }
+
+    // El menú se procesa mediante la respuesta del selector interactivo de WhatsApp.
     const key = context.promptSenderKey || context.senderJid;
     setPromptHandler({
         sessionKey: context.sessionKey,
