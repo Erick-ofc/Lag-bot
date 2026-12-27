@@ -1,11 +1,12 @@
 import cp, { exec as _exec } from 'node:child_process';
 import { promisify } from 'node:util';
 
-const exec = promisify(_exec);
+const exec = promisify(_exec).bind(cp);
 
 const MAX_OUTPUT = 6000;
 const MAX_BUFFER = 1024 * 1024;
 const TIMEOUT = 30_000;
+const FENCE = String.fromCharCode(96).repeat(3);
 
 function formatOutput(value) {
     const output = String(value || '').trim();
@@ -13,7 +14,7 @@ function formatOutput(value) {
     const clipped = output.length > MAX_OUTPUT
         ? output.slice(0, MAX_OUTPUT) + '\n… salida recortada por el límite de LAG BOT.'
         : output;
-    return ```\n${clipped}\n```;
+    return FENCE + '\n' + clipped + '\n' + FENCE;
 }
 
 async function sendReply(conn, msg, text) {
@@ -45,8 +46,8 @@ const handler = async (msg, { conn, args, isOwner }) => {
         });
 
         const sections = [];
-        if (stdout?.trim()) sections.push(`Salida:\n${formatOutput(stdout)}`);
-        if (stderr?.trim()) sections.push(`Errores:\n${formatOutput(stderr)}`);
+        if (stdout?.trim()) sections.push('Salida:\n' + formatOutput(stdout));
+        if (stderr?.trim()) sections.push('Errores:\n' + formatOutput(stderr));
 
         return sendReply(
             conn,
@@ -60,11 +61,11 @@ const handler = async (msg, { conn, args, isOwner }) => {
 
         const details = [
             error?.message || String(error),
-            error?.stdout?.trim() ? `\nSalida:\n${formatOutput(error.stdout)}` : '',
-            error?.stderr?.trim() ? `\nErrores:\n${formatOutput(error.stderr)}` : '',
+            error?.stdout?.trim() ? '\nSalida:\n' + formatOutput(error.stdout) : '',
+            error?.stderr?.trim() ? '\nErrores:\n' + formatOutput(error.stderr) : '',
         ].join('');
 
-        return sendReply(conn, msg, `《✧》 No se pudo ejecutar el comando:\n${details}`);
+        return sendReply(conn, msg, '《✧》 No se pudo ejecutar el comando:\n' + details);
     }
 };
 
