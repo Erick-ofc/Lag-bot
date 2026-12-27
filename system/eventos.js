@@ -34,9 +34,10 @@ async function moderateAntilink(message, { sock, config }) {
     try {
         const metadata = await sock.groupMetadata(chatId);
         const sender = message.key.participant || message.key.remoteJid;
-        const senderEntry = metadata.participants?.find(item => item.id === sender);
+        const normalizeJid = value => String(value || '').split('@')[0].split(':')[0];
+        const senderEntry = metadata.participants?.find(item => item.id === sender || normalizeJid(item.id) === normalizeJid(sender));
         const botId = sock.user?.id;
-        const botEntry = metadata.participants?.find(item => item.id === botId || item.id?.split(':')[0] === botId?.split(':')[0]);
+        const botEntry = metadata.participants?.find(item => item.id === botId || normalizeJid(item.id) === normalizeJid(botId));
         if (senderEntry?.admin || !botEntry?.admin) return;
         await sock.sendMessage(chatId, { delete: message.key });
         await sock.sendMessage(chatId, { text: '《✿》 Enlace eliminado por el antilink.' });
