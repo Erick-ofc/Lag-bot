@@ -12,12 +12,12 @@ function getLogPath(session) {
 }
 
 function clean(value, max = 500) {
-    return String(value ?? '').replace(/[\\r\\n\\t]+/g, ' ').trim().slice(0, max) || 'No disponible';
+    return String(value ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max) || 'No disponible';
 }
 
 function printBox(entry) {
-    const color = entry.status === 'error' || entry.status === 'blocked' ? '\\x1b[31m' : '\\x1b[32m';
-    const reset = '\\x1b[0m';
+    const color = entry.status === 'error' || entry.status === 'blocked' ? '\x1b[31m' : '\x1b[32m';
+    const reset = '\x1b[0m';
     const lines = [
         '╔══════════════《 LAG BOT · LOG 》══════════════╗',
         `║ Sesión = ${clean(entry.session, 42)}`,
@@ -31,7 +31,7 @@ function printBox(entry) {
         `║ Fecha = ${clean(entry.date, 38)}`,
         '╚══════════════════════════════════════════════╝',
     ];
-    const output = lines.join('\\n');
+    const output = lines.join('\n');
     if (entry.status === 'error' || entry.status === 'blocked') console.error(color + output + reset);
     else console.log(color + output + reset);
 }
@@ -52,7 +52,7 @@ export async function recordSessionLog(data) {
     };
     printBox(entry);
     const logPath = getLogPath(entry.session);
-    const line = JSON.stringify(entry) + '\\n';
+    const line = JSON.stringify(entry) + '\n';
     const previous = queues.get(logPath) || Promise.resolve();
     const queue = previous.then(async () => {
         await mkdir(dirname(logPath), { recursive: true });
@@ -77,7 +77,7 @@ export async function getRecentCommandLogs(amount, session) {
     const logPath = getLogPath(session);
     try {
         const content = await readFile(logPath, 'utf8');
-        const rows = content.split('\\n').filter(Boolean);
+        const rows = content.split('\n').filter(Boolean);
         const result = [];
         for (let index = rows.length - 1; index >= 0 && result.length < amount; index--) {
             try { result.push(JSON.parse(rows[index])); } catch {}
