@@ -8,6 +8,7 @@ const menu = [
     { title: 'Moneda', id: 'currency', description: 'Cambia la moneda del bot' },
     { title: 'Banner', id: 'banner', description: 'Cambia la imagen del panel' },
     { title: 'Modo Self', id: 'self', description: 'Permite comandos enviados desde la propia cuenta' },
+    { title: 'Traductor manual LID', id: 'lidmap', description: 'Asocia una LID con su número para reconocer al botowner' },
 ];
 
 function sessionContext(tipo) {
@@ -114,6 +115,24 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                     await save({ config, sessionId }, { [field]: clean });
                     await conn.sendMessage(chatId, { text: `《✿》 ${label} actualizado correctamente.` });
                 });
+                return;
+            }
+            if (selected === 'lidmap') {
+                await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                    '《✿》 Envía la LID exacta que quieres traducir. Ejemplo: 123456789012345@lid',
+                    async lidText => {
+                        const lid = lidText.trim();
+                        if (!/^\\d{5,25}@lid$/.test(lid)) return conn.sendMessage(chatId, { text: '《✧》 LID no válida. Debe terminar en @lid.' });
+                        await prompt({ ...context, config, sessionId }, conn, answerMsg,
+                            'Ahora envía el número telefónico con código de país, solo números. Ejemplo: 54911XXXXXXXX',
+                            async phoneText => {
+                                const phone = phoneText.replace(/\\D/g, '');
+                                if (phone.length < 8 || phone.length > 15) return conn.sendMessage(chatId, { text: '《✧》 Número no válido. Usa entre 8 y 15 dígitos.' });
+                                const lidMap = { ...(config.lidMap || {}), [lid]: phone };
+                                await save({ config, sessionId }, { lidMap });
+                                await conn.sendMessage(chatId, { text: '《✿》 Traducción manual guardada.\\nLID: ' + lid + '\\nNúmero: ' + phone + '\\n\\nReinicia el bot para aplicar el cambio.' });
+                            });
+                    });
                 return;
             }
             if (selected === 'self') {
