@@ -45,11 +45,13 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
         }
     }
     await conn.sendMessage(chatId, {
-        text: '《✿》 PANEL DE CONFIGURACIÓN\nElige una sección. Puedes cancelar cualquier pregunta escribiendo cancelar.',
-        footer: 'LAG BOT · Configuración independiente por sesión',
-        title: 'SETBOT',
-        buttonText: 'Abrir configuración',
-        sections: [{ title: 'Personalización', rows: menu }],
+        list: {
+            title: 'SETBOT',
+            body: '《✿》 PANEL DE CONFIGURACIÓN\\nElige una sección. Puedes cancelar cualquier pregunta escribiendo cancelar.',
+            footer: 'LAG BOT · Configuración independiente por sesión',
+            buttonText: 'Abrir configuración',
+            sections: [{ title: 'Personalización', rows: menu.map(item => ({ title: item.title, id: item.id, description: item.description })) }],
+        },
     }, { quoted: msg });
 
     // El menú se procesa mediante la respuesta de lista enviada por WhatsApp.
