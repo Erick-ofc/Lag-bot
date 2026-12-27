@@ -8,7 +8,7 @@ const handler = async (msg, { conn, config = {}, botOwnerNumber, botOwnerJid }) 
     const botType = config.tipo || config.type || 'Bot';
 
     // En los subbots, el propietario es el número de la cuenta que está conectada.
-    const ownerNumber = String(botOwnerNumber || '').replace(/\D/g, '');
+    const ownerNumber = String(botOwnerNumber || '').replace(/\\D/g, '');
     const ownerJid = ownerNumber
         ? `${ownerNumber}@s.whatsapp.net`
         : (botOwnerJid || '');
@@ -23,31 +23,24 @@ const handler = async (msg, { conn, config = {}, botOwnerNumber, botOwnerJid }) 
         `『❒』 *Tipo:* ${botType}`,
         `『❒』 *Dueño:* ${ownerLabel}`,
         `> *Canal* ${CHANNEL_URL}`,
-    ].join('\n');
+    ].join('\\n');
 
-    let imageUrl = '';
-    try {
-        if (conn.user?.id && typeof conn.profilePictureUrl === 'function') {
-            imageUrl = await conn.profilePictureUrl(conn.user.id, 'image');
-        }
-    } catch {
-        // Si la cuenta no tiene foto pública, usamos el banner configurado.
-    }
-    imageUrl ||= config.banner || '';
+    // Botinfo siempre utiliza el banner configurado, nunca la foto de perfil.
+    const bannerUrl = config.banner || '';
 
     const payload = {
         caption: text,
         ...(ownerJid ? { mentions: [ownerJid] } : {}),
     };
 
-    if (imageUrl) {
+    if (bannerUrl) {
         try {
             return await conn.sendMessage(chatId, {
-                image: { url: imageUrl },
+                image: { url: bannerUrl },
                 ...payload,
             }, { quoted: msg });
         } catch (error) {
-            console.error('[LAG BOT] No se pudo enviar la foto de botinfo:', error);
+            console.error('[LAG BOT] No se pudo enviar el banner de botinfo:', error);
         }
     }
 
@@ -60,6 +53,6 @@ const handler = async (msg, { conn, config = {}, botOwnerNumber, botOwnerJid }) 
 handler.command = ['botinfo', 'infobot'];
 handler.tags = ['main'];
 handler.help = ['botinfo'];
-handler.description = 'Muestra la foto y la información de esta sesión del bot';
+handler.description = 'Muestra el banner y la información de esta sesión del bot';
 
 export default handler;
