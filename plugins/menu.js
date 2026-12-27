@@ -171,13 +171,11 @@ const handler = async (msg, {
             nativeFlow: {
                 buttons: [{
                     type: 'single_select',
-                    paramsJson: JSON.stringify({
-                        title: 'Seleccionar categoría',
-                        sections: [{
-                            title: 'Categorías disponibles',
-                            rows: categoryRows,
-                        }],
-                    }),
+                    title: 'Seleccionar categoría',
+                    sections: [{
+                        title: 'Categorías disponibles',
+                        rows: categoryRows,
+                    }],
                 }],
             },
         },
@@ -197,7 +195,7 @@ const handler = async (msg, {
         console.error('[LAG BOT] No se pudo enviar el menú interactivo:', error);
         // Fallback legible si WhatsApp rechaza el formato interactivo.
         return conn.sendMessage(chatId, {
-            text: greeting + '\\n\\n《✧》 No se pudo cargar el selector interactivo.',
+            text: greeting + '\n\n《✧》 No se pudo cargar el selector interactivo.',
             mentions: [senderJid],
         }, { quoted: msg });
     }
