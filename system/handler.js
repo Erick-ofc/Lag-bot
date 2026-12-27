@@ -59,7 +59,7 @@ function getMessageText(message) {
     if (interactive?.paramsJson) {
         try {
             const params = JSON.parse(interactive.paramsJson);
-            interactiveId = params.id || params.row_id || '';
+            interactiveId = params.id || params.row_id || params.selected_row_id || params.selectedRowId || params.value || params.button_id || '';
         } catch {}
     }
 
