@@ -2,6 +2,7 @@ import config from '../config.js';
 import { recordActivity } from '../lib/achievementSystem.js';
 import { resolveLid, getMessageSenderJid } from '../lib/lidResolver.js';
 import { getBotOwner } from './intdb.js';
+import { consumePrompt } from './promptManager.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,12 +111,24 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
 }
 
 export default async function handler(sock, message, plugins, botConfig = config) {
-    if (!message?.message || message.key?.fromMe) return;
+    if (!message?.message) return;
+    if (message.key?.fromMe && botConfig.self !== true) return;
 
     const chatId = message.key.remoteJid;
     if (!chatId || chatId === 'status@broadcast' || chatId.endsWith('@broadcast')) return;
 
     const text = getMessageText(message).trim();
+    const senderOriginalJid = getMessageSenderJid(message);
+    const senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
+    const senderKey = message.key?.fromMe ? (sock.user?.id || senderOriginalJid) : (senderIdentity.jid || senderOriginalJid);
+    const sessionType = botConfig.tipo === 'Principal' ? 'principal' : botConfig.tipo === 'Main' ? 'main' : botConfig.tipo === 'Sub' ? 'subbots' : 'premium';
+    const sessionKey = `${sessionType}:${botConfig.sessionId || 'principal'}`;
+    const promptHandled = await consumePrompt({
+        sock, message, text, chatId, senderKey, sessionKey,
+        senderNumber: senderIdentity.phoneNumber,
+        isFromMe: Boolean(message.key?.fromMe),
+    });
+    if (promptHandled) return;
     let command = null;
     let plugin = null;
     let args = [];
@@ -150,8 +163,6 @@ export default async function handler(sock, message, plugins, botConfig = config
 
     if (typeof plugin !== 'function') return;
 
-    const senderOriginalJid = getMessageSenderJid(message);
-    const senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
     const isRootPrincipal = botConfig.tipo === 'Principal';
     const botSocketIdentity = isRootPrincipal
         ? null
@@ -164,7 +175,8 @@ export default async function handler(sock, message, plugins, botConfig = config
         : (botSocketIdentity?.jid || sock.user?.id || '');
     const senderNumber = senderIdentity.phoneNumber;
     const isBotOwner = Boolean(
-        (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
+        (message.key?.fromMe && botConfig.self === true)
+        || (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
         || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
     );
 
@@ -184,6 +196,10 @@ export default async function handler(sock, message, plugins, botConfig = config
             botOwnerNumber,
             botOwnerJid,
             isBotOwner,
+            isFromMe: Boolean(message.key?.fromMe),
+            sessionType,
+            sessionId: botConfig.sessionId || 'principal',
+            sessionKey,
         });
         commandStats.success += 1;
         await saveCommandStats();
