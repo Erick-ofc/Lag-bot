@@ -122,11 +122,11 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                     '《✿》 Envía la LID exacta que quieres traducir. Ejemplo: 123456789012345@lid',
                     async lidText => {
                         const lid = lidText.trim();
-                        if (!/^\\d{5,25}@lid$/.test(lid)) return conn.sendMessage(chatId, { text: '《✧》 LID no válida. Debe terminar en @lid.' });
+                        if (!/^\d{5,25}@lid$/.test(lid)) return conn.sendMessage(chatId, { text: '《✧》 LID no válida. Debe terminar en @lid.' });
                         await prompt({ ...context, config, sessionId }, conn, answerMsg,
                             'Ahora envía el número telefónico con código de país, solo números. Ejemplo: 54911XXXXXXXX',
                             async phoneText => {
-                                const phone = phoneText.replace(/\\D/g, '');
+                                const phone = phoneText.replace(/\D/g, '');
                                 if (phone.length < 8 || phone.length > 15) return conn.sendMessage(chatId, { text: '《✧》 Número no válido. Usa entre 8 y 15 dígitos.' });
                                 const lidMap = { ...(config.lidMap || {}), [lid]: phone };
                                 await save({ config, sessionId }, { lidMap });
