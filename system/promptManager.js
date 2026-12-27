@@ -35,7 +35,7 @@ export async function consumePrompt({ sock, message, text, chatId, senderKey, se
 export function setPromptHandler({ sessionKey, chatId, senderKey, onAnswer }) {
     const key = `${sessionKey}|${chatId}|${senderKey}`;
     const current = pending.get(key) || { expires: Date.now() + TTL };
-    current.expires = Date.now() + TTL;
+    if (!current.expires || current.expires < Date.now()) current.expires = Date.now() + TTL;
     current.onAnswer = onAnswer;
     pending.set(key, current);
 }
