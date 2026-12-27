@@ -101,7 +101,7 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
         '',
         `Ξ❏ *Logros restantes: ${remaining}*`,
         '> Puedes ver tus logros con .mislogros, o utilizar el botón de abajo para ver tus logros.',
-    ].join('\\n');
+    ].join('\n');
 
     try {
         await sock.sendMessage(chatId, {
