@@ -9,9 +9,9 @@ const handler = async (msg, { conn, args, isOwner }) => {
     }
 
     const rawAmount = args[0];
-    if (!rawAmount || !/^\\d+$/.test(rawAmount) || Number(rawAmount) < 1) {
+    if (!rawAmount || !/^\d+$/.test(rawAmount) || Number(rawAmount) < 1) {
         return conn.sendMessage(chatId, {
-            text: '《✿》 Uso: *.logs <cantidad>*\\nEjemplo: *.logs 50*'
+            text: '《✿》 Uso: *.logs <cantidad>*\nEjemplo: *.logs 50*'
         }, { quoted: msg });
     }
 
@@ -32,7 +32,7 @@ const handler = async (msg, { conn, args, isOwner }) => {
             `Mostrando ${logs.length} de los últimos ${requested} solicitados.`,
             'Orden: más reciente → más antiguo.',
             '',
-        ].join('\\n');
+        ].join('\n');
 
         if (requested > 1000) {
             const source = [
@@ -42,7 +42,7 @@ const handler = async (msg, { conn, args, isOwner }) => {
                 '',
                 'export default ' + JSON.stringify(logs, null, 2) + ';',
                 '',
-            ].join('\\n');
+            ].join('\n');
             return conn.sendMessage(chatId, {
                 document: Buffer.from(source, 'utf8'),
                 mimetype: 'application/javascript',
@@ -53,12 +53,12 @@ const handler = async (msg, { conn, args, isOwner }) => {
 
         const lines = logs.map((entry, index) => {
             const date = entry.date ? new Date(entry.date).toLocaleString('es-AR') : 'Fecha desconocida';
-            const error = entry.error ? `\\n   CMD error: ${String(entry.error).split('\\n')[0].slice(0, 180)}` : '';
-            return `*#${index + 1}* ${date}\\nNombre: ${entry.name}\\nNúmero: ${entry.number}\\nComando: ${entry.command}\\nEstado: ${entry.error ? 'ERROR' : 'OK'}${error}`;
+            const error = entry.error ? `\n   CMD error: ${String(entry.error).split('\n')[0].slice(0, 180)}` : '';
+            return `*#${index + 1}* ${date}\nNombre: ${entry.name}\nNúmero: ${entry.number}\nComando: ${entry.command}\nEstado: ${entry.error ? 'ERROR' : 'OK'}${error}`;
         });
-        const output = header + lines.join('\\n\\n');
+        const output = header + lines.join('\n\n');
         if (output.length > 60000) {
-            const source = '// LAG BOT - Registros\\nexport default ' + JSON.stringify(logs, null, 2) + ';\\n';
+            const source = '// LAG BOT - Registros\nexport default ' + JSON.stringify(logs, null, 2) + ';\n';
             return conn.sendMessage(chatId, {
                 document: Buffer.from(source, 'utf8'),
                 mimetype: 'application/javascript',
