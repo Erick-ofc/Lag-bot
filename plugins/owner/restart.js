@@ -1,4 +1,4 @@
-const handler = async (msg, { conn, isOwner, config }) => {
+const handler = async (msg, { conn, isOwner }) => {
     const chatId = msg.key.remoteJid;
 
     if (!isOwner) {
@@ -10,16 +10,17 @@ const handler = async (msg, { conn, isOwner, config }) => {
     await conn.sendMessage(chatId, {
         text: [
             '《✿》 Reinicio solicitado.',
-            '《✿》 El proceso se cerrará para que Pterodactyl lo inicie nuevamente.'
-        ].join('\n')
+            '《✿》 LAG BOT volverá a iniciar automáticamente en unos segundos.'
+        ].join('\\n')
     }, { quoted: msg });
 
-    setTimeout(() => process.exit(1), 1000);
+    // El proceso supervisor interpreta el código 75 como una solicitud de reinicio.
+    setTimeout(() => process.exit(75), 1000);
 };
 
 handler.command = ['restart', 'reiniciar'];
 handler.tags = ['owner'];
 handler.help = ['restart'];
-handler.description = 'Reinicia el proceso principal de LAG BOT';
+handler.description = 'Reinicia LAG BOT automáticamente sin intervención manual';
 
 export default handler;
