@@ -248,7 +248,7 @@ const handler = async (msg, { conn, config, isBotOwner, sessionId, ...context })
                         const enabled = choice === 'on';
                         await save({ config, sessionId }, { self: enabled });
                         await conn.sendMessage(chatId, {
-                            text: `《✿》 Modo Self ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\nAhora puedes enviar comandos desde la propia cuenta vinculada.' : ''}`,
+                            text: `《✿》 Modo Self ${enabled ? 'activado' : 'desactivado'}.${enabled ? '\nSolo la cuenta del bot y su botowner podrán usar comandos.' : ''}`,
                         });
                     }, [
                         { title: 'Activar (ON)', id: 'on' },
