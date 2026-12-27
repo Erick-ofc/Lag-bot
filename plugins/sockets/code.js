@@ -1,3 +1,4 @@
+import { randomInt } from 'node:crypto';
 import { requestSubbotPairingCode } from '../../lib/sub.js';
 import { sendPairingCode } from '../../system/pairing.js';
 
@@ -16,8 +17,10 @@ const handler = async (msg, { conn, args, senderNumber, senderJid }) => {
         return conn.sendMessage(chatId, { text: '《✧》Número no válido. Usa el código de país seguido de los dígitos, sin + ni espacios.' }, { quoted: msg });
     }
 
+    const requestId = `LOCO-S${randomInt(100, 1000)}`;
     let codeSent = false;
     let connected = false;
+    let connectionFailed = false;
     let finalNoticeSent = false;
 
     const notifyConnected = async () => {
@@ -36,17 +39,28 @@ const handler = async (msg, { conn, args, senderNumber, senderJid }) => {
                 if (update.status === 'open') {
                     connected = true;
                     await notifyConnected();
-                } else if (update.status === 'pairing-error' && codeSent && !finalNoticeSent) {
-                    finalNoticeSent = true;
-                    await conn.sendMessage(chatId, {
-                        text: '《✧》El código fue enviado, pero WhatsApp cerró la conexión antes de confirmar la vinculación. Vuelve a intentarlo.',
-                    }, { quoted: msg });
+                } else if (update.status === 'pairing-error') {
+                    connectionFailed = true;
+                    if (codeSent && !finalNoticeSent) {
+                        finalNoticeSent = true;
+                        await conn.sendMessage(chatId, {
+                            text: '《✧》WhatsApp cerró la conexión antes de confirmar la vinculación. No se borraron las credenciales. Ejecuta .code para reintentar.',
+                        }, { quoted: msg });
+                    }
+                } else if (update.status === 'pairing-restarting') {
+                    // La recuperación se realiza en segundo plano sin solicitar otro código si las credenciales ya fueron aceptadas.
                 }
             },
         });
 
-        await sendPairingCode(conn, chatId, code, msg, 'SUB-BOTS');
+        await sendPairingCode(conn, chatId, code, msg, 'SUB-BOTS', requestId);
         codeSent = true;
+        if (connectionFailed && !finalNoticeSent) {
+            finalNoticeSent = true;
+            await conn.sendMessage(chatId, {
+                text: '《✧》WhatsApp cerró la conexión antes de confirmar la vinculación. No se borraron las credenciales. Ejecuta .code para reintentar.',
+            }, { quoted: msg });
+        }
         await notifyConnected();
     } catch (error) {
         await conn.sendMessage(chatId, {
