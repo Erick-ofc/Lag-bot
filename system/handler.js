@@ -161,12 +161,21 @@ export default async function handler(sock, message, plugins, botConfig = config
     if (!chatId || chatId === 'status@broadcast' || chatId.endsWith('@broadcast')) return;
 
     const text = getMessageText(message).trim();
-    const senderOriginalJid = getMessageSenderJid(message);
+    const isFromMe = message.key?.fromMe === true;
+
+    // En mensajes propios de grupo, participant puede faltar o no representar
+    // correctamente al remitente. La identidad fiable es la cuenta del socket.
+    const senderOriginalJid = isFromMe
+        ? (sock.user?.id || getMessageSenderJid(message))
+        : getMessageSenderJid(message);
     let senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
 
     // Baileys puede incluir la identidad alternativa en participantAlt/remoteJidAlt.
-    // Cuando el identificador principal es LID, preferimos el PN alternativo verificado.
-    const alternateJid = message.key?.participantAlt || message.key?.remoteJidAlt || '';
+    // Para mensajes propios priorizamos la identidad del socket; para los demás,
+    // usamos el PN alternativo verificado cuando el identificador principal es LID.
+    const alternateJid = isFromMe
+        ? ''
+        : (message.key?.participantAlt || message.key?.remoteJidAlt || '');
     if (senderOriginalJid.endsWith('@lid') && String(alternateJid).endsWith('@s.whatsapp.net')) {
         const phoneNumber = String(alternateJid).split('@')[0].split(':')[0].replace(/\D/g, '');
         if (/^\d{8,15}$/.test(phoneNumber)) {
@@ -186,7 +195,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         const phoneJid = String(manualPhone) + '@s.whatsapp.net';
         senderIdentity = { ...senderIdentity, jid: phoneJid, phoneJid, phoneNumber: String(manualPhone), resolved: true, manual: true };
     }
-    const senderKey = message.key?.fromMe ? (sock.user?.id || senderOriginalJid) : (senderIdentity.jid || senderOriginalJid);
+    const senderKey = senderIdentity.jid || senderOriginalJid;
     const sessionType = botConfig.tipo === 'Principal' ? 'principal' : botConfig.tipo === 'Main' ? 'main' : botConfig.tipo === 'Sub' ? 'subbots' : 'premium';
     const sessionKey = `${sessionType}:${botConfig.sessionId || 'principal'}`;
     const promptHandled = await consumePrompt({
@@ -194,7 +203,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         senderAliases: [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid].filter(Boolean),
         sessionKey,
         senderNumber: senderIdentity.phoneNumber,
-        isFromMe: Boolean(message.key?.fromMe),
+        isFromMe,
     });
     if (promptHandled) return;
     let command = null;
@@ -270,7 +279,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         : (botSocketIdentity?.jid || sock.user?.id || '');
     const senderNumber = senderIdentity.phoneNumber;
     const isBotOwner = Boolean(
-        message.key?.fromMe
+        isFromMe
         || (senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
         || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
     );
@@ -309,7 +318,7 @@ export default async function handler(sock, message, plugins, botConfig = config
             botOwnerJid,
             isBotOwner,
             isOwner,
-            isFromMe: Boolean(message.key?.fromMe),
+            isFromMe,
             sessionType,
             sessionId: botConfig.sessionId || 'principal',
             sessionKey,
