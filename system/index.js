@@ -21,7 +21,7 @@ function ask(question) {
 }
 
 function normalizePhone(value) {
-    let phone = String(value || '').replace(/\\D/g, '').replace(/^00/, '');
+    let phone = String(value || '').replace(/\D/g, '').replace(/^00/, '');
     // En Argentina, WhatsApp usa 549 para números móviles.
     if (phone.startsWith('54') && !phone.startsWith('549')) {
         const national = phone.slice(2);
@@ -31,7 +31,7 @@ function normalizePhone(value) {
 }
 
 function isPhoneNumber(value) {
-    return /^\\d{8,15}$/.test(value);
+    return /^\d{8,15}$/.test(value);
 }
 
 function selectPairing() {
@@ -47,7 +47,7 @@ function selectPairing() {
         const answer = ask('Selecciona una opción (1 o 2):');
         if (answer === '1') return { mode: 'qr' };
 
-        const combined = answer.match(/^2[\\s,:;-]+(.+)$/);
+        const combined = answer.match(/^2[\s,:;-]+(.+)$/);
         if (combined) {
             const phoneNumber = normalizePhone(combined[1]);
             if (isPhoneNumber(phoneNumber)) return { mode: 'code', phoneNumber };
