@@ -9,16 +9,13 @@ import { connectSession, isSessionRegistered } from '../lib/conexion.js';
 function showBanner() {
     const stats = getCommandStats();
     console.log('');
-    console.log('╔════════════════════════════════════════════╗');
-    console.log('║                                            ║');
-    console.log('║                 LAG BOT                    ║');
-    console.log('║             LOCOS Y ASOCIADOS              ║');
-    console.log('║                                            ║');
-    console.log('╚════════════════════════════════════════════╝');
-    console.log('《✿》 Sistema principal iniciado');
-    console.log(`《✿》 Comandos correctos : ${stats.success}`);
-    console.log(`《✿》 Comandos con error : ${stats.errors}`);
-    console.log('《✿》 Administrador: consola Pterodactyl');
+    console.log('🐾  LAG BOT  |  LOCOS Y ASOCIADOS');
+    console.log('────────────────────────────────────');
+    console.log('🚀  Sistema principal iniciado');
+    console.log(`✅  Comandos correctos: ${stats.success}`);
+    console.log(`⚠️  Comandos con error: ${stats.errors}`);
+    console.log('🖥️  Panel: Pterodactyl');
+    console.log('────────────────────────────────────');
     console.log('');
 }
 
@@ -40,14 +37,11 @@ function isPhoneNumber(value) {
 }
 
 function selectPairing() {
-    console.log('╭────────────────────────────────────────────╮');
-    console.log('│           VINCULACIÓN DE WHATSAPP          │');
-    console.log('╰────────────────────────────────────────────╯');
+    console.log('📱  VINCULACIÓN DE WHATSAPP');
+    console.log('1. Escanear código QR');
+    console.log('2. Vincular con código de 8 dígitos');
     console.log('');
-    console.log('《1》 Escanear código QR');
-    console.log('《2》 Vincular con código de 8 dígitos');
-    console.log('');
-    console.log('《✿》 También puedes escribir directamente tu número con código de país.');
+    console.log('💡 También puedes escribir directamente tu número con código de país.');
     console.log('');
 
     while (true) {
@@ -121,14 +115,14 @@ try {
                 console.error('《✧》 Error solicitando el código:', update.error?.message || update.error);
             } else if (update.status === 'open') {
                 console.log('');
-                console.log('《✿》 CONEXIÓN ESTABLECIDA');
-                console.log(`《✿》 Bot: ${config.nombre}`);
-                console.log(`《✿》 Número: ${update.user?.id || 'No disponible'}`);
-                console.log('《✿》 LAG BOT está en línea.');
+                console.log('✅  CONEXIÓN ESTABLECIDA');
+                console.log(`🤖  Bot: ${config.nombre}`);
+                console.log(`📱  Número: ${update.user?.id || 'No disponible'}`);
+                console.log('🐾  El bot está en línea y listo.');
                 console.log('');
 
                 if (restartNotice?.chatId && (update.sock || principalSession?.sock)) {
-                    const readyText = `『✰』${config.nombre || 'Bot'} ya estoy funcionando y operando de nuevo correctamente  ദ്ദി（• ˕ •マ.ᐟ`;
+                    const readyText = `『✰』${config.nombre || 'Bot'} ya esta funcionando y operando nuevamente ദ്ദി（• ˕ •マ.ᐟ`;
                     (update.sock || principalSession.sock).sendMessage(restartNotice.chatId, { text: readyText })
                         .then(() => unlink(restartNoticePath))
                         .catch(error => console.error('[LAG BOT] No se pudo enviar el aviso de regreso:', error));
