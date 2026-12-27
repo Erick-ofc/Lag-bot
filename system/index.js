@@ -104,7 +104,8 @@ try {
             } else if (update.status === 'logged-out') {
                 console.error('[LAG BOT] WhatsApp cerró la sesión. Vuelve a vincularla.');
             } else if (update.status === 'closed') {
-                console.log('[LAG BOT] Conexión cerrada; se intentará reconectar.');
+                console.error('[LAG BOT] Conexión cerrada. Código:', update.statusCode ?? 'desconocido');
+                console.error('[LAG BOT] Motivo:', update.error || 'No se recibió detalle');
             }
         },
     });
