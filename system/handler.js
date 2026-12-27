@@ -163,13 +163,13 @@ export default async function handler(sock, message, plugins, botConfig = config
 
     if (typeof plugin !== 'function') return;
 
-    // El registro de logros corre en segundo plano y solo para comandos válidos.
-    // Así no bloquea la respuesta del bot en cada mensaje normal.
+    // Los logros se registran sin avisos automáticos para evitar spam.
+    // Los alias comparten el nombre principal del plugin y no cuentan por separado.
     if (command) {
-        recordActivity(message, command)
-            .then(activity => activity?.unlocked?.length
-                ? notifyUnlocked(sock, message, activity.unlocked, activity.progress)
-                : null)
+        const canonicalCommand = String(
+            plugin.help?.[0] || plugin.command?.[0] || command
+        ).toLowerCase();
+        recordActivity(message, canonicalCommand)
             .catch(error => console.error('[LAG BOT] Error registrando logros:', error));
     }
 
