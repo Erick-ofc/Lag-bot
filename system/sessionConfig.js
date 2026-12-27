@@ -51,7 +51,7 @@ export async function loadBotConfig(tipo = 'principal', sessionId = null, baseCo
 }
 export async function saveBotConfig(tipo, sessionId, updates = {}, baseConfig = rootConfig) {
     const current = await loadBotConfig(tipo, sessionId, baseConfig);
-    const allowed = ['nombre', 'nombre2', 'banner', 'botowner', 'owner', 'prefix', 'currency', 'version', 'creador', 'canalId', 'canalNombre', 'self', 'antilink'];
+    const allowed = ['nombre', 'nombre2', 'banner', 'botowner', 'owner', 'prefix', 'currency', 'version', 'creador', 'canalId', 'canalNombre', 'self', 'antilink', 'lidMap'];
     const next = { ...current };
     for (const key of allowed) if (updates[key] !== undefined) next[key] = updates[key];
     await writeJson(join(resolveDir(tipo, sessionId), 'config', 'bot.json'), next);
