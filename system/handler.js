@@ -247,6 +247,22 @@ export default async function handler(sock, message, plugins, botConfig = config
         }
     }
 
+    // Diagnóstico de resolución: permite distinguir si el alias llegó al mapa de plugins.
+    if (prefix && command) {
+        await recordSessionLog({
+            kind: 'command_resolved',
+            status: typeof plugin === 'function' ? 'matched' : 'unmatched',
+            name: message.pushName || 'Usuario',
+            number: senderIdentity.phoneNumber,
+            session: sessionKey,
+            chat: chatId,
+            detail: `${text} -> ${command}`,
+            reason: typeof plugin === 'function'
+                ? `Plugin localizado; principal: ${plugin.help?.[0] || plugin.command?.[0] || command}`
+                : 'No hay plugin asociado a este nombre en el mapa cargado.',
+        });
+    }
+
     // Un comando válido tiene prioridad sobre cualquier respuesta de configuración pendiente.
     // Así, una entrada como .ping o .p nunca queda consumida accidentalmente por un prompt.
     if (typeof plugin !== 'function') {
