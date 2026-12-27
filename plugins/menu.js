@@ -14,16 +14,14 @@ const handler = async (msg, { conn, plugins, isOwner, isBotOwner, config }) => {
         if (ownerOnly && !isOwner) continue;
         if (socketOnly && !isBotOwner) continue;
 
-        const title = tags.includes('owner')
+        const title = ownerOnly
             ? '《✧》 ADMINISTRACIÓN'
-            : tags.includes('socket-owner')
+            : socketOnly
                 ? '《✧》 MI SOCKET'
                 : '《✧》 COMANDOS';
 
         if (!sections.has(title)) sections.set(title, []);
-        const commands = Array.isArray(plugin.help) && plugin.help.length
-            ? plugin.help
-            : [name];
+        const commands = Array.isArray(plugin.help) && plugin.help.length ? plugin.help : [name];
         const description = plugin.description || 'Comando disponible';
         sections.get(title).push(...commands.map(command => `• ${config.prefix?.[0] || '.'}${command} — ${description}`));
     }
@@ -41,7 +39,20 @@ const handler = async (msg, { conn, plugins, isOwner, isBotOwner, config }) => {
     }
 
     lines.push('《✿》 Usa el prefijo de tu bot para ejecutar un comando.');
-    return conn.sendMessage(chatId, { text: lines.join('\n').trim() }, { quoted: msg });
+    const caption = lines.join('\n').trim();
+
+    if (config.banner) {
+        try {
+            return await conn.sendMessage(chatId, {
+                image: { url: config.banner },
+                caption,
+            }, { quoted: msg });
+        } catch (error) {
+            console.error('[LAG BOT] No se pudo enviar el banner del menú:', error.message);
+        }
+    }
+
+    return conn.sendMessage(chatId, { text: caption }, { quoted: msg });
 };
 
 handler.command = ['menu', 'help', 'ayuda'];
