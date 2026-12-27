@@ -1,5 +1,5 @@
 import config from '../config.js';
-import { recordActivity } from '../lib/achievementSystem.js';
+import { recordActivity, getCatalog } from '../lib/achievementSystem.js';
 import { resolveLid, getMessageSenderJid } from '../lib/lidResolver.js';
 import { getBotOwner } from './intdb.js';
 import { consumePrompt } from './promptManager.js';
@@ -83,33 +83,47 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
     const userJid = message.key.participant || chatId;
     if (!chatId || !userJid) return;
 
+    const catalog = await getCatalog();
     const total = Object.keys(progress.logros || {}).length;
-    const names = unlocked.map(item => `《✿》 ${item.nombre}`);
+    const remaining = Math.max(0, catalog.length - total);
+    const names = unlocked.map(item => `⇝ ${item.nombre}`);
     const text = [
-        `《✿》 Felicidades @${userJid.split('@')[0]}`,
-        'Desbloqueaste nuevos logros:',
+        '◢ Ganaste un Nuevo logro ◣',
+        '',
+        '『✰』 *Logro nuevo*',
         ...names,
         '',
-        `Ahora tienes ⇝ *${total} ${total === 1 ? 'logro' : 'logros'}*`,
+        '『✿』 *User:*',
+        `⇝ @${userJid.split('@')[0]}`,
         '',
-        '『✿』 Escribe .mislogros para ver tu colección.',
-    ].join('\n');
+        '『❀』 *Logros totales*',
+        `⇝ ${total}`,
+        '',
+        `Ξ❏ *Logros restantes: ${remaining}*`,
+        '> Puedes ver tus logros con .mislogros, o utilizar el botón de abajo para ver tus logros.',
+    ].join('\\n');
 
     try {
         await sock.sendMessage(chatId, {
+            video: { url: 'https://raw.githubusercontent.com/starlyn-chann/Mistic-star/main/tourl/1798414263805-c1B0P58HKZkD.mp4' },
+            gifPlayback: true,
+            caption: text,
+            mentions: [userJid],
+        }, { quoted: message });
+
+        await sock.sendMessage(chatId, {
             replyButtons: {
-                body: text,
+                body: '『✿』 Abre tu colección de logros:',
                 footer: 'LAG BOT · Sistema de logros',
                 buttons: [{ id: '.mislogros', text: 'Ver mis logros' }],
             },
-            mentions: [userJid],
         }, { quoted: message });
     } catch (error) {
-        console.error('[LAG BOT] No se pudo enviar el aviso interactivo:', error);
+        console.error('[LAG BOT] No se pudo enviar el aviso multimedia de logros:', error);
         try {
             await sock.sendMessage(chatId, { text, mentions: [userJid] }, { quoted: message });
         } catch (fallbackError) {
-            console.error('[LAG BOT] Tampoco se pudo enviar el aviso simple:', fallbackError);
+            console.error('[LAG BOT] Tampoco se pudo enviar el aviso de logros:', fallbackError);
         }
     }
 }
@@ -323,16 +337,6 @@ export default async function handler(sock, message, plugins, botConfig = config
         }
     }
 
-    // Los logros se registran sin avisos automáticos para evitar spam.
-    // Los alias comparten el nombre principal del plugin y no cuentan por separado.
-    if (command) {
-        const canonicalCommand = String(
-            plugin.help?.[0] || plugin.command?.[0] || command
-        ).toLowerCase();
-        recordActivity(message, canonicalCommand)
-            .catch(error => console.error('[LAG BOT] Error registrando logros:', error));
-    }
-
     const isRootPrincipal = botConfig.tipo === 'Principal';
     const botSocketIdentity = isRootPrincipal
         ? null
@@ -391,6 +395,16 @@ export default async function handler(sock, message, plugins, botConfig = config
             promptSenderKey: senderKey,
             promptSenderAliases: [senderOriginalJid, alternateJid, senderIdentity.jid, senderIdentity.phoneJid].filter(Boolean),
         });
+
+        // Solo se cuentan comandos que terminaron correctamente.
+        // Los alias comparten el nombre principal del plugin.
+        const canonicalCommand = String(
+            plugin.help?.[0] || plugin.command?.[0] || command
+        ).toLowerCase();
+        const achievementResult = await recordActivity(message, canonicalCommand);
+        if (achievementResult?.unlocked?.length) {
+            await notifyUnlocked(sock, message, achievementResult.unlocked, achievementResult.progress);
+        }
         commandStats.success += 1;
         await saveCommandStats();
         await recordCommandLog({
