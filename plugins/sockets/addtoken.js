@@ -9,14 +9,36 @@ const handler = async (msg, { conn, args, isOwner }) => {
     }
     try {
         const result = await createPremiumToken({ actorIsRootOwner: true, durationDays: days });
+        const redeemCommand = `.codepremium ${result.token}`;
+        const text = [
+            '《✿》 TOKEN PREMIUM GENERADO',
+            '',
+            `『✧』Token: ${result.token}`,
+            `『✧』Duración: ${days} días desde que se vincule`,
+            '『✧』Uso único: sí',
+            '',
+            '《❀》 ¿CÓMO RECLAMARLO?',
+            '1. Abre el chat del bot.',
+            '2. Envía el comando de abajo para canjear tu token.',
+            '3. Sigue los pasos para vincular tu WhatsApp.',
+            '',
+            `『✿』Comando: ${redeemCommand}`,
+            '『✧』Si el bot no detecta tu número, agrega / y tu número al final.',
+            'Ejemplo: .codepremium TOKEN / 549xxxxxxxx',
+        ].join('\\n');
+
         await conn.sendMessage(chatId, {
-            text: [
-                '《✿》 TOKEN PREMIUM GENERADO',
-                '',
-                `『✧』Token: ${result.token}`,
-                `『✧』Duración: ${days} días desde que se vincule`,
-                '『✧』Uso único: sí',
-            ].join('\n'),
+            interactive: {
+                body: text,
+                footer: 'LAG BOT · Sistema Premium',
+                nativeFlow: {
+                    buttons: [{
+                        type: 'cta_copy',
+                        text: '🌴 Copiar comando',
+                        code: redeemCommand,
+                    }],
+                },
+            },
         }, { quoted: msg });
     } catch (error) {
         await conn.sendMessage(chatId, { text: `《✧》${error.message}` }, { quoted: msg });
@@ -26,5 +48,5 @@ const handler = async (msg, { conn, args, isOwner }) => {
 handler.command = ['addtoken'];
 handler.tags = ['owner'];
 handler.help = ['addtoken <días>'];
-handler.description = 'Genera un token premium con duración definida';
+handler.description = 'Genera un token premium corto y muestra cómo canjearlo';
 export default handler;
