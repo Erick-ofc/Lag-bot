@@ -122,6 +122,24 @@ export default async function handler(sock, message, plugins, botConfig = config
     const text = getMessageText(message).trim();
     const senderOriginalJid = getMessageSenderJid(message);
     let senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
+
+    // Baileys puede incluir la identidad alternativa en participantAlt/remoteJidAlt.
+    // Cuando el identificador principal es LID, preferimos el PN alternativo verificado.
+    const alternateJid = message.key?.participantAlt || message.key?.remoteJidAlt || '';
+    if (senderOriginalJid.endsWith('@lid') && String(alternateJid).endsWith('@s.whatsapp.net')) {
+        const phoneNumber = String(alternateJid).split('@')[0].split(':')[0].replace(/\D/g, '');
+        if (/^\d{8,15}$/.test(phoneNumber)) {
+            senderIdentity = {
+                ...senderIdentity,
+                jid: `${phoneNumber}@s.whatsapp.net`,
+                phoneJid: `${phoneNumber}@s.whatsapp.net`,
+                phoneNumber,
+                resolved: true,
+                alternate: true,
+            };
+        }
+    }
+
     const manualPhone = senderOriginalJid.endsWith('@lid') ? botConfig.lidMap?.[senderOriginalJid] : null;
     if (manualPhone && /^\d{8,15}$/.test(String(manualPhone))) {
         const phoneJid = String(manualPhone) + '@s.whatsapp.net';
