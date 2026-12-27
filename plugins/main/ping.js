@@ -12,7 +12,7 @@ const handler = async (msg, { conn }) => {
     }, { quoted: msg });
 };
 
-handler.command = ['ping'];
+handler.command = ['ping', 'p'];
 handler.tags = ['main'];
 handler.help = ['ping'];
 handler.description = 'Muestra la latencia aproximada del bot';
