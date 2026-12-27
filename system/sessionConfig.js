@@ -46,6 +46,7 @@ export async function loadBotConfig(tipo = 'principal', sessionId = null, baseCo
     const functionSessionPath = tipo === 'principal' ? 'principal' : `${tipo}/${sessionId}`;
     const functions = await loadFunctionConfig(functionSessionPath, { tipo });
     value.reenviadochannel = functions.reenviadochannel !== false;
+    value.antiprivate = functions.antiprivate === true;
     await loadWelcomeConfig(functionSessionPath);
     return value;
 }
