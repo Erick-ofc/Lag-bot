@@ -1,5 +1,7 @@
 import qrcode from 'qrcode-terminal';
 import readlineSync from 'readline-sync';
+import { readFile, unlink } from 'node:fs/promises';
+import path from 'node:path';
 import { loadBotConfig } from './sessionConfig.js';
 import { getCommandStats, loadCommandStats } from './handler.js';
 import { connectSession, isSessionRegistered } from '../lib/conexion.js';
@@ -82,12 +84,24 @@ function selectPairing() {
 await loadCommandStats();
 showBanner();
 
+const restartNoticePath = path.join(process.cwd(), 'storage', '.lagbot-restart-notice.json');
+let restartNotice = null;
+try {
+    restartNotice = JSON.parse(await readFile(restartNoticePath, 'utf8'));
+} catch (error) {
+    if (error.code !== 'ENOENT') {
+        console.error('[LAG BOT] No se pudo leer el aviso de reinicio pendiente:', error);
+    }
+}
+
+let principalSession = null;
+
 try {
     const config = await loadBotConfig('principal');
     const registered = await isSessionRegistered('Principal');
     const pairing = registered ? null : selectPairing();
 
-    await connectSession({
+    principalSession = await connectSession({
         tipo: 'Principal',
         sessionId: null,
         config,
@@ -112,6 +126,13 @@ try {
                 console.log(`《✿》 Número: ${update.user?.id || 'No disponible'}`);
                 console.log('《✿》 LAG BOT está en línea.');
                 console.log('');
+
+                if (restartNotice?.chatId && principalSession?.sock) {
+                    const readyText = '『✰』Ya estoy listo y operando de nuevo jefe, listo para ejecutar comandos ദ്ദി（• ˕ •マ.ᐟ';
+                    principalSession.sock.sendMessage(restartNotice.chatId, { text: readyText })
+                        .then(() => unlink(restartNoticePath))
+                        .catch(error => console.error('[LAG BOT] No se pudo enviar el aviso de regreso:', error));
+                }
             } else if (update.status === 'logged-out') {
                 console.error('《✧》 WhatsApp cerró la sesión. Debes volver a vincularla.');
             } else if (update.status === 'closed') {
