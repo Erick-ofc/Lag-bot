@@ -3,10 +3,10 @@
   "version": "3.0.4",
   "type": "module",
   "description": "LAG BOT - WhatsApp bot",
-  "main": "system/index.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node system/index.js",
-    "dev": "node --watch system/index.js"
+    "start": "node index.js",
+    "dev": "node --watch index.js"
   },
   "engines": {
     "node": ">=20"
