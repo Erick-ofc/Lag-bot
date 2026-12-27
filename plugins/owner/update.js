@@ -27,12 +27,24 @@ const handler = async (msg, { conn, isOwner, config }) => {
             : ['.'];
         const prefix = prefixes[0];
 
+        const changedFiles = Array.isArray(result.changedFiles)
+            ? result.changedFiles
+            : [];
+        const fileLines = changedFiles.length
+            ? changedFiles.slice(0, 12).map(file => `《✓》 ${file}`)
+            : [`《✓》 ${result.files} archivos aplicados (detalle no disponible)`];
+        if (changedFiles.length > 12) {
+            fileLines.push(`《✧》 Y ${changedFiles.length - 12} archivos más...`);
+        }
+
         await conn.sendMessage(chatId, {
             interactive: {
                 body: [
                     '*《✧》 LAG BOT actualizado correctamente.*',
                     '',
-                    `《✿》 Archivos actualizados: ${result.files}`,
+                    '《✿》 Archivos modificados:',
+                    ...fileLines,
+                    '',
                     `《✿》 Dependencias: ${result.dependenciesChanged ? 'actualizadas' : 'sin cambios'}`,
                     '',
                     'Pulsa el botón para reiniciar y aplicar los cambios.'
