@@ -19,7 +19,7 @@ const handler = async (msg, { conn, config = {}, botOwnerNumber, botOwnerJid }) 
         '',
         `『✿』 *Nombre corto:* ${botName}`,
         `『✿』 *Nombre largo:* ${longName}`,
-        `『✰ 』*Moneda:* ${currency}`,
+        `『✰』 *Moneda*: ${currency}`,
         `『❒』 *Tipo:* ${botType}`,
         `『❒』 *Dueño:* ${ownerLabel}`,
         `> *Canal* ${CHANNEL_URL}`,
