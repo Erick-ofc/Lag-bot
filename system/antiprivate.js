@@ -46,11 +46,20 @@ export function createAntiprivateGuard(sock) {
     };
 
     const historyHandler = update => {
-        if (!Array.isArray(update?.contacts) || update.isLatest !== true) return;
-        contacts.clear();
+        if (!Array.isArray(update?.contacts)) return;
+        // isLatest marks the first chunk, not the end of synchronization.
+        if (update.isLatest === true) {
+            contacts.clear();
+            ready = false;
+        }
         for (const contact of update.contacts) addContact(contact);
-        ready = true;
-        console.info(`[LAG BOT] Agenda sincronizada: ${contacts.size} identificadores.`);
+    };
+    const historyStatusHandler = update => {
+        if (update?.status !== 'complete') return;
+        // An empty or missing snapshot is not trusted: fail open rather than
+        // risking blocks against a contact list that was not actually received.
+        ready = contacts.size > 0;
+        console.info(`[LAG BOT] Sincronización de agenda ${ready ? 'completada' : 'incompleta'}: ${contacts.size} identificadores.`);
     };
     const upsertHandler = items => {
         if (!ready || !Array.isArray(items)) return;
@@ -65,6 +74,7 @@ export function createAntiprivateGuard(sock) {
     };
 
     sock.ev.on('messaging-history.set', historyHandler);
+    sock.ev.on('messaging-history.status', historyStatusHandler);
     sock.ev.on('contacts.upsert', upsertHandler);
     sock.ev.on('contacts.update', updateHandler);
 
@@ -102,6 +112,7 @@ export function createAntiprivateGuard(sock) {
         get ready() { return ready; },
         close() {
             sock.ev.off('messaging-history.set', historyHandler);
+            sock.ev.off('messaging-history.status', historyStatusHandler);
             sock.ev.off('contacts.upsert', upsertHandler);
             sock.ev.off('contacts.update', updateHandler);
         },
