@@ -189,7 +189,9 @@ export default async function handler(sock, message, plugins, botConfig = config
     );
     const configuredOwners = Array.isArray(botConfig.owner) ? botConfig.owner : [];
     const senderDigits = String(senderNumber || '').replace(/\\D/g, '');
-    const isOwner = isBotOwner || configuredOwners.some(owner => {
+    const isOwner = Boolean(
+        (botConfig.tipo === 'Principal' && senderNumber && botOwnerNumber && senderNumber === botOwnerNumber)
+        || configuredOwners.some(owner => {
         const value = String(owner || '').trim();
         if (!value) return false;
         if (value.includes('@lid') || value.includes('@s.whatsapp.net')) {
@@ -197,7 +199,8 @@ export default async function handler(sock, message, plugins, botConfig = config
         }
         const digits = value.replace(/\\D/g, '');
         return Boolean(digits && senderDigits && digits === senderDigits);
-    });
+        })
+    );
 
     try {
         await plugin(message, {
