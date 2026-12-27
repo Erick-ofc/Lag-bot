@@ -3,6 +3,7 @@ import { recordActivity } from '../lib/achievementSystem.js';
 import { resolveLid, getMessageSenderJid } from '../lib/lidResolver.js';
 import { getBotOwner } from './intdb.js';
 import { consumePrompt } from './promptManager.js';
+import { recordCommandLog } from './commandLogs.js';
 import { loadGroupConfig } from './groupConfig.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -327,9 +328,24 @@ export default async function handler(sock, message, plugins, botConfig = config
         });
         commandStats.success += 1;
         await saveCommandStats();
+        await recordCommandLog({
+            name: message.pushName || 'Usuario',
+            number: senderIdentity.phoneNumber,
+            command: [prefix + command, ...args].join(' '),
+            session: sessionKey,
+            chat: chatId,
+        });
     } catch (error) {
         commandStats.errors += 1;
         await saveCommandStats();
+        await recordCommandLog({
+            name: message.pushName || 'Usuario',
+            number: senderIdentity.phoneNumber,
+            command: [prefix + command, ...args].join(' '),
+            error: error?.stack || error?.message || String(error),
+            session: sessionKey,
+            chat: chatId,
+        });
         console.error(`[LAG BOT] Error en el comando ${command}:`, error);
     }
 }
