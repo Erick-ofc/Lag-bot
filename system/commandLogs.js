@@ -3,8 +3,13 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const logPath = join(root, 'storage', 'logs', 'commands.jsonl');
-let queue = Promise.resolve();
+const logDirectory = join(root, 'storage', 'logs', 'bots');
+const queues = new Map();
+
+function getLogPath(session) {
+    const safeSession = String(session || 'principal:principal').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 100);
+    return join(logDirectory, `${safeSession}.jsonl`);
+}
 
 function clean(value, max = 500) {
     return String(value ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max) || 'No disponible';
@@ -39,18 +44,22 @@ export async function recordCommandLog(data) {
     };
 
     printBox(entry);
+    const logPath = getLogPath(entry.session);
     const line = JSON.stringify(entry) + '\n';
-    queue = queue.then(async () => {
+    const previous = queues.get(logPath) || Promise.resolve();
+    const queue = previous.then(async () => {
         await mkdir(dirname(logPath), { recursive: true });
         await appendFile(logPath, line, 'utf8');
     }).catch(error => {
         console.error('[LAG BOT] No se pudo guardar el registro:', error);
     });
+    queues.set(logPath, queue);
     await queue;
     return entry;
 }
 
-export async function getRecentCommandLogs(amount) {
+export async function getRecentCommandLogs(amount, session) {
+    const logPath = getLogPath(session);
     try {
         const content = await readFile(logPath, 'utf8');
         const rows = content.split('\n').filter(Boolean);
