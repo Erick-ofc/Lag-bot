@@ -112,6 +112,47 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
     }
 }
 
+function createCommandConnection(sock, botConfig) {
+    return new Proxy(sock, {
+        get(target, property) {
+            if (property === 'sendMessage') {
+                return async (chatId, content, options) => {
+                    const channelId = botConfig.canalId;
+                    const channelName = botConfig.canalNombre || 'Canal oficial';
+                    const canForward = botConfig.reenviadochannel !== false
+                        && typeof channelId === 'string'
+                        && channelId.endsWith('@newsletter')
+                        && content
+                        && typeof content === 'object'
+                        && !content.delete
+                        && !content.react
+                        && !content.poll;
+
+                    if (!canForward) {
+                        return Reflect.apply(target.sendMessage, target, [chatId, content, options]);
+                    }
+
+                    const existingContext = content.contextInfo || {};
+                    const forwardedContext = {
+                        ...existingContext,
+                        forwardingScore: Math.max(Number(existingContext.forwardingScore) || 0, 1),
+                        isForwarded: true,
+                        forwardedNewsletterMessageInfo: existingContext.forwardedNewsletterMessageInfo || {
+                            newsletterJid: channelId,
+                            newsletterName: channelName,
+                            serverMessageId: 1,
+                        },
+                    };
+                    const outgoing = { ...content, contextInfo: forwardedContext };
+                    return Reflect.apply(target.sendMessage, target, [chatId, outgoing, options]);
+                };
+            }
+            const value = Reflect.get(target, property, target);
+            return typeof value === 'function' ? value.bind(target) : value;
+        },
+    });
+}
+
 export default async function handler(sock, message, plugins, botConfig = config) {
     if (!message?.message) return;
     if (message.key?.fromMe && botConfig.self !== true) return;
@@ -230,7 +271,7 @@ export default async function handler(sock, message, plugins, botConfig = config
 
     try {
         await plugin(message, {
-            conn: sock,
+            conn: createCommandConnection(sock, botConfig),
             plugins,
             args,
             command,
