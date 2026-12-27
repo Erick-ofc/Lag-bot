@@ -200,6 +200,7 @@ export default async function handler(sock, message, plugins, botConfig = config
             sessionType,
             sessionId: botConfig.sessionId || 'principal',
             sessionKey,
+            promptSenderKey: senderKey,
         });
         commandStats.success += 1;
         await saveCommandStats();
