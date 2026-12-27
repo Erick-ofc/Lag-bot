@@ -212,7 +212,7 @@ export default async function handler(sock, message, plugins, botConfig = config
 )) {
         const shellInput = text.slice(1).trim();
         if (!shellInput) return;
-        const [commandName, ...rest] = shellInput.split(/\\s+/);
+        const [operation, ...rest] = shellInput.split(/\s+/);
         command = '
         if (prefix) {
             const input = text.slice(prefix.length).trim();
@@ -289,7 +289,7 @@ export default async function handler(sock, message, plugins, botConfig = config
     }
 }
 ;
-        args = [commandName, ...rest].filter(Boolean);
+        args = [operation, ...rest].filter(Boolean);
         plugin = plugins.get('
         if (prefix) {
             const input = text.slice(prefix.length).trim();
