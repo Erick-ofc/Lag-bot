@@ -175,7 +175,7 @@ const handler = async (msg, {
 
     const interactive = {
         interactive: {
-            body: `${menuHeader}\\n© Locos y asociados\\nSelecciona una categoría:`,
+            body: `${menuHeader}\n© Locos y asociados\nSelecciona una categoría:`,
             footer: 'Powered by Lag System',
             nativeFlow: {
                 buttons,
@@ -196,7 +196,7 @@ const handler = async (msg, {
     } catch (error) {
         console.error('[LAG BOT] No se pudo enviar el menú con botones:', error);
         return sendText(
-            `${menuHeader}\\n© Locos y asociados\\nPowered by lag system\\n\\nEscribe .menu completo para ver todos los comandos.`
+            `${menuHeader}\n© Locos y asociados\nPowered by lag system\n\nEscribe .menu completo para ver todos los comandos.`
         );
     }
 };
