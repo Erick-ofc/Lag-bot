@@ -30,7 +30,7 @@ function getAccessiblePlugins(plugins, isOwner, isBotOwner) {
     const result = [];
 
     for (const [name, plugin] of plugins.entries()) {
-        if (unique.has(plugin)) continue;
+        if (!plugin || unique.has(plugin)) continue;
         unique.add(plugin);
 
         const tags = Array.isArray(plugin.tags)
@@ -85,7 +85,6 @@ const handler = async (msg, {
     }
 
     const subcommand = String(args[0] || '').toLowerCase();
-
     const menuHeader = [
         '╭─◢ *MENU DEL BOT* ◣',
         `║『✏️』Bot: ${botName}`,
@@ -94,7 +93,7 @@ const handler = async (msg, {
         `║『🌱』Plugins: ${accessible.length}`,
         `║『🌾』Prefijos: (${prefixes.join(' ')})`,
         '╰────',
-    ].join('\n');
+    ].join('\\n');
 
     const formatEntries = entries => entries.flatMap(item => {
         const commands = [item.canonical, ...item.aliases]
@@ -103,28 +102,11 @@ const handler = async (msg, {
         return [`║${commands}`, `║✐ ${item.description}`];
     });
 
-    const sendMenuWithImage = (body, quoted = msg) => {
-        const payload = {
-            interactive: {
-                body,
-                footer: 'Powered by Lag System',
-            },
-        };
-
-        if (config.banner) {
-            payload.interactive.header = {
-                title: botName,
-                image: { url: config.banner },
-            };
-        }
-
-        return conn.sendMessage(chatId, payload, { quoted });
-    };
+    const sendText = (body, quoted = msg) =>
+        conn.sendMessage(chatId, { text: body }, { quoted });
 
     if (subcommand === 'completo') {
-        const fullLines = [
-            menuHeader.replace('╰────', '╰──────'),
-        ];
+        const fullLines = [menuHeader.replace('╰────', '╰──────')];
 
         for (const [key, entries] of grouped.entries()) {
             fullLines.push(`╭─ *categoría: ${key}*`);
@@ -132,7 +114,7 @@ const handler = async (msg, {
             fullLines.push('╰──────');
         }
 
-        return sendMenuWithImage(fullLines.join('\n'));
+        return sendText(fullLines.join('\\n'));
     }
 
     if (subcommand === 'categoria' && args[1]) {
@@ -140,9 +122,7 @@ const handler = async (msg, {
         const entries = grouped.get(category);
 
         if (!entries?.length) {
-            return conn.sendMessage(chatId, {
-                text: '《✧》 Esa categoría no está disponible para tu usuario. Escribe .menu para abrir el menú.',
-            }, { quoted: msg });
+            return sendText('《✧》 Esa categoría no está disponible para tu usuario. Escribe .menu para abrir el menú.');
         }
 
         const categoryLines = [
@@ -152,56 +132,78 @@ const handler = async (msg, {
             '╰──────',
         ];
 
-        return sendMenuWithImage(categoryLines.join('\n'));
+        return sendText(categoryLines.join('\\n'));
     }
 
-    const categoryRows = [{
+    const page = subcommand === 'pagina'
+        ? Math.max(1, Number.parseInt(args[1], 10) || 1)
+        : 1;
+    const categories = [...grouped.entries()];
+    const pageSize = 8;
+    const start = (page - 1) * pageSize;
+    const pageCategories = categories.slice(start, start + pageSize);
+
+    if (subcommand === 'pagina' && start >= categories.length) {
+        return sendText('《✧》 Esa página del menú no existe. Escribe .menu para volver al inicio.');
+    }
+
+    const rows = [{
         title: 'Menú completo',
         description: 'Ver todos los comandos y categorías',
         id: `${prefix}menu completo`,
-    }, ...[...grouped.entries()].map(([key, entries]) => ({
+    }, ...pageCategories.map(([key, entries]) => ({
         title: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
         description: `${entries.length} ${entries.length === 1 ? 'comando' : 'comandos'}`,
         id: `${prefix}menu categoria ${clean(key)}`,
     }))];
 
-    const interactive = {
-        interactive: {
-            body: `${menuHeader}\n© Locos y asociados\nPowered by lag system`,
-            footer: 'Powered by Lag System',
-            nativeFlow: {
-                buttons: [{
-                    type: 'single_select',
-                    title: 'Seleccionar categoría',
-                    sections: [{
-                        title: 'Categorías disponibles',
-                        rows: categoryRows,
-                    }],
-                }],
-            },
-        },
-    };
-
-    if (config.banner) {
-        interactive.interactive.header = {
-            title: botName,
-            image: { url: config.banner },
-        };
+    if (start + pageSize < categories.length) {
+        rows.push({
+            title: 'Siguiente página',
+            description: 'Ver más categorías',
+            id: `${prefix}menu pagina ${page + 1}`,
+        });
+    } else if (page > 1) {
+        rows.push({
+            title: 'Página anterior',
+            description: 'Volver a las categorías anteriores',
+            id: `${prefix}menu pagina ${page - 1}`,
+        });
     }
 
     try {
-        return await conn.sendMessage(chatId, interactive, { quoted: msg });
-    } catch (error) {
-        console.error('[LAG BOT] No se pudo enviar el menú interactivo:', error);
-        return conn.sendMessage(chatId, {
-            text: `${menuHeader}\n© Locos y asociados\nPowered by lag system\n\n《✧》 No se pudo cargar el selector interactivo.`,
+        // El mensaje de lista clásico es más compatible que single_select native-flow
+        // y sus respuestas llegan como listResponseMessage.
+        if (config.banner && page === 1) {
+            await conn.sendMessage(chatId, {
+                image: { url: config.banner },
+                caption: `${menuHeader}\\n© Locos y asociados\\nPowered by lag system`,
+            }, { quoted: msg });
+        }
+
+        return await conn.sendMessage(chatId, {
+            text: page === 1
+                ? 'Selecciona una opción para explorar el menú:'
+                : `Categorías del menú · Página ${page}`,
+            title: botName,
+            footer: 'Powered by Lag System',
+            buttonText: 'Seleccionar categoría',
+            sections: [{
+                title: 'Categorías disponibles',
+                rows,
+            }],
         }, { quoted: msg });
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo enviar el menú de lista:', error);
+        return sendText(
+            `${menuHeader}\\n© Locos y asociados\\nPowered by lag system\\n\\nEscribe .menu completo para ver todos los comandos.`
+        );
     }
 };
 
 handler.command = ['menu', 'help', 'ayuda'];
 handler.tags = ['main'];
 handler.help = ['menu'];
-handler.description = 'Muestra el menú interactivo de comandos según tus permisos';
+handler.description = 'Muestra el menú de comandos con selector de categorías';
 
 export default handler;
