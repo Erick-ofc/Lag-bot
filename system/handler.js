@@ -102,7 +102,7 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
         '',
         `Ξ❏ *Logros restantes: ${remaining}*`,
         '> Puedes ver tus logros con .mislogros, o utilizar el botón de abajo para ver tus logros.',
-    ].join('\\n');
+    ].join('\n');
 
     try {
         // Un solo mensaje: el video/GIF va como encabezado y el botón debajo del texto.
@@ -123,7 +123,7 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
             await sock.sendMessage(chatId, {
                 video: { url: 'https://raw.githubusercontent.com/starlyn-chann/Mistic-star/main/tourl/1798414263805-c1B0P58HKZkD.mp4' },
                 gifPlayback: true,
-                caption: `${text}\\n\\nUsa .mislogros para ver tu colección.`,
+                caption: `${text}\n\nUsa .mislogros para ver tu colección.`,
                 mentions: [userJid],
             }, { quoted: message });
         } catch (fallbackError) {
