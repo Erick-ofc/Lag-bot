@@ -148,8 +148,11 @@ async function listBotsInGroup(chatId) {
             results.push({
                 sessionKey: sessionKeyFor(session),
                 number: number || [...botIdentity.jids][0],
+                identity: botIdentity,
+                sock: liveSock,
+                typeLabel,
                 title: `${typeLabel} · ${number ? '+' + number : 'LID verificada'}`,
-                description: liveSock.user?.name || 'Bot vinculado',
+                description: `Tipo de bot: ${typeLabel}`,
             });
         } catch (error) {
             console.warn('[LAG BOT] No se pudo comprobar la pertenencia de un socket al grupo:', error?.message || error);
@@ -244,37 +247,73 @@ const handler = async (message, context) => {
     }
 
     const bots = await listBotsInGroup(chatId);
-    const mentionedJid = message.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
-        || message.message?.ephemeralMessage?.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
-        || '';
-    const rawTarget = mentionedJid || context.args?.[0] || '';
+    const unwrap = content => {
+        let current = content;
+        while (current?.ephemeralMessage?.message || current?.viewOnceMessage?.message || current?.viewOnceMessageV2?.message) {
+            current = current.ephemeralMessage?.message || current.viewOnceMessage?.message || current.viewOnceMessageV2?.message;
+        }
+        return current || {};
+    };
+    const content = unwrap(message.message);
+    const contextInfo = content.extendedTextMessage?.contextInfo
+        || content.imageMessage?.contextInfo
+        || content.videoMessage?.contextInfo
+        || content.documentMessage?.contextInfo
+        || content.buttonsResponseMessage?.contextInfo
+        || {};
+    const mentionedJids = Array.isArray(contextInfo.mentionedJid) ? contextInfo.mentionedJid : [];
+    const quotedSender = contextInfo.participant || contextInfo.participantAlt || '';
+    const argument = String(context.args?.[0] || '').trim();
+    const rawTargets = [
+        ...mentionedJids,
+        quotedSender,
+        argument,
+    ].filter(Boolean);
 
-    if (!rawTarget) {
+    if (!rawTargets.length) {
         await loadGroupPrimary(chatId);
         return sendHelp(message, context, chatId, bots);
     }
 
-    let targetNumber = phoneNumber(rawTarget);
-    if (String(rawTarget).endsWith('@lid')) {
-        const targetIdentity = await collectIdentity(context.conn, [rawTarget]);
-        targetNumber = [...targetIdentity.numbers][0] || null;
-    }
-    if (!targetNumber) {
-        return context.conn.sendMessage(chatId, {
-            text: '《✧》 No pude traducir esa identidad a un número telefónico. Menciona al bot o escribe su número con código de país.',
-        }, { quoted: message });
+    let selected = null;
+    let targetNumber = null;
+    for (const rawTarget of rawTargets) {
+        const directNumber = phoneNumber(rawTarget);
+        if (directNumber) {
+            selected = bots.find(bot => [...bot.identity.numbers].includes(directNumber)) || null;
+            if (selected) {
+                targetNumber = directNumber;
+                break;
+            }
+        }
+
+        // Cada socket puede tener un mapa LID→PN distinto. Resolver la identidad
+        // con el socket de cada bot evita depender únicamente del mapa del bot que recibe el comando.
+        for (const bot of bots) {
+            const targetIdentity = await collectIdentity(bot.sock, [rawTarget]);
+            if (identitiesMatch(targetIdentity, bot.identity)) {
+                selected = bot;
+                targetNumber = [...targetIdentity.numbers][0]
+                    || [...bot.identity.numbers][0]
+                    || null;
+                break;
+            }
+        }
+        if (selected) break;
     }
 
-    const selected = bots.find(bot => bot.number === targetNumber);
     if (!selected) {
+        const targetLabel = rawTargets.find(value => String(value).includes('@lid'))
+            ? 'No pude resolver esa mención LID ni relacionarla con una sesión de bot presente en el grupo.'
+            : 'La mención, el mensaje citado o el número no coincide con una sesión de bot conectada que esté en este grupo.';
         return context.conn.sendMessage(chatId, {
-            text: `《✧》 El número +${targetNumber} no coincide con ninguna sesión de bot conectada que figure como participante de este grupo. No se cambió el bot primario.`,
+            text: `《✧》 ${targetLabel} No se cambió el bot primario.`,
         }, { quoted: message });
     }
 
     await saveGroupPrimary(chatId, selected.sessionKey, selected.number);
     return context.conn.sendMessage(chatId, {
-        text: `《✿》 Bot primario actualizado.\n\nBot: ${selected.number}\nSesión: ${selected.sessionKey}\n\nSolo este bot ejecutará los comandos en este grupo.`,
+        text: `《✿》 Bot primario actualizado.\n\nTipo: ${selected.typeLabel}\nSesión: ${selected.sessionKey}\n\nSolo este bot ejecutará los comandos en este grupo.`,
     }, { quoted: message });
 };
 
