@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "total": 300,
   "logros": [
     {
@@ -324,320 +324,320 @@
     },
     {
       "id": "dias_0001",
-      "nombre": "De visita 1",
-      "descripcion": "Mantén actividad en 1 días diferentes.",
+      "nombre": "1 día activo",
+      "descripcion": "Participa en LAG BOT durante 1 día diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
-      "objetivo": 2
+      "objetivo": 1
     },
     {
       "id": "dias_0002",
-      "nombre": "Volviendo 2",
-      "descripcion": "Mantén actividad en 2 días diferentes.",
+      "nombre": "2 días activos",
+      "descripcion": "Participa en LAG BOT durante 2 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 2
     },
     {
       "id": "dias_0003",
-      "nombre": "Habitual 3",
-      "descripcion": "Mantén actividad en 3 días diferentes.",
+      "nombre": "3 días activos",
+      "descripcion": "Participa en LAG BOT durante 3 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 3
     },
     {
       "id": "dias_0004",
-      "nombre": "Siempre presente 4",
-      "descripcion": "Mantén actividad en 4 días diferentes.",
+      "nombre": "4 días activos",
+      "descripcion": "Participa en LAG BOT durante 4 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 4
     },
     {
       "id": "dias_0005",
-      "nombre": "Parte de la casa 5",
-      "descripcion": "Mantén actividad en 5 días diferentes.",
+      "nombre": "5 días activos",
+      "descripcion": "Participa en LAG BOT durante 5 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 5
     },
     {
       "id": "dias_0006",
-      "nombre": "De visita 6",
-      "descripcion": "Mantén actividad en 6 días diferentes.",
+      "nombre": "6 días activos",
+      "descripcion": "Participa en LAG BOT durante 6 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 6
     },
     {
       "id": "dias_0007",
-      "nombre": "Volviendo 7",
-      "descripcion": "Mantén actividad en 7 días diferentes.",
+      "nombre": "7 días activos",
+      "descripcion": "Participa en LAG BOT durante 7 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 7
     },
     {
       "id": "dias_0008",
-      "nombre": "Habitual 8",
-      "descripcion": "Mantén actividad en 8 días diferentes.",
+      "nombre": "8 días activos",
+      "descripcion": "Participa en LAG BOT durante 8 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 8
     },
     {
       "id": "dias_0009",
-      "nombre": "Siempre presente 9",
-      "descripcion": "Mantén actividad en 9 días diferentes.",
+      "nombre": "9 días activos",
+      "descripcion": "Participa en LAG BOT durante 9 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 9
     },
     {
       "id": "dias_0010",
-      "nombre": "Parte de la casa 10",
-      "descripcion": "Mantén actividad en 10 días diferentes.",
+      "nombre": "10 días activos",
+      "descripcion": "Participa en LAG BOT durante 10 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 10
     },
     {
       "id": "dias_0011",
-      "nombre": "De visita 11",
-      "descripcion": "Mantén actividad en 11 días diferentes.",
+      "nombre": "11 días activos",
+      "descripcion": "Participa en LAG BOT durante 11 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 11
     },
     {
       "id": "dias_0012",
-      "nombre": "Volviendo 12",
-      "descripcion": "Mantén actividad en 12 días diferentes.",
+      "nombre": "12 días activos",
+      "descripcion": "Participa en LAG BOT durante 12 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 12
     },
     {
       "id": "dias_0013",
-      "nombre": "Habitual 13",
-      "descripcion": "Mantén actividad en 13 días diferentes.",
+      "nombre": "13 días activos",
+      "descripcion": "Participa en LAG BOT durante 13 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 13
     },
     {
       "id": "dias_0014",
-      "nombre": "Siempre presente 14",
-      "descripcion": "Mantén actividad en 14 días diferentes.",
+      "nombre": "14 días activos",
+      "descripcion": "Participa en LAG BOT durante 14 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 14
     },
     {
       "id": "dias_0015",
-      "nombre": "Parte de la casa 15",
-      "descripcion": "Mantén actividad en 15 días diferentes.",
+      "nombre": "15 días activos",
+      "descripcion": "Participa en LAG BOT durante 15 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 15
     },
     {
       "id": "dias_0016",
-      "nombre": "De visita 16",
-      "descripcion": "Mantén actividad en 16 días diferentes.",
+      "nombre": "16 días activos",
+      "descripcion": "Participa en LAG BOT durante 16 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 16
     },
     {
       "id": "dias_0017",
-      "nombre": "Volviendo 17",
-      "descripcion": "Mantén actividad en 17 días diferentes.",
+      "nombre": "17 días activos",
+      "descripcion": "Participa en LAG BOT durante 17 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 17
     },
     {
       "id": "dias_0018",
-      "nombre": "Habitual 18",
-      "descripcion": "Mantén actividad en 18 días diferentes.",
+      "nombre": "18 días activos",
+      "descripcion": "Participa en LAG BOT durante 18 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 18
     },
     {
       "id": "dias_0019",
-      "nombre": "Siempre presente 19",
-      "descripcion": "Mantén actividad en 19 días diferentes.",
+      "nombre": "19 días activos",
+      "descripcion": "Participa en LAG BOT durante 19 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 19
     },
     {
       "id": "dias_0020",
-      "nombre": "Parte de la casa 20",
-      "descripcion": "Mantén actividad en 20 días diferentes.",
+      "nombre": "20 días activos",
+      "descripcion": "Participa en LAG BOT durante 20 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 20
     },
     {
       "id": "dias_0021",
-      "nombre": "De visita 21",
-      "descripcion": "Mantén actividad en 21 días diferentes.",
+      "nombre": "21 días activos",
+      "descripcion": "Participa en LAG BOT durante 21 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 21
     },
     {
       "id": "dias_0022",
-      "nombre": "Volviendo 22",
-      "descripcion": "Mantén actividad en 22 días diferentes.",
+      "nombre": "22 días activos",
+      "descripcion": "Participa en LAG BOT durante 22 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 22
     },
     {
       "id": "dias_0023",
-      "nombre": "Habitual 23",
-      "descripcion": "Mantén actividad en 23 días diferentes.",
+      "nombre": "23 días activos",
+      "descripcion": "Participa en LAG BOT durante 23 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 23
     },
     {
       "id": "dias_0024",
-      "nombre": "Siempre presente 24",
-      "descripcion": "Mantén actividad en 24 días diferentes.",
+      "nombre": "24 días activos",
+      "descripcion": "Participa en LAG BOT durante 24 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 24
     },
     {
       "id": "dias_0025",
-      "nombre": "Parte de la casa 25",
-      "descripcion": "Mantén actividad en 25 días diferentes.",
+      "nombre": "25 días activos",
+      "descripcion": "Participa en LAG BOT durante 25 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 25
     },
     {
       "id": "dias_0026",
-      "nombre": "De visita 26",
-      "descripcion": "Mantén actividad en 26 días diferentes.",
+      "nombre": "26 días activos",
+      "descripcion": "Participa en LAG BOT durante 26 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 26
     },
     {
       "id": "dias_0027",
-      "nombre": "Volviendo 27",
-      "descripcion": "Mantén actividad en 27 días diferentes.",
+      "nombre": "27 días activos",
+      "descripcion": "Participa en LAG BOT durante 27 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 27
     },
     {
       "id": "dias_0028",
-      "nombre": "Habitual 28",
-      "descripcion": "Mantén actividad en 28 días diferentes.",
+      "nombre": "28 días activos",
+      "descripcion": "Participa en LAG BOT durante 28 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 28
     },
     {
       "id": "dias_0029",
-      "nombre": "Siempre presente 29",
-      "descripcion": "Mantén actividad en 29 días diferentes.",
+      "nombre": "29 días activos",
+      "descripcion": "Participa en LAG BOT durante 29 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 29
     },
     {
       "id": "dias_0030",
-      "nombre": "Parte de la casa 30",
-      "descripcion": "Mantén actividad en 30 días diferentes.",
+      "nombre": "30 días activos",
+      "descripcion": "Participa en LAG BOT durante 30 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 30
     },
     {
       "id": "dias_0031",
-      "nombre": "De visita 31",
-      "descripcion": "Mantén actividad en 31 días diferentes.",
+      "nombre": "31 días activos",
+      "descripcion": "Participa en LAG BOT durante 31 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 31
     },
     {
       "id": "dias_0032",
-      "nombre": "Volviendo 32",
-      "descripcion": "Mantén actividad en 32 días diferentes.",
+      "nombre": "32 días activos",
+      "descripcion": "Participa en LAG BOT durante 32 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 32
     },
     {
       "id": "dias_0033",
-      "nombre": "Habitual 33",
-      "descripcion": "Mantén actividad en 33 días diferentes.",
+      "nombre": "33 días activos",
+      "descripcion": "Participa en LAG BOT durante 33 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 33
     },
     {
       "id": "dias_0034",
-      "nombre": "Siempre presente 34",
-      "descripcion": "Mantén actividad en 34 días diferentes.",
+      "nombre": "34 días activos",
+      "descripcion": "Participa en LAG BOT durante 34 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 34
     },
     {
       "id": "dias_0035",
-      "nombre": "Parte de la casa 35",
-      "descripcion": "Mantén actividad en 35 días diferentes.",
+      "nombre": "35 días activos",
+      "descripcion": "Participa en LAG BOT durante 35 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 35
     },
     {
       "id": "dias_0036",
-      "nombre": "De visita 36",
-      "descripcion": "Mantén actividad en 36 días diferentes.",
+      "nombre": "36 días activos",
+      "descripcion": "Participa en LAG BOT durante 36 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 36
     },
     {
       "id": "dias_0037",
-      "nombre": "Volviendo 37",
-      "descripcion": "Mantén actividad en 37 días diferentes.",
+      "nombre": "37 días activos",
+      "descripcion": "Participa en LAG BOT durante 37 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 37
     },
     {
       "id": "dias_0038",
-      "nombre": "Habitual 38",
-      "descripcion": "Mantén actividad en 38 días diferentes.",
+      "nombre": "38 días activos",
+      "descripcion": "Participa en LAG BOT durante 38 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 38
     },
     {
       "id": "dias_0039",
-      "nombre": "Siempre presente 39",
-      "descripcion": "Mantén actividad en 39 días diferentes.",
+      "nombre": "39 días activos",
+      "descripcion": "Participa en LAG BOT durante 39 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 39
     },
     {
       "id": "dias_0040",
-      "nombre": "Parte de la casa 40",
-      "descripcion": "Mantén actividad en 40 días diferentes.",
+      "nombre": "40 días activos",
+      "descripcion": "Participa en LAG BOT durante 40 días diferentes.",
       "categoria": "actividad",
       "tipo": "dias",
       "objetivo": 40
@@ -892,235 +892,235 @@
     },
     {
       "id": "variedad_0002",
-      "nombre": "Explorador 14",
-      "descripcion": "Utiliza 14 comandos diferentes.",
+      "nombre": "Explorador 7",
+      "descripcion": "Utiliza 7 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 14
+      "objetivo": 7
     },
     {
       "id": "variedad_0003",
-      "nombre": "Explorador 26",
-      "descripcion": "Utiliza 26 comandos diferentes.",
+      "nombre": "Explorador 9",
+      "descripcion": "Utiliza 9 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 26
+      "objetivo": 9
     },
     {
       "id": "variedad_0004",
-      "nombre": "Explorador 40",
-      "descripcion": "Utiliza 40 comandos diferentes.",
+      "nombre": "Explorador 11",
+      "descripcion": "Utiliza 11 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 40
+      "objetivo": 11
     },
     {
       "id": "variedad_0005",
-      "nombre": "Explorador 56",
-      "descripcion": "Utiliza 56 comandos diferentes.",
+      "nombre": "Explorador 13",
+      "descripcion": "Utiliza 13 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 56
+      "objetivo": 13
     },
     {
       "id": "variedad_0006",
-      "nombre": "Explorador 73",
-      "descripcion": "Utiliza 73 comandos diferentes.",
+      "nombre": "Explorador 15",
+      "descripcion": "Utiliza 15 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 73
+      "objetivo": 15
     },
     {
       "id": "variedad_0007",
-      "nombre": "Explorador 93",
-      "descripcion": "Utiliza 93 comandos diferentes.",
+      "nombre": "Explorador 17",
+      "descripcion": "Utiliza 17 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 93
+      "objetivo": 17
     },
     {
       "id": "variedad_0008",
-      "nombre": "Explorador 113",
-      "descripcion": "Utiliza 113 comandos diferentes.",
+      "nombre": "Explorador 19",
+      "descripcion": "Utiliza 19 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 113
+      "objetivo": 19
     },
     {
       "id": "variedad_0009",
-      "nombre": "Explorador 135",
-      "descripcion": "Utiliza 135 comandos diferentes.",
+      "nombre": "Explorador 21",
+      "descripcion": "Utiliza 21 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 135
+      "objetivo": 21
     },
     {
       "id": "variedad_0010",
-      "nombre": "Explorador 158",
-      "descripcion": "Utiliza 158 comandos diferentes.",
+      "nombre": "Explorador 23",
+      "descripcion": "Utiliza 23 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 158
+      "objetivo": 23
     },
     {
       "id": "variedad_0011",
-      "nombre": "Explorador 182",
-      "descripcion": "Utiliza 182 comandos diferentes.",
+      "nombre": "Explorador 25",
+      "descripcion": "Utiliza 25 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 182
+      "objetivo": 25
     },
     {
       "id": "variedad_0012",
-      "nombre": "Explorador 208",
-      "descripcion": "Utiliza 208 comandos diferentes.",
+      "nombre": "Explorador 27",
+      "descripcion": "Utiliza 27 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 208
+      "objetivo": 27
     },
     {
       "id": "variedad_0013",
-      "nombre": "Explorador 234",
-      "descripcion": "Utiliza 234 comandos diferentes.",
+      "nombre": "Explorador 29",
+      "descripcion": "Utiliza 29 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 234
+      "objetivo": 29
     },
     {
       "id": "variedad_0014",
-      "nombre": "Explorador 262",
-      "descripcion": "Utiliza 262 comandos diferentes.",
+      "nombre": "Explorador 31",
+      "descripcion": "Utiliza 31 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 262
+      "objetivo": 31
     },
     {
       "id": "variedad_0015",
-      "nombre": "Explorador 290",
-      "descripcion": "Utiliza 290 comandos diferentes.",
+      "nombre": "Explorador 33",
+      "descripcion": "Utiliza 33 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 290
+      "objetivo": 33
     },
     {
       "id": "variedad_0016",
-      "nombre": "Explorador 320",
-      "descripcion": "Utiliza 320 comandos diferentes.",
+      "nombre": "Explorador 35",
+      "descripcion": "Utiliza 35 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 320
+      "objetivo": 35
     },
     {
       "id": "variedad_0017",
-      "nombre": "Explorador 350",
-      "descripcion": "Utiliza 350 comandos diferentes.",
+      "nombre": "Explorador 37",
+      "descripcion": "Utiliza 37 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 350
+      "objetivo": 37
     },
     {
       "id": "variedad_0018",
-      "nombre": "Explorador 382",
-      "descripcion": "Utiliza 382 comandos diferentes.",
+      "nombre": "Explorador 39",
+      "descripcion": "Utiliza 39 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 382
+      "objetivo": 39
     },
     {
       "id": "variedad_0019",
-      "nombre": "Explorador 414",
-      "descripcion": "Utiliza 414 comandos diferentes.",
+      "nombre": "Explorador 41",
+      "descripcion": "Utiliza 41 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 414
+      "objetivo": 41
     },
     {
       "id": "variedad_0020",
-      "nombre": "Explorador 447",
-      "descripcion": "Utiliza 447 comandos diferentes.",
+      "nombre": "Explorador 43",
+      "descripcion": "Utiliza 43 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 447
+      "objetivo": 43
     },
     {
       "id": "variedad_0021",
-      "nombre": "Explorador 481",
-      "descripcion": "Utiliza 481 comandos diferentes.",
+      "nombre": "Explorador 45",
+      "descripcion": "Utiliza 45 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 481
+      "objetivo": 45
     },
     {
       "id": "variedad_0022",
-      "nombre": "Explorador 516",
-      "descripcion": "Utiliza 516 comandos diferentes.",
+      "nombre": "Explorador 47",
+      "descripcion": "Utiliza 47 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 516
+      "objetivo": 47
     },
     {
       "id": "variedad_0023",
-      "nombre": "Explorador 552",
-      "descripcion": "Utiliza 552 comandos diferentes.",
+      "nombre": "Explorador 49",
+      "descripcion": "Utiliza 49 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 552
+      "objetivo": 49
     },
     {
       "id": "variedad_0024",
-      "nombre": "Explorador 588",
-      "descripcion": "Utiliza 588 comandos diferentes.",
+      "nombre": "Explorador 51",
+      "descripcion": "Utiliza 51 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 588
+      "objetivo": 51
     },
     {
       "id": "variedad_0025",
-      "nombre": "Explorador 625",
-      "descripcion": "Utiliza 625 comandos diferentes.",
+      "nombre": "Explorador 53",
+      "descripcion": "Utiliza 53 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 625
+      "objetivo": 53
     },
     {
       "id": "variedad_0026",
-      "nombre": "Explorador 663",
-      "descripcion": "Utiliza 663 comandos diferentes.",
+      "nombre": "Explorador 55",
+      "descripcion": "Utiliza 55 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 663
+      "objetivo": 55
     },
     {
       "id": "variedad_0027",
-      "nombre": "Explorador 701",
-      "descripcion": "Utiliza 701 comandos diferentes.",
+      "nombre": "Explorador 57",
+      "descripcion": "Utiliza 57 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 701
+      "objetivo": 57
     },
     {
       "id": "variedad_0028",
-      "nombre": "Explorador 741",
-      "descripcion": "Utiliza 741 comandos diferentes.",
+      "nombre": "Explorador 59",
+      "descripcion": "Utiliza 59 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 741
+      "objetivo": 59
     },
     {
       "id": "variedad_0029",
-      "nombre": "Explorador 781",
-      "descripcion": "Utiliza 781 comandos diferentes.",
+      "nombre": "Explorador 61",
+      "descripcion": "Utiliza 61 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 781
+      "objetivo": 61
     },
     {
       "id": "variedad_0030",
-      "nombre": "Explorador 822",
-      "descripcion": "Utiliza 822 comandos diferentes.",
+      "nombre": "Explorador 63",
+      "descripcion": "Utiliza 63 comandos diferentes.",
       "categoria": "variedad",
       "tipo": "variedad",
-      "objetivo": 822
+      "objetivo": 63
     },
     {
       "id": "antiguedad_0003",
@@ -1364,16 +1364,16 @@
     },
     {
       "id": "racha_0001",
-      "nombre": "Racha de 1 días",
-      "descripcion": "Conéctate durante 1 días consecutivos.",
+      "nombre": "Racha de 1 día",
+      "descripcion": "Mantén actividad durante 1 día consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
-      "objetivo": 2
+      "objetivo": 1
     },
     {
       "id": "racha_0002",
       "nombre": "Racha de 2 días",
-      "descripcion": "Conéctate durante 2 días consecutivos.",
+      "descripcion": "Mantén actividad durante 2 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 2
@@ -1381,7 +1381,7 @@
     {
       "id": "racha_0003",
       "nombre": "Racha de 3 días",
-      "descripcion": "Conéctate durante 3 días consecutivos.",
+      "descripcion": "Mantén actividad durante 3 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 3
@@ -1389,7 +1389,7 @@
     {
       "id": "racha_0004",
       "nombre": "Racha de 4 días",
-      "descripcion": "Conéctate durante 4 días consecutivos.",
+      "descripcion": "Mantén actividad durante 4 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 4
@@ -1397,7 +1397,7 @@
     {
       "id": "racha_0005",
       "nombre": "Racha de 5 días",
-      "descripcion": "Conéctate durante 5 días consecutivos.",
+      "descripcion": "Mantén actividad durante 5 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 5
@@ -1405,7 +1405,7 @@
     {
       "id": "racha_0006",
       "nombre": "Racha de 6 días",
-      "descripcion": "Conéctate durante 6 días consecutivos.",
+      "descripcion": "Mantén actividad durante 6 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 6
@@ -1413,7 +1413,7 @@
     {
       "id": "racha_0007",
       "nombre": "Racha de 7 días",
-      "descripcion": "Conéctate durante 7 días consecutivos.",
+      "descripcion": "Mantén actividad durante 7 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 7
@@ -1421,7 +1421,7 @@
     {
       "id": "racha_0008",
       "nombre": "Racha de 8 días",
-      "descripcion": "Conéctate durante 8 días consecutivos.",
+      "descripcion": "Mantén actividad durante 8 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 8
@@ -1429,7 +1429,7 @@
     {
       "id": "racha_0009",
       "nombre": "Racha de 9 días",
-      "descripcion": "Conéctate durante 9 días consecutivos.",
+      "descripcion": "Mantén actividad durante 9 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 9
@@ -1437,7 +1437,7 @@
     {
       "id": "racha_0010",
       "nombre": "Racha de 10 días",
-      "descripcion": "Conéctate durante 10 días consecutivos.",
+      "descripcion": "Mantén actividad durante 10 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 10
@@ -1445,7 +1445,7 @@
     {
       "id": "racha_0011",
       "nombre": "Racha de 11 días",
-      "descripcion": "Conéctate durante 11 días consecutivos.",
+      "descripcion": "Mantén actividad durante 11 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 11
@@ -1453,7 +1453,7 @@
     {
       "id": "racha_0012",
       "nombre": "Racha de 12 días",
-      "descripcion": "Conéctate durante 12 días consecutivos.",
+      "descripcion": "Mantén actividad durante 12 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 12
@@ -1461,7 +1461,7 @@
     {
       "id": "racha_0013",
       "nombre": "Racha de 13 días",
-      "descripcion": "Conéctate durante 13 días consecutivos.",
+      "descripcion": "Mantén actividad durante 13 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 13
@@ -1469,7 +1469,7 @@
     {
       "id": "racha_0014",
       "nombre": "Racha de 14 días",
-      "descripcion": "Conéctate durante 14 días consecutivos.",
+      "descripcion": "Mantén actividad durante 14 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 14
@@ -1477,7 +1477,7 @@
     {
       "id": "racha_0015",
       "nombre": "Racha de 15 días",
-      "descripcion": "Conéctate durante 15 días consecutivos.",
+      "descripcion": "Mantén actividad durante 15 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 15
@@ -1485,7 +1485,7 @@
     {
       "id": "racha_0016",
       "nombre": "Racha de 16 días",
-      "descripcion": "Conéctate durante 16 días consecutivos.",
+      "descripcion": "Mantén actividad durante 16 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 16
@@ -1493,7 +1493,7 @@
     {
       "id": "racha_0017",
       "nombre": "Racha de 17 días",
-      "descripcion": "Conéctate durante 17 días consecutivos.",
+      "descripcion": "Mantén actividad durante 17 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 17
@@ -1501,7 +1501,7 @@
     {
       "id": "racha_0018",
       "nombre": "Racha de 18 días",
-      "descripcion": "Conéctate durante 18 días consecutivos.",
+      "descripcion": "Mantén actividad durante 18 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 18
@@ -1509,7 +1509,7 @@
     {
       "id": "racha_0019",
       "nombre": "Racha de 19 días",
-      "descripcion": "Conéctate durante 19 días consecutivos.",
+      "descripcion": "Mantén actividad durante 19 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 19
@@ -1517,7 +1517,7 @@
     {
       "id": "racha_0020",
       "nombre": "Racha de 20 días",
-      "descripcion": "Conéctate durante 20 días consecutivos.",
+      "descripcion": "Mantén actividad durante 20 días consecutivos.",
       "categoria": "rachas",
       "tipo": "racha",
       "objetivo": 20
@@ -1614,803 +1614,803 @@
     },
     {
       "id": "comandos_0001",
+      "nombre": "Uso constante 5",
+      "descripcion": "Ejecuta 5 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 5
+    },
+    {
+      "id": "comandos_0002",
       "nombre": "Uso constante 10",
-      "descripcion": "Utiliza 10 comandos válidos.",
+      "descripcion": "Ejecuta 10 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 10
     },
     {
-      "id": "comandos_0002",
-      "nombre": "Uso constante 28",
-      "descripcion": "Utiliza 28 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 28
-    },
-    {
       "id": "comandos_0003",
-      "nombre": "Uso constante 52",
-      "descripcion": "Utiliza 52 comandos válidos.",
+      "nombre": "Uso constante 15",
+      "descripcion": "Ejecuta 15 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 52
+      "objetivo": 15
     },
     {
       "id": "comandos_0004",
+      "nombre": "Uso constante 20",
+      "descripcion": "Ejecuta 20 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 20
+    },
+    {
+      "id": "comandos_0005",
+      "nombre": "Uso constante 25",
+      "descripcion": "Ejecuta 25 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 25
+    },
+    {
+      "id": "comandos_0006",
+      "nombre": "Uso constante 30",
+      "descripcion": "Ejecuta 30 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 30
+    },
+    {
+      "id": "comandos_0007",
+      "nombre": "Uso constante 35",
+      "descripcion": "Ejecuta 35 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 35
+    },
+    {
+      "id": "comandos_0008",
+      "nombre": "Uso constante 40",
+      "descripcion": "Ejecuta 40 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 40
+    },
+    {
+      "id": "comandos_0009",
+      "nombre": "Uso constante 45",
+      "descripcion": "Ejecuta 45 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 45
+    },
+    {
+      "id": "comandos_0010",
+      "nombre": "Uso constante 50",
+      "descripcion": "Ejecuta 50 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 50
+    },
+    {
+      "id": "comandos_0011",
+      "nombre": "Uso constante 55",
+      "descripcion": "Ejecuta 55 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 55
+    },
+    {
+      "id": "comandos_0012",
+      "nombre": "Uso constante 60",
+      "descripcion": "Ejecuta 60 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 60
+    },
+    {
+      "id": "comandos_0013",
+      "nombre": "Uso constante 65",
+      "descripcion": "Ejecuta 65 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 65
+    },
+    {
+      "id": "comandos_0014",
+      "nombre": "Uso constante 70",
+      "descripcion": "Ejecuta 70 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 70
+    },
+    {
+      "id": "comandos_0015",
+      "nombre": "Uso constante 75",
+      "descripcion": "Ejecuta 75 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 75
+    },
+    {
+      "id": "comandos_0016",
       "nombre": "Uso constante 80",
-      "descripcion": "Utiliza 80 comandos válidos.",
+      "descripcion": "Ejecuta 80 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 80
     },
     {
-      "id": "comandos_0005",
-      "nombre": "Uso constante 112",
-      "descripcion": "Utiliza 112 comandos válidos.",
+      "id": "comandos_0017",
+      "nombre": "Uso constante 85",
+      "descripcion": "Ejecuta 85 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 112
+      "objetivo": 85
     },
     {
-      "id": "comandos_0006",
-      "nombre": "Uso constante 147",
-      "descripcion": "Utiliza 147 comandos válidos.",
+      "id": "comandos_0018",
+      "nombre": "Uso constante 90",
+      "descripcion": "Ejecuta 90 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 147
+      "objetivo": 90
     },
     {
-      "id": "comandos_0007",
+      "id": "comandos_0019",
+      "nombre": "Uso constante 95",
+      "descripcion": "Ejecuta 95 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 95
+    },
+    {
+      "id": "comandos_0020",
+      "nombre": "Uso constante 100",
+      "descripcion": "Ejecuta 100 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 100
+    },
+    {
+      "id": "comandos_0021",
+      "nombre": "Uso constante 105",
+      "descripcion": "Ejecuta 105 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 105
+    },
+    {
+      "id": "comandos_0022",
+      "nombre": "Uso constante 110",
+      "descripcion": "Ejecuta 110 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 110
+    },
+    {
+      "id": "comandos_0023",
+      "nombre": "Uso constante 115",
+      "descripcion": "Ejecuta 115 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 115
+    },
+    {
+      "id": "comandos_0024",
+      "nombre": "Uso constante 120",
+      "descripcion": "Ejecuta 120 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 120
+    },
+    {
+      "id": "comandos_0025",
+      "nombre": "Uso constante 125",
+      "descripcion": "Ejecuta 125 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 125
+    },
+    {
+      "id": "comandos_0026",
+      "nombre": "Uso constante 130",
+      "descripcion": "Ejecuta 130 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 130
+    },
+    {
+      "id": "comandos_0027",
+      "nombre": "Uso constante 135",
+      "descripcion": "Ejecuta 135 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 135
+    },
+    {
+      "id": "comandos_0028",
+      "nombre": "Uso constante 140",
+      "descripcion": "Ejecuta 140 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 140
+    },
+    {
+      "id": "comandos_0029",
+      "nombre": "Uso constante 145",
+      "descripcion": "Ejecuta 145 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 145
+    },
+    {
+      "id": "comandos_0030",
+      "nombre": "Uso constante 150",
+      "descripcion": "Ejecuta 150 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 150
+    },
+    {
+      "id": "comandos_0031",
+      "nombre": "Uso constante 155",
+      "descripcion": "Ejecuta 155 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 155
+    },
+    {
+      "id": "comandos_0032",
+      "nombre": "Uso constante 160",
+      "descripcion": "Ejecuta 160 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 160
+    },
+    {
+      "id": "comandos_0033",
+      "nombre": "Uso constante 165",
+      "descripcion": "Ejecuta 165 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 165
+    },
+    {
+      "id": "comandos_0034",
+      "nombre": "Uso constante 170",
+      "descripcion": "Ejecuta 170 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 170
+    },
+    {
+      "id": "comandos_0035",
+      "nombre": "Uso constante 175",
+      "descripcion": "Ejecuta 175 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 175
+    },
+    {
+      "id": "comandos_0036",
+      "nombre": "Uso constante 180",
+      "descripcion": "Ejecuta 180 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 180
+    },
+    {
+      "id": "comandos_0037",
       "nombre": "Uso constante 185",
-      "descripcion": "Utiliza 185 comandos válidos.",
+      "descripcion": "Ejecuta 185 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 185
     },
     {
-      "id": "comandos_0008",
-      "nombre": "Uso constante 226",
-      "descripcion": "Utiliza 226 comandos válidos.",
+      "id": "comandos_0038",
+      "nombre": "Uso constante 190",
+      "descripcion": "Ejecuta 190 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 226
+      "objetivo": 190
     },
     {
-      "id": "comandos_0009",
+      "id": "comandos_0039",
+      "nombre": "Uso constante 195",
+      "descripcion": "Ejecuta 195 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 195
+    },
+    {
+      "id": "comandos_0040",
+      "nombre": "Uso constante 200",
+      "descripcion": "Ejecuta 200 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 200
+    },
+    {
+      "id": "comandos_0041",
+      "nombre": "Uso constante 205",
+      "descripcion": "Ejecuta 205 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 205
+    },
+    {
+      "id": "comandos_0042",
+      "nombre": "Uso constante 210",
+      "descripcion": "Ejecuta 210 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 210
+    },
+    {
+      "id": "comandos_0043",
+      "nombre": "Uso constante 215",
+      "descripcion": "Ejecuta 215 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 215
+    },
+    {
+      "id": "comandos_0044",
+      "nombre": "Uso constante 220",
+      "descripcion": "Ejecuta 220 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 220
+    },
+    {
+      "id": "comandos_0045",
+      "nombre": "Uso constante 225",
+      "descripcion": "Ejecuta 225 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 225
+    },
+    {
+      "id": "comandos_0046",
+      "nombre": "Uso constante 230",
+      "descripcion": "Ejecuta 230 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 230
+    },
+    {
+      "id": "comandos_0047",
+      "nombre": "Uso constante 235",
+      "descripcion": "Ejecuta 235 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 235
+    },
+    {
+      "id": "comandos_0048",
+      "nombre": "Uso constante 240",
+      "descripcion": "Ejecuta 240 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 240
+    },
+    {
+      "id": "comandos_0049",
+      "nombre": "Uso constante 245",
+      "descripcion": "Ejecuta 245 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 245
+    },
+    {
+      "id": "comandos_0050",
+      "nombre": "Uso constante 250",
+      "descripcion": "Ejecuta 250 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 250
+    },
+    {
+      "id": "comandos_0051",
+      "nombre": "Uso constante 255",
+      "descripcion": "Ejecuta 255 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 255
+    },
+    {
+      "id": "comandos_0052",
+      "nombre": "Uso constante 260",
+      "descripcion": "Ejecuta 260 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 260
+    },
+    {
+      "id": "comandos_0053",
+      "nombre": "Uso constante 265",
+      "descripcion": "Ejecuta 265 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 265
+    },
+    {
+      "id": "comandos_0054",
       "nombre": "Uso constante 270",
-      "descripcion": "Utiliza 270 comandos válidos.",
+      "descripcion": "Ejecuta 270 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 270
     },
     {
-      "id": "comandos_0010",
-      "nombre": "Uso constante 316",
-      "descripcion": "Utiliza 316 comandos válidos.",
+      "id": "comandos_0055",
+      "nombre": "Uso constante 275",
+      "descripcion": "Ejecuta 275 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 316
+      "objetivo": 275
     },
     {
-      "id": "comandos_0011",
+      "id": "comandos_0056",
+      "nombre": "Uso constante 280",
+      "descripcion": "Ejecuta 280 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 280
+    },
+    {
+      "id": "comandos_0057",
+      "nombre": "Uso constante 285",
+      "descripcion": "Ejecuta 285 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 285
+    },
+    {
+      "id": "comandos_0058",
+      "nombre": "Uso constante 290",
+      "descripcion": "Ejecuta 290 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 290
+    },
+    {
+      "id": "comandos_0059",
+      "nombre": "Uso constante 295",
+      "descripcion": "Ejecuta 295 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 295
+    },
+    {
+      "id": "comandos_0060",
+      "nombre": "Uso constante 300",
+      "descripcion": "Ejecuta 300 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 300
+    },
+    {
+      "id": "comandos_0061",
+      "nombre": "Uso constante 305",
+      "descripcion": "Ejecuta 305 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 305
+    },
+    {
+      "id": "comandos_0062",
+      "nombre": "Uso constante 310",
+      "descripcion": "Ejecuta 310 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 310
+    },
+    {
+      "id": "comandos_0063",
+      "nombre": "Uso constante 315",
+      "descripcion": "Ejecuta 315 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 315
+    },
+    {
+      "id": "comandos_0064",
+      "nombre": "Uso constante 320",
+      "descripcion": "Ejecuta 320 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 320
+    },
+    {
+      "id": "comandos_0065",
+      "nombre": "Uso constante 325",
+      "descripcion": "Ejecuta 325 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 325
+    },
+    {
+      "id": "comandos_0066",
+      "nombre": "Uso constante 330",
+      "descripcion": "Ejecuta 330 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 330
+    },
+    {
+      "id": "comandos_0067",
+      "nombre": "Uso constante 335",
+      "descripcion": "Ejecuta 335 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 335
+    },
+    {
+      "id": "comandos_0068",
+      "nombre": "Uso constante 340",
+      "descripcion": "Ejecuta 340 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 340
+    },
+    {
+      "id": "comandos_0069",
+      "nombre": "Uso constante 345",
+      "descripcion": "Ejecuta 345 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 345
+    },
+    {
+      "id": "comandos_0070",
+      "nombre": "Uso constante 350",
+      "descripcion": "Ejecuta 350 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 350
+    },
+    {
+      "id": "comandos_0071",
+      "nombre": "Uso constante 355",
+      "descripcion": "Ejecuta 355 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 355
+    },
+    {
+      "id": "comandos_0072",
+      "nombre": "Uso constante 360",
+      "descripcion": "Ejecuta 360 comandos correctamente.",
+      "categoria": "comandos",
+      "tipo": "comandos",
+      "objetivo": 360
+    },
+    {
+      "id": "comandos_0073",
       "nombre": "Uso constante 365",
-      "descripcion": "Utiliza 365 comandos válidos.",
+      "descripcion": "Ejecuta 365 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
       "objetivo": 365
     },
     {
-      "id": "comandos_0012",
-      "nombre": "Uso constante 416",
-      "descripcion": "Utiliza 416 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 416
-    },
-    {
-      "id": "comandos_0013",
-      "nombre": "Uso constante 469",
-      "descripcion": "Utiliza 469 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 469
-    },
-    {
-      "id": "comandos_0014",
-      "nombre": "Uso constante 524",
-      "descripcion": "Utiliza 524 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 524
-    },
-    {
-      "id": "comandos_0015",
-      "nombre": "Uso constante 581",
-      "descripcion": "Utiliza 581 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 581
-    },
-    {
-      "id": "comandos_0016",
-      "nombre": "Uso constante 640",
-      "descripcion": "Utiliza 640 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 640
-    },
-    {
-      "id": "comandos_0017",
-      "nombre": "Uso constante 701",
-      "descripcion": "Utiliza 701 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 701
-    },
-    {
-      "id": "comandos_0018",
-      "nombre": "Uso constante 764",
-      "descripcion": "Utiliza 764 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 764
-    },
-    {
-      "id": "comandos_0019",
-      "nombre": "Uso constante 828",
-      "descripcion": "Utiliza 828 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 828
-    },
-    {
-      "id": "comandos_0020",
-      "nombre": "Uso constante 894",
-      "descripcion": "Utiliza 894 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 894
-    },
-    {
-      "id": "comandos_0021",
-      "nombre": "Uso constante 962",
-      "descripcion": "Utiliza 962 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 962
-    },
-    {
-      "id": "comandos_0022",
-      "nombre": "Uso constante 1032",
-      "descripcion": "Utiliza 1032 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1032
-    },
-    {
-      "id": "comandos_0023",
-      "nombre": "Uso constante 1103",
-      "descripcion": "Utiliza 1103 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1103
-    },
-    {
-      "id": "comandos_0024",
-      "nombre": "Uso constante 1176",
-      "descripcion": "Utiliza 1176 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1176
-    },
-    {
-      "id": "comandos_0025",
-      "nombre": "Uso constante 1250",
-      "descripcion": "Utiliza 1250 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1250
-    },
-    {
-      "id": "comandos_0026",
-      "nombre": "Uso constante 1326",
-      "descripcion": "Utiliza 1326 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1326
-    },
-    {
-      "id": "comandos_0027",
-      "nombre": "Uso constante 1403",
-      "descripcion": "Utiliza 1403 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1403
-    },
-    {
-      "id": "comandos_0028",
-      "nombre": "Uso constante 1482",
-      "descripcion": "Utiliza 1482 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1482
-    },
-    {
-      "id": "comandos_0029",
-      "nombre": "Uso constante 1562",
-      "descripcion": "Utiliza 1562 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1562
-    },
-    {
-      "id": "comandos_0030",
-      "nombre": "Uso constante 1643",
-      "descripcion": "Utiliza 1643 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1643
-    },
-    {
-      "id": "comandos_0031",
-      "nombre": "Uso constante 1726",
-      "descripcion": "Utiliza 1726 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1726
-    },
-    {
-      "id": "comandos_0032",
-      "nombre": "Uso constante 1810",
-      "descripcion": "Utiliza 1810 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1810
-    },
-    {
-      "id": "comandos_0033",
-      "nombre": "Uso constante 1896",
-      "descripcion": "Utiliza 1896 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1896
-    },
-    {
-      "id": "comandos_0034",
-      "nombre": "Uso constante 1983",
-      "descripcion": "Utiliza 1983 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 1983
-    },
-    {
-      "id": "comandos_0035",
-      "nombre": "Uso constante 2071",
-      "descripcion": "Utiliza 2071 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2071
-    },
-    {
-      "id": "comandos_0036",
-      "nombre": "Uso constante 2160",
-      "descripcion": "Utiliza 2160 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2160
-    },
-    {
-      "id": "comandos_0037",
-      "nombre": "Uso constante 2251",
-      "descripcion": "Utiliza 2251 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2251
-    },
-    {
-      "id": "comandos_0038",
-      "nombre": "Uso constante 2342",
-      "descripcion": "Utiliza 2342 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2342
-    },
-    {
-      "id": "comandos_0039",
-      "nombre": "Uso constante 2436",
-      "descripcion": "Utiliza 2436 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2436
-    },
-    {
-      "id": "comandos_0040",
-      "nombre": "Uso constante 2530",
-      "descripcion": "Utiliza 2530 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2530
-    },
-    {
-      "id": "comandos_0041",
-      "nombre": "Uso constante 2625",
-      "descripcion": "Utiliza 2625 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2625
-    },
-    {
-      "id": "comandos_0042",
-      "nombre": "Uso constante 2722",
-      "descripcion": "Utiliza 2722 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2722
-    },
-    {
-      "id": "comandos_0043",
-      "nombre": "Uso constante 2820",
-      "descripcion": "Utiliza 2820 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2820
-    },
-    {
-      "id": "comandos_0044",
-      "nombre": "Uso constante 2919",
-      "descripcion": "Utiliza 2919 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 2919
-    },
-    {
-      "id": "comandos_0045",
-      "nombre": "Uso constante 3019",
-      "descripcion": "Utiliza 3019 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3019
-    },
-    {
-      "id": "comandos_0046",
-      "nombre": "Uso constante 3120",
-      "descripcion": "Utiliza 3120 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3120
-    },
-    {
-      "id": "comandos_0047",
-      "nombre": "Uso constante 3222",
-      "descripcion": "Utiliza 3222 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3222
-    },
-    {
-      "id": "comandos_0048",
-      "nombre": "Uso constante 3326",
-      "descripcion": "Utiliza 3326 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3326
-    },
-    {
-      "id": "comandos_0049",
-      "nombre": "Uso constante 3430",
-      "descripcion": "Utiliza 3430 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3430
-    },
-    {
-      "id": "comandos_0050",
-      "nombre": "Uso constante 3536",
-      "descripcion": "Utiliza 3536 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3536
-    },
-    {
-      "id": "comandos_0051",
-      "nombre": "Uso constante 3642",
-      "descripcion": "Utiliza 3642 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3642
-    },
-    {
-      "id": "comandos_0052",
-      "nombre": "Uso constante 3750",
-      "descripcion": "Utiliza 3750 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3750
-    },
-    {
-      "id": "comandos_0053",
-      "nombre": "Uso constante 3858",
-      "descripcion": "Utiliza 3858 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3858
-    },
-    {
-      "id": "comandos_0054",
-      "nombre": "Uso constante 3968",
-      "descripcion": "Utiliza 3968 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 3968
-    },
-    {
-      "id": "comandos_0055",
-      "nombre": "Uso constante 4079",
-      "descripcion": "Utiliza 4079 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4079
-    },
-    {
-      "id": "comandos_0056",
-      "nombre": "Uso constante 4191",
-      "descripcion": "Utiliza 4191 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4191
-    },
-    {
-      "id": "comandos_0057",
-      "nombre": "Uso constante 4303",
-      "descripcion": "Utiliza 4303 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4303
-    },
-    {
-      "id": "comandos_0058",
-      "nombre": "Uso constante 4417",
-      "descripcion": "Utiliza 4417 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4417
-    },
-    {
-      "id": "comandos_0059",
-      "nombre": "Uso constante 4532",
-      "descripcion": "Utiliza 4532 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4532
-    },
-    {
-      "id": "comandos_0060",
-      "nombre": "Uso constante 4648",
-      "descripcion": "Utiliza 4648 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4648
-    },
-    {
-      "id": "comandos_0061",
-      "nombre": "Uso constante 4764",
-      "descripcion": "Utiliza 4764 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4764
-    },
-    {
-      "id": "comandos_0062",
-      "nombre": "Uso constante 4882",
-      "descripcion": "Utiliza 4882 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 4882
-    },
-    {
-      "id": "comandos_0063",
-      "nombre": "Uso constante 5000",
-      "descripcion": "Utiliza 5000 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5000
-    },
-    {
-      "id": "comandos_0064",
-      "nombre": "Uso constante 5120",
-      "descripcion": "Utiliza 5120 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5120
-    },
-    {
-      "id": "comandos_0065",
-      "nombre": "Uso constante 5240",
-      "descripcion": "Utiliza 5240 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5240
-    },
-    {
-      "id": "comandos_0066",
-      "nombre": "Uso constante 5362",
-      "descripcion": "Utiliza 5362 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5362
-    },
-    {
-      "id": "comandos_0067",
-      "nombre": "Uso constante 5484",
-      "descripcion": "Utiliza 5484 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5484
-    },
-    {
-      "id": "comandos_0068",
-      "nombre": "Uso constante 5607",
-      "descripcion": "Utiliza 5607 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5607
-    },
-    {
-      "id": "comandos_0069",
-      "nombre": "Uso constante 5732",
-      "descripcion": "Utiliza 5732 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5732
-    },
-    {
-      "id": "comandos_0070",
-      "nombre": "Uso constante 5857",
-      "descripcion": "Utiliza 5857 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5857
-    },
-    {
-      "id": "comandos_0071",
-      "nombre": "Uso constante 5983",
-      "descripcion": "Utiliza 5983 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 5983
-    },
-    {
-      "id": "comandos_0072",
-      "nombre": "Uso constante 6109",
-      "descripcion": "Utiliza 6109 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 6109
-    },
-    {
-      "id": "comandos_0073",
-      "nombre": "Uso constante 6237",
-      "descripcion": "Utiliza 6237 comandos válidos.",
-      "categoria": "comandos",
-      "tipo": "comandos",
-      "objetivo": 6237
-    },
-    {
       "id": "comandos_0074",
-      "nombre": "Uso constante 6366",
-      "descripcion": "Utiliza 6366 comandos válidos.",
+      "nombre": "Uso constante 370",
+      "descripcion": "Ejecuta 370 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 6366
+      "objetivo": 370
     },
     {
       "id": "comandos_0075",
-      "nombre": "Uso constante 6495",
-      "descripcion": "Utiliza 6495 comandos válidos.",
+      "nombre": "Uso constante 375",
+      "descripcion": "Ejecuta 375 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 6495
+      "objetivo": 375
     },
     {
       "id": "comandos_0076",
-      "nombre": "Uso constante 6626",
-      "descripcion": "Utiliza 6626 comandos válidos.",
+      "nombre": "Uso constante 380",
+      "descripcion": "Ejecuta 380 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 6626
+      "objetivo": 380
     },
     {
       "id": "comandos_0077",
-      "nombre": "Uso constante 6757",
-      "descripcion": "Utiliza 6757 comandos válidos.",
+      "nombre": "Uso constante 385",
+      "descripcion": "Ejecuta 385 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 6757
+      "objetivo": 385
     },
     {
       "id": "comandos_0078",
-      "nombre": "Uso constante 6889",
-      "descripcion": "Utiliza 6889 comandos válidos.",
+      "nombre": "Uso constante 390",
+      "descripcion": "Ejecuta 390 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 6889
+      "objetivo": 390
     },
     {
       "id": "comandos_0079",
-      "nombre": "Uso constante 7022",
-      "descripcion": "Utiliza 7022 comandos válidos.",
+      "nombre": "Uso constante 395",
+      "descripcion": "Ejecuta 395 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 7022
+      "objetivo": 395
     },
     {
       "id": "comandos_0080",
-      "nombre": "Uso constante 7155",
-      "descripcion": "Utiliza 7155 comandos válidos.",
+      "nombre": "Uso constante 400",
+      "descripcion": "Ejecuta 400 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 7155
+      "objetivo": 400
     },
     {
       "id": "comandos_0081",
-      "nombre": "Uso constante 7290",
-      "descripcion": "Utiliza 7290 comandos válidos.",
+      "nombre": "Uso constante 405",
+      "descripcion": "Ejecuta 405 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 7290
+      "objetivo": 405
     },
     {
       "id": "comandos_0082",
-      "nombre": "Uso constante 7425",
-      "descripcion": "Utiliza 7425 comandos válidos.",
+      "nombre": "Uso constante 410",
+      "descripcion": "Ejecuta 410 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 7425
+      "objetivo": 410
     },
     {
       "id": "comandos_0083",
-      "nombre": "Uso constante 7562",
-      "descripcion": "Utiliza 7562 comandos válidos.",
+      "nombre": "Uso constante 415",
+      "descripcion": "Ejecuta 415 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 7562
+      "objetivo": 415
     },
     {
       "id": "comandos_0084",
-      "nombre": "Uso constante 7699",
-      "descripcion": "Utiliza 7699 comandos válidos.",
+      "nombre": "Uso constante 420",
+      "descripcion": "Ejecuta 420 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 7699
+      "objetivo": 420
     },
     {
       "id": "comandos_0085",
-      "nombre": "Uso constante 7837",
-      "descripcion": "Utiliza 7837 comandos válidos.",
+      "nombre": "Uso constante 425",
+      "descripcion": "Ejecuta 425 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 7837
+      "objetivo": 425
     },
     {
       "id": "comandos_0086",
-      "nombre": "Uso constante 7975",
-      "descripcion": "Utiliza 7975 comandos válidos.",
+      "nombre": "Uso constante 430",
+      "descripcion": "Ejecuta 430 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 7975
+      "objetivo": 430
     },
     {
       "id": "comandos_0087",
-      "nombre": "Uso constante 8115",
-      "descripcion": "Utiliza 8115 comandos válidos.",
+      "nombre": "Uso constante 435",
+      "descripcion": "Ejecuta 435 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 8115
+      "objetivo": 435
     },
     {
       "id": "comandos_0088",
-      "nombre": "Uso constante 8255",
-      "descripcion": "Utiliza 8255 comandos válidos.",
+      "nombre": "Uso constante 440",
+      "descripcion": "Ejecuta 440 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 8255
+      "objetivo": 440
     },
     {
       "id": "comandos_0089",
-      "nombre": "Uso constante 8396",
-      "descripcion": "Utiliza 8396 comandos válidos.",
+      "nombre": "Uso constante 445",
+      "descripcion": "Ejecuta 445 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 8396
+      "objetivo": 445
     },
     {
       "id": "comandos_0090",
-      "nombre": "Uso constante 8538",
-      "descripcion": "Utiliza 8538 comandos válidos.",
+      "nombre": "Uso constante 450",
+      "descripcion": "Ejecuta 450 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 8538
+      "objetivo": 450
     },
     {
       "id": "comandos_0091",
-      "nombre": "Uso constante 8681",
-      "descripcion": "Utiliza 8681 comandos válidos.",
+      "nombre": "Uso constante 455",
+      "descripcion": "Ejecuta 455 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 8681
+      "objetivo": 455
     },
     {
       "id": "comandos_0092",
-      "nombre": "Uso constante 8824",
-      "descripcion": "Utiliza 8824 comandos válidos.",
+      "nombre": "Uso constante 460",
+      "descripcion": "Ejecuta 460 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 8824
+      "objetivo": 460
     },
     {
       "id": "comandos_0093",
-      "nombre": "Uso constante 8969",
-      "descripcion": "Utiliza 8969 comandos válidos.",
+      "nombre": "Uso constante 465",
+      "descripcion": "Ejecuta 465 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 8969
+      "objetivo": 465
     },
     {
       "id": "comandos_0094",
-      "nombre": "Uso constante 9114",
-      "descripcion": "Utiliza 9114 comandos válidos.",
+      "nombre": "Uso constante 470",
+      "descripcion": "Ejecuta 470 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 9114
+      "objetivo": 470
     },
     {
       "id": "comandos_0095",
-      "nombre": "Uso constante 9259",
-      "descripcion": "Utiliza 9259 comandos válidos.",
+      "nombre": "Uso constante 475",
+      "descripcion": "Ejecuta 475 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 9259
+      "objetivo": 475
     },
     {
       "id": "comandos_0096",
-      "nombre": "Uso constante 9406",
-      "descripcion": "Utiliza 9406 comandos válidos.",
+      "nombre": "Uso constante 480",
+      "descripcion": "Ejecuta 480 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 9406
+      "objetivo": 480
     },
     {
       "id": "comandos_0097",
-      "nombre": "Uso constante 9553",
-      "descripcion": "Utiliza 9553 comandos válidos.",
+      "nombre": "Uso constante 485",
+      "descripcion": "Ejecuta 485 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 9553
+      "objetivo": 485
     },
     {
       "id": "comandos_0098",
-      "nombre": "Uso constante 9702",
-      "descripcion": "Utiliza 9702 comandos válidos.",
+      "nombre": "Uso constante 490",
+      "descripcion": "Ejecuta 490 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 9702
+      "objetivo": 490
     },
     {
       "id": "comandos_0099",
-      "nombre": "Uso constante 9850",
-      "descripcion": "Utiliza 9850 comandos válidos.",
+      "nombre": "Uso constante 495",
+      "descripcion": "Ejecuta 495 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 9850
+      "objetivo": 495
     },
     {
       "id": "comandos_0100",
-      "nombre": "Uso constante 10000",
-      "descripcion": "Utiliza 10000 comandos válidos.",
+      "nombre": "Uso constante 500",
+      "descripcion": "Ejecuta 500 comandos correctamente.",
       "categoria": "comandos",
       "tipo": "comandos",
-      "objetivo": 10000
+      "objetivo": 500
     }
   ]
 }
