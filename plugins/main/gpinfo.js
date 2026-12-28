@@ -1,4 +1,5 @@
 import { loadGroupConfig, saveGroupConfig } from '../../system/groupConfig.js';
+import { loadGroupPrimary } from '../../system/groupPrimary.js';
 
 const options = [
     { key: 'bot', title: 'Bot', label: 'Bot', description: 'Permite o pausa los comandos del bot' },
@@ -33,11 +34,16 @@ async function sendInfo(msg, context, settings, metadata, isAdmin) {
     const chatId = msg.key.remoteJid;
     const description = metadata.desc || 'Sin descripción';
     const subject = metadata.subject || 'Grupo';
+    const primary = await loadGroupPrimary(chatId);
+    const primaryNumber = String(primary?.number || '').replace(/\D/g, '');
+    const primaryJid = primaryNumber ? `${primaryNumber}@s.whatsapp.net` : '';
+    const primaryLine = primaryJid ? `║『✧』 *Primary:* @${primaryNumber}` : '║『✧』 *Primary:* no definido';
     const lines = [
         '╭─◢ *INFO-GRUPO* ◣',
         '║『❀』Toda la configuración',
         '║『✧』 y ajustes del grupo aquí.',
         '║『✿』 *Configuraciones del grupo:*',
+        primaryLine,
         ...displayOptions.map(item => `║『✿』 *${item.label}* ${item.available === false ? '『✖️』' : mark(settings[item.key])}`),
         '║',
         '╰────',
@@ -70,7 +76,7 @@ async function sendInfo(msg, context, settings, metadata, isAdmin) {
         },
     };
     if (image) content.interactive.header = { title: subject, image: { url: image } };
-    await context.conn.sendMessage(chatId, content, { quoted: msg });
+    await context.conn.sendMessage(chatId, content, { quoted: msg, mentions: primaryJid ? [primaryJid] : [] });
 }
 
 const handler = async (msg, context) => {
@@ -113,8 +119,8 @@ const handler = async (msg, context) => {
     });
 };
 
-handler.command = ['gpinfo'];
+handler.command = ['gpinfo', 'grupoinfo'];
 handler.tags = ['group'];
-handler.help = ['gpinfo'];
+handler.help = ['gpinfo', 'grupoinfo'];
 handler.description = 'Muestra y configura los ajustes de este grupo';
 export default handler;
