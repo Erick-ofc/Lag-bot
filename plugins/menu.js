@@ -182,16 +182,16 @@ const handler = async (msg, {
         }
 
         return await conn.sendMessage(chatId, {
-            text: page === 1
-                ? 'Selecciona una opción para explorar el menú:'
-                : `Categorías del menú · Página ${page}`,
-            title: botName,
-            footer: 'Powered by Lag System',
-            buttonText: 'Seleccionar categoría',
-            sections: [{
-                title: 'Categorías disponibles',
-                rows,
-            }],
+            list: {
+                body: `${menuHeader}\\n© Locos y asociados\\nPowered by lag system`,
+                title: botName,
+                footer: 'Powered by Lag System',
+                buttonText: 'Seleccionar categoría',
+                sections: [{
+                    title: 'Categorías disponibles',
+                    rows,
+                }],
+            },
         }, { quoted: msg });
     } catch (error) {
         console.error('[LAG BOT] No se pudo enviar el menú de lista:', error);
