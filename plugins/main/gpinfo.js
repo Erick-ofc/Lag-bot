@@ -51,7 +51,7 @@ async function sendInfo(msg, context, settings, metadata, isAdmin) {
         description,
     ];
     const text = lines.join('\n');
-    if (!isAdmin) return context.conn.sendMessage(chatId, { text }, { quoted: msg });
+    if (!isAdmin) return context.conn.sendMessage(chatId, { text, mentions: primaryJid ? [primaryJid] : [] }, { quoted: msg });
 
     let image;
     try { image = await context.conn.profilePictureUrl(chatId, 'image'); } catch {}
