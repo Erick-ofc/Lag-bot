@@ -1,5 +1,4 @@
 import { getEconomy, economyDisabled } from "./storage.js";
-import { tag } from "./lidResolver.js";
 
 const handler = async (message, ctx) => {
   const eco = await getEconomy(message, ctx);
