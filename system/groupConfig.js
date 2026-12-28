@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../storage/sesiones/', import.meta.url));
-const defaults = Object.freeze({ bot: true, onlyadmin: false, antilink: true });
+const defaults = Object.freeze({ bot: true, onlyadmin: false, antilink: true, economy: true });
 
 function sessionParts(tipo, sessionId) {
     const type = ({ Principal: 'principal', principal: 'principal', Main: 'main', main: 'main', Sub: 'subbots', subbots: 'subbots', Prem: 'premium', premium: 'premium' })[tipo] || 'principal';
