@@ -147,56 +147,56 @@ const handler = async (msg, {
         return sendText('《✧》 Esa página del menú no existe. Escribe .menu para volver al inicio.');
     }
 
-    const rows = [{
-        title: 'Menú completo',
-        description: 'Ver todos los comandos y categorías',
+    // Native Flow usa quick_reply: son botones visibles dentro del mismo mensaje.
+    // Se limita a 10 botones por mensaje para mantener compatibilidad.
+    const buttons = [{
+        type: 'quick_reply',
         id: `${prefix}menu completo`,
-    }, ...pageCategories.map(([key, entries]) => ({
-        title: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
-        description: `${entries.length} ${entries.length === 1 ? 'comando' : 'comandos'}`,
+        text: 'Menú completo',
+    }, ...pageCategories.map(([key]) => ({
+        type: 'quick_reply',
         id: `${prefix}menu categoria ${clean(key)}`,
+        text: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
     }))];
 
     if (start + pageSize < categories.length) {
-        rows.push({
-            title: 'Siguiente página',
-            description: 'Ver más categorías',
+        buttons.push({
+            type: 'quick_reply',
             id: `${prefix}menu pagina ${page + 1}`,
+            text: 'Siguiente página',
         });
     } else if (page > 1) {
-        rows.push({
-            title: 'Página anterior',
-            description: 'Volver a las categorías anteriores',
+        buttons.push({
+            type: 'quick_reply',
             id: `${prefix}menu pagina ${page - 1}`,
+            text: 'Página anterior',
         });
     }
 
-    try {
-        // El mensaje de lista clásico es más compatible que single_select native-flow
-        // y sus respuestas llegan como listResponseMessage.
-        if (config.banner && page === 1) {
-            await conn.sendMessage(chatId, {
-                image: { url: config.banner },
-                caption: `${menuHeader}\n© Locos y asociados\nPowered by lag system`,
-            }, { quoted: msg });
-        }
-
-        return await conn.sendMessage(chatId, {
-            list: {
-                body: `${menuHeader}\\n© Locos y asociados\\nPowered by lag system`,
-                title: botName,
-                footer: 'Powered by Lag System',
-                buttonText: 'Seleccionar categoría',
-                sections: [{
-                    title: 'Categorías disponibles',
-                    rows,
-                }],
+    const interactive = {
+        interactive: {
+            body: `${menuHeader}\\n© Locos y asociados\\nSelecciona una categoría:`,
+            footer: 'Powered by Lag System',
+            nativeFlow: {
+                buttons,
+                messageVersion: 1,
             },
-        }, { quoted: msg });
+        },
+    };
+
+    if (config.banner) {
+        interactive.interactive.header = {
+            title: botName,
+            image: { url: config.banner },
+        };
+    }
+
+    try {
+        return await conn.sendMessage(chatId, interactive, { quoted: msg });
     } catch (error) {
-        console.error('[LAG BOT] No se pudo enviar el menú de lista:', error);
+        console.error('[LAG BOT] No se pudo enviar el menú con botones:', error);
         return sendText(
-            `${menuHeader}\n© Locos y asociados\nPowered by lag system\n\nEscribe .menu completo para ver todos los comandos.`
+            `${menuHeader}\\n© Locos y asociados\\nPowered by lag system\\n\\nEscribe .menu completo para ver todos los comandos.`
         );
     }
 };
