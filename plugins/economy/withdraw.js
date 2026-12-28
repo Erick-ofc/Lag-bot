@@ -1,49 +1,21 @@
-import db from './runtime.js';
-const definition = {
-  command: ['withdraw', 'with', 'retirar'],
-  category: 'economy',
-  description: 'Retirar tus coins del banco.',
-  run: async ({ msg, sock, args, usedPrefix, command }) => {
-    const chatId = msg.chat;
-    const senderId = msg.sender;
-    const chatData = db.getChat(chatId);
-    if (chatData.adminonly || !chatData.economy) {
-      return msg.reply(`ꕥ Los comandos de *Economía* están desactivados en este grupo.\n\nUn *administrador* puede activarlos con el comando:\n» *${usedPrefix}economy on*`);
+import { getEconomy, economyDisabled } from './storage.js';
+
+const handler = async (message, ctx) => {
+    const eco = await getEconomy(message, ctx);
+    if (await economyDisabled(eco)) return;
+    const raw = String(eco.args[0] || '').toLowerCase();
+    const user = eco.user;
+    const amount = raw === 'all' ? (user.bank || 0) : Number.parseInt(raw, 10);
+    if (!Number.isSafeInteger(amount) || amount <= 0 || amount > (user.bank || 0)) {
+        return eco.reply(`《✧》 Cantidad inválida. Tienes *¥${(user.bank || 0).toLocaleString()} ${eco.currency}* en el banco.\nUso: ${eco.prefix}withdraw cantidad | all`);
     }
-    const botId = sock.user.id.split(':')[0] + '@s.whatsapp.net';
-    const botSettings = db.getSettings(botId);
-    const currency = botSettings.currency;
-    const user = db.getChatUser(chatId, senderId);
-    if (!args[0]) {
-      return msg.reply(`《✧》 Ingresa la cantidad de *${currency}* que quieras retirar.`);
-    }
-    if (args[0].toLowerCase() === 'all') {
-      if ((user.bank || 0) <= 0) {
-        return msg.reply(`No tienes suficientes *${currency}* en tu Banco para poder retirar.`);
-      }
-      const amount = user.bank;
-      db.setChatUser(chatId, senderId, 'bank', 0);
-      db.setChatUser(chatId, senderId, 'coins', (user.coins || 0) + amount);
-      return msg.reply(`✎ Has retirado *¥${amount.toLocaleString()} ${currency}* del banco.`);
-    }
-    const count = parseInt(args[0]);
-    if (isNaN(count) || count < 1) {
-      return msg.reply(`《✧》 Debes retirar una cantidad válida.\n > Ejemplo 1 » *${usedPrefix + command} 25000*\n> Ejemplo 2 » *${usedPrefix + command} all*`);
-    }
-    if ((user.bank || 0) < count) {
-      return msg.reply(`《✧》 No tienes suficientes *${currency}* en tu banco para retirar esa cantidad.\n> Solo tienes *¥${(user.bank || 0).toLocaleString()} ${currency}* en tu cuenta.`);
-    }
-    db.setChatUser(chatId, senderId, 'bank', user.bank - count);
-    db.setChatUser(chatId, senderId, 'coins', (user.coins || 0) + count);
-    await msg.reply(`✎ Has retirado *¥${count.toLocaleString()} ${currency}* del banco.`);
-  }
+    user.bank = (user.bank || 0) - amount;
+    user.coins = (user.coins || 0) + amount;
+    await eco.save();
+    return eco.reply(`✎ Has retirado *¥${amount.toLocaleString()} ${eco.currency}* del banco.`);
 };
-
-import { runLegacyEconomyPlugin } from './runtime.js';
-
-const handler = async (message, context) => runLegacyEconomyPlugin(definition, message, context);
-handler.command = definition.command || [];
-handler.help = definition.command || [];
-handler.tags = [definition.category || 'economy'];
-handler.description = definition.description || 'Comando de economía.';
+handler.command = ['withdraw', 'with', 'retirar'];
+handler.help = ['withdraw cantidad', 'withdraw all'];
+handler.tags = ['economy'];
+handler.description = 'Retirar tus monedas del banco.';
 export default handler;
