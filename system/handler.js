@@ -84,7 +84,8 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
     if (!chatId || !userJid) return;
 
     const catalog = await getCatalog();
-    const total = Object.keys(progress.logros || {}).length;
+    const validAchievementIds = new Set(catalog.map(item => item.id));
+    const total = Object.keys(progress.logros || {}).filter(id => validAchievementIds.has(id)).length;
     const remaining = Math.max(0, catalog.length - total);
     const names = unlocked.map(item => `⇝ ${item.nombre}`);
     const text = [
