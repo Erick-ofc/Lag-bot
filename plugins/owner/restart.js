@@ -7,7 +7,7 @@ const handler = async (msg, { conn, isOwner }) => {
     // Se valida al usuario que envía el comando, incluso si llegó desde un botón.
     if (!isOwner) {
         return conn.sendMessage(chatId, {
-            text: '《✧》 Este comando es solo para owners.\\n> Usa *.menu* si quieres ver los comandos que sí puedes usar'
+            text: '《✧》 Este comando es solo para owners.\n> Usa *.menu* si quieres ver los comandos que sí puedes usar'
         }, { quoted: msg });
     }
 
