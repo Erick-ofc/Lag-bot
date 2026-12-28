@@ -78,9 +78,30 @@ function getMessageText(message) {
         || '';
 }
 
-async function notifyUnlocked(sock, message, unlocked, progress) {
+function getBotSessionKey(botConfig = {}) {
+    const type = botConfig.tipo === 'Principal' ? 'principal'
+        : botConfig.tipo === 'Main' ? 'main'
+            : botConfig.tipo === 'Sub' ? 'subbots'
+                : 'premium';
+    return `${type}:${botConfig.sessionId || 'principal'}`;
+}
+
+async function isPrimaryAchievementNotifier(chatId, botConfig) {
+    if (!String(chatId || '').endsWith('@g.us')) return true;
+    try {
+        const primary = await loadGroupPrimary(chatId);
+        // Sin una selección explícita, se conserva el comportamiento anterior.
+        return !primary || primary.sessionKey === getBotSessionKey(botConfig);
+    } catch (error) {
+        console.error('[LAG BOT] No se pudo comprobar el bot primario para el aviso de logros:', error);
+        return false;
+    }
+}
+
+async function notifyUnlocked(sock, message, unlocked, progress, botConfig) {
     if (!unlocked?.length) return;
     const chatId = message.key.remoteJid;
+    if (!await isPrimaryAchievementNotifier(chatId, botConfig)) return;
     const userJid = message.key.participant || chatId;
     if (!chatId || !userJid) return;
 
@@ -133,12 +154,12 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
     }
 }
 
-async function recordPassiveActivity(sock, message) {
+async function recordPassiveActivity(sock, message, botConfig) {
     if (message.key?.fromMe) return;
     try {
         const result = await recordActivity(message, null);
         if (result?.unlocked?.length) {
-            await notifyUnlocked(createCommandConnection(sock, botConfig), message, result.unlocked, result.progress);
+            await notifyUnlocked(createCommandConnection(sock, botConfig), message, result.unlocked, result.progress, botConfig);
         }
     } catch (error) {
         console.error('[LAG BOT] Error registrando actividad para logros:', error);
@@ -306,7 +327,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         });
         if (promptHandled) {
             await recordSessionLog({ kind: 'message_ignored', status: 'processed', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: messageDetail, reason: 'Consumido por una configuración pendiente.' });
-            await recordPassiveActivity(sock, message);
+            await recordPassiveActivity(sock, message, botConfig);
             return;
         }
         if (prefix || text.startsWith('$')) {
@@ -441,7 +462,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         ).toLowerCase();
         const achievementResult = await recordActivity(message, canonicalCommand);
         if (achievementResult?.unlocked?.length) {
-            await notifyUnlocked(createCommandConnection(sock, botConfig), message, achievementResult.unlocked, achievementResult.progress);
+            await notifyUnlocked(createCommandConnection(sock, botConfig), message, achievementResult.unlocked, achievementResult.progress, botConfig);
         }
         commandStats.success += 1;
         await saveCommandStats();
