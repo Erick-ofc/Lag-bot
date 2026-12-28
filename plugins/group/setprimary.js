@@ -51,7 +51,9 @@ async function collectIdentity(sock, values = []) {
         const raw = String(value);
         if (raw.endsWith('@lid')) {
             jids.add(jidBase(raw));
-            const resolved = await resolveLid(sock, raw, { attempts: 2, delayMs: 100 });
+            // WhatsApp puede entregar LID con sufijo de dispositivo (LID:device@lid).
+            // El mapa LID→PN debe consultarse con el identificador base.
+            const resolved = await resolveLid(sock, jidBase(raw), { attempts: 3, delayMs: 150 });
             const number = phoneNumber(resolved.phoneNumber || resolved.phoneJid || resolved.jid);
             if (number) numbers.add(number);
             continue;
@@ -133,8 +135,14 @@ async function listBotsInGroup(chatId) {
             if (!botIdentity.numbers.size && !botIdentity.jids.size) continue;
 
             const participants = await getGroupParticipantsIdentity(liveSock, metadata);
-            const isMember = participants.some(identity => identitiesMatch(botIdentity, identity));
-            if (!isMember) continue;
+            const ownParticipant = participants.find(identity => identitiesMatch(botIdentity, identity));
+            if (!ownParticipant) continue;
+
+            // Conserva todos los alias que WhatsApp publica para el participante
+            // del bot (PN, LID y variantes alternativas). Así una mención LID
+            // puede coincidir aunque el mapa local no consiga traducirla.
+            for (const number of ownParticipant.numbers) botIdentity.numbers.add(number);
+            for (const jid of ownParticipant.jids) botIdentity.jids.add(jid);
 
             const tipo = session.config?.tipo || session.tipo;
             const typeLabel = tipo === 'Principal' || tipo === 'principal'
@@ -261,7 +269,10 @@ const handler = async (message, context) => {
         || content.documentMessage?.contextInfo
         || content.buttonsResponseMessage?.contextInfo
         || {};
-    const mentionedJids = Array.isArray(contextInfo.mentionedJid) ? contextInfo.mentionedJid : [];
+    const mentionedJids = [
+        ...(Array.isArray(contextInfo.mentionedJid) ? contextInfo.mentionedJid : []),
+        ...(Array.isArray(contextInfo.mentionedJidAlt) ? contextInfo.mentionedJidAlt : []),
+    ];
     const quotedSender = contextInfo.participant || contextInfo.participantAlt || '';
     const argument = String(context.args?.[0] || '').trim();
     const rawTargets = [
