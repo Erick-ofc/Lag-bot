@@ -1,6 +1,6 @@
 
 import { getEconomy, economyDisabled } from "./storage.js";
-import { resolveLid, tag } from "../../lib/lidResolver.js";
+import { tag } from "../../lib/lidResolver.js";
 
 const handler = async (message, ctx) => {
   const e = await getEconomy(message, ctx);
@@ -24,7 +24,9 @@ const handler = async (message, ctx) => {
     .sort((a, b) => b.total - a.total);
 
   if (!rows.length)
-    return e.reply(`《✧》 No hay usuarios con más de 1.000 ${e.currency}.`);
+    return e.reply(
+      `《✧》 No hay usuarios con más de 1.000 ${e.currency}.`
+    );
 
   const page = Math.max(1, Number.parseInt(e.args[0], 10) || 1);
   const size = 10;
@@ -32,27 +34,20 @@ const handler = async (message, ctx) => {
 
   if (page > totalPages)
     return e.reply(
-      `《✧》 La página *${page}* no existe. Hay *${totalPages}* páginas.`,
+      `《✧》 La página *${page}* no existe. Hay *${totalPages}* páginas.`
     );
 
   const selected = rows.slice((page - 1) * size, page * size);
-
   const mentions = [];
   const lines = [];
 
   for (let i = 0; i < selected.length; i++) {
     const x = selected[i];
 
-    const identity = await resolveLid(ctx.conn, x.jid, {
-      chat: e.chatId,
-    });
-
-    const mentionJid = identity.phoneJid || identity.jid || x.jid;
-
-    mentions.push(mentionJid);
+    mentions.push(x.jid);
 
     lines.push(
-      `✩ ${(page - 1) * size + i + 1} › ${tag(mentionJid)} *${x.name}*\n     Total → *¥${x.total.toLocaleString()} ${e.currency}*`,
+      `✩ ${(page - 1) * size + i + 1} › ${tag(x.jid)} *${x.name}*\n     Total → *¥${x.total.toLocaleString()} ${e.currency}*`
     );
   }
 
@@ -67,7 +62,7 @@ const handler = async (message, ctx) => {
     `*✩ EconomyBoard (✿◡‿◡)*\n\n${lines.join("\n")}\n\n> Página *${page}* de *${totalPages}*${next}`,
     {
       mentions: [...new Set(mentions)],
-    },
+    }
   );
 };
 
