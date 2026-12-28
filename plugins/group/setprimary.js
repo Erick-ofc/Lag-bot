@@ -7,11 +7,12 @@ const digits = value => String(value || '').split('@')[0].split(':')[0].replace(
 const jidBase = value => String(value || '').split(':')[0];
 
 function sessionKeyFor(session) {
-    const type = session.tipo === 'Principal' || session.tipo === 'principal'
+    const tipo = session.config?.tipo || session.tipo;
+    const type = tipo === 'Principal' || tipo === 'principal'
         ? 'principal'
-        : session.tipo === 'Main' || session.tipo === 'main'
+        : tipo === 'Main' || tipo === 'main'
             ? 'main'
-            : session.tipo === 'Sub' || session.tipo === 'subbots'
+            : tipo === 'Sub' || tipo === 'subbots'
                 ? 'subbots'
                 : 'premium';
     return `${type}:${session.sessionId || 'principal'}`;
@@ -51,9 +52,7 @@ async function listBotsInGroup(chatId) {
     const connected = listConnectedSessions();
     const results = [];
     for (const session of connected) {
-        const sock = session.sock || null;
-        // listConnectedSessions exposes the socket through its connected record in current Baileys runtime.
-        const liveSock = sock || session.socket;
+        const liveSock = session.sock;
         if (!liveSock) continue;
         try {
             const metadata = await liveSock.groupMetadata(chatId);
@@ -67,11 +66,12 @@ async function listBotsInGroup(chatId) {
                 participantNumbers.add(await getResolvedNumber(liveSock, jid));
             }
             if (!participantNumbers.has(botNumber)) continue;
-            const typeLabel = session.tipo === 'Principal' || session.tipo === 'principal'
+            const tipo = session.config?.tipo || session.tipo;
+            const typeLabel = tipo === 'Principal' || tipo === 'principal'
                 ? 'Principal'
-                : session.tipo === 'Main' || session.tipo === 'main'
+                : tipo === 'Main' || tipo === 'main'
                     ? 'Main'
-                    : session.tipo === 'Sub' || session.tipo === 'subbots'
+                    : tipo === 'Sub' || tipo === 'subbots'
                         ? 'Sub'
                         : 'Premium';
             results.push({
@@ -144,12 +144,14 @@ const handler = async (message, context) => {
         || message.message?.ephemeralMessage?.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
         || '';
     const rawTarget = mentionedJid || context.args?.[0] || '';
-    const targetNumber = digits(rawTarget);
+    const targetIdentity = String(rawTarget).endsWith('@lid')
+        ? await resolveLid(context.conn, rawTarget, { attempts: 3 })
+        : null;
+    const targetNumber = targetIdentity?.phoneNumber || digits(rawTarget);
 
     if (!rawTarget) {
-        const current = await loadGroupPrimary(chatId);
-        const available = current ? bots.filter(bot => bot.sessionKey !== current.sessionKey) : bots;
-        return sendHelp(message, context, chatId, available.length ? bots : bots);
+        await loadGroupPrimary(chatId);
+        return sendHelp(message, context, chatId, bots);
     }
 
     if (!targetNumber) {
