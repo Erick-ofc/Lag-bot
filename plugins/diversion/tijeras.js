@@ -1,13 +1,12 @@
 // Autor: Adriano · soy Adriano
-const FIRMA = '\n\n> soyAdrianoMX';
-// el handler ejecuta el id del botón como si fuera un comando escrito.
+const FIRMA = '\n\n✍️ TheadrianoMX';
 async function enviarBotones(conn, msg, body, buttons, mentions = []) {
     const chatId = msg.key.remoteJid;
     try {
         return await conn.sendMessage(chatId, {
             interactive: {
                 body: body + FIRMA,
-                footer: 'LAG BOT · Powered by Lag System • 🌩️',
+                footer: 'LAG BOT · Powered by Lag System',
                 nativeFlow: { buttons },
             },
             ...(mentions.length ? { mentions } : {}),
@@ -30,7 +29,7 @@ const OPCIONES = [
 ];
 
 const handler = async (msg, { conn, args = [], prefix = '.' }) => {
-    const botones = OPCIONES.map(o => boton(`${prefix}ppt ${o.nombre}`, `${o.emoji} ${o.nombre[0].toUpperCase() + o.nombre.slice(1)}`));
+    const botones = OPCIONES.map(o => boton(`${prefix}ppt2 ${o.nombre}`, `${o.emoji} ${o.nombre[0].toUpperCase() + o.nombre.slice(1)}`));
     const eleccion = String(args[0] || '').toLowerCase()
         .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const jugador = OPCIONES.find(o => o.nombre === eleccion || o.nombre + 's' === eleccion);
@@ -45,9 +44,9 @@ const handler = async (msg, { conn, args = [], prefix = '.' }) => {
         botones);
 };
 
-handler.command = ['ppt', 'piedrapapeltijera'];
+handler.command = ['ppt2', 'piedrapapeltijera'];
 handler.tags = ['fun'];
-handler.help = ['ppt'];
+handler.help = ['ppt2'];
 handler.description = 'Piedra, papel o tijera contra el bot, con botones';
 
 export default handler;
