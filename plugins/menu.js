@@ -88,11 +88,11 @@ const handler = async (msg, {
 
     const menuHeader = [
         '╭─◢ *MENU DEL BOT* ◣',
-        \`║『✏️』Bot: \${botName}\`,
-        \`║『🫟』Tipo: \${botType}\`,
-        \`║『🏮』user: \${pushName}\`,
-        \`║『🌱』Plugins: \${accessible.length}\`,
-        \`║『🌾』Prefijos: (\${prefixes.join(' ')})\`,
+        `║『✏️』Bot: ${botName}`,
+        `║『🫟』Tipo: ${botType}`,
+        `║『🏮』user: ${pushName}`,
+        `║『🌱』Plugins: ${accessible.length}`,
+        `║『🌾』Prefijos: (${prefixes.join(' ')})`,
         '╰────',
     ].join('\n');
 
@@ -108,15 +108,15 @@ const handler = async (msg, {
 
         const categoryLines = [
             menuHeader.replace('╰────', '╰──────'),
-            \`╭─ *categoría: \${category}*\`,
+            `╭─ *categoría: ${category}*`,
         ];
 
         for (const item of entries) {
             const commands = [item.canonical, ...item.aliases]
-                .map(command => \`#\${command}\`)
+                .map(command => `#${command}`)
                 .join(' ');
-            categoryLines.push(\`║\${commands}\`);
-            categoryLines.push(\`║✐ \${item.description}\`);
+            categoryLines.push(`║${commands}`);
+            categoryLines.push(`║✐ ${item.description}`);
         }
 
         categoryLines.push('╰──────');
@@ -128,13 +128,13 @@ const handler = async (msg, {
 
     const categoryRows = [...grouped.entries()].map(([key, entries]) => ({
         title: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
-        description: \`\${entries.length} \${entries.length === 1 ? 'comando' : 'comandos'}\`,
-        id: \`\${prefix}menu categoria \${clean(key)}\`,
+        description: `${entries.length} ${entries.length === 1 ? 'comando' : 'comandos'}`,
+        id: `${prefix}menu categoria ${clean(key)}`,
     }));
 
     const interactive = {
         interactive: {
-            body: \`\${menuHeader}\n© Locos y asociados\nPowered by lag system\`,
+            body: `${menuHeader}\n© Locos y asociados\nPowered by lag system`,
             footer: 'Powered by Lag System',
             nativeFlow: {
                 buttons: [{
@@ -161,7 +161,7 @@ const handler = async (msg, {
     } catch (error) {
         console.error('[LAG BOT] No se pudo enviar el menú interactivo:', error);
         return conn.sendMessage(chatId, {
-            text: \`\${menuHeader}\n© Locos y asociados\nPowered by lag system\n\n《✧》 No se pudo cargar el selector interactivo.\`,
+            text: `${menuHeader}\n© Locos y asociados\nPowered by lag system\n\n《✧》 No se pudo cargar el selector interactivo.`,
         }, { quoted: msg });
     }
 };
