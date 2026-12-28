@@ -137,7 +137,7 @@ async function recordPassiveActivity(sock, message) {
     try {
         const result = await recordActivity(message, null);
         if (result?.unlocked?.length) {
-            await notifyUnlocked(sock, message, result.unlocked, result.progress);
+            await notifyUnlocked(createCommandConnection(sock, botConfig), message, result.unlocked, result.progress);
         }
     } catch (error) {
         console.error('[LAG BOT] Error registrando actividad para logros:', error);
@@ -421,7 +421,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         ).toLowerCase();
         const achievementResult = await recordActivity(message, canonicalCommand);
         if (achievementResult?.unlocked?.length) {
-            await notifyUnlocked(sock, message, achievementResult.unlocked, achievementResult.progress);
+            await notifyUnlocked(createCommandConnection(sock, botConfig), message, achievementResult.unlocked, achievementResult.progress);
         }
         commandStats.success += 1;
         await saveCommandStats();
