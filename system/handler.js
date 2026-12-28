@@ -53,19 +53,58 @@ function unwrapMessage(message = {}) {
     return content;
 }
 
+function getInteractiveResponseId(content) {
+    const candidates = [
+        content?.interactiveResponseMessage?.nativeFlowResponseMessage,
+        content?.nativeFlowResponseMessage,
+        content?.listResponseMessage?.singleSelectReply,
+        content?.buttonsResponseMessage,
+        content?.templateButtonReplyMessage,
+    ].filter(Boolean);
+
+    const keys = [
+        'id', 'row_id', 'rowId', 'selected_row_id', 'selectedRowId',
+        'button_id', 'buttonId', 'selectedId', 'selected_id', 'value',
+    ];
+
+    for (const candidate of candidates) {
+        for (const key of keys) {
+            const value = candidate[key];
+            if (typeof value === 'string' && value.trim()) return value.trim();
+        }
+
+        const raw = candidate.paramsJson
+            || candidate.params_json
+            || candidate.buttonParamsJson
+            || candidate.button_params_json;
+        if (typeof raw === 'string') {
+            try {
+                const params = JSON.parse(raw);
+                for (const key of keys) {
+                    const value = params?.[key];
+                    if (typeof value === 'string' && value.trim()) return value.trim();
+                }
+                // Algunas versiones de WhatsApp envuelven la respuesta en otro objeto.
+                for (const value of Object.values(params || {})) {
+                    if (value && typeof value === 'object') {
+                        for (const key of keys) {
+                            const nested = value[key];
+                            if (typeof nested === 'string' && nested.trim()) return nested.trim();
+                        }
+                    }
+                }
+            } catch {}
+        }
+    }
+
+    return '';
+}
+
 function getMessageText(message) {
     const content = unwrapMessage(message.message);
     if (!content) return '';
 
-    const interactive = content.interactiveResponseMessage?.nativeFlowResponseMessage;
-    let interactiveId = '';
-    if (interactive?.paramsJson) {
-        try {
-            const params = JSON.parse(interactive.paramsJson);
-            interactiveId = params.id || params.row_id || params.selected_row_id || params.selectedRowId || params.value || params.button_id || '';
-        } catch {}
-    }
-
+    const interactiveId = getInteractiveResponseId(content);
     return content.conversation
         || content.extendedTextMessage?.text
         || content.imageMessage?.caption
