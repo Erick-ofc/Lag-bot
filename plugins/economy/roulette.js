@@ -10,7 +10,7 @@ const handler = async (message, ctx) => {
     return ctx.conn.sendMessage(
       chatId,
       {
-        text: `《✧》 Elige un color: red o black.\\nUso: ${ctx.prefix || "."}rt red | black`,
+        text: `《✧》 Elige un color: red o black.\nUso: ${ctx.prefix || "."}rt red | black`,
       },
       { quoted: message },
     );
@@ -34,7 +34,7 @@ const handler = async (message, ctx) => {
         "",
         "RED: 50 %",
         "BLACK: 50 %",
-      ].join("\\n"),
+      ].join("\n"),
     },
     { quoted: message },
   );
