@@ -69,34 +69,37 @@ async function descargar(url, destino) {
     await writeFile(destino, Buffer.from(await res.arrayBuffer()));
 }
 
-async function obtenerAvatarSeguro(conn, jid, chatId, banner, destino) {
-    for (const id of [jid, chatId?.endsWith('@g.us') ? chatId : null]) {
-        if (!id) continue;
+async function obtenerAvatarSeguro(conn, candidatos, destino) {
+    const ids = [...new Set(candidatos.filter(id => id && !String(id).endsWith('@g.us')))];
+    for (const id of ids) {
         try {
             const url = await conn.profilePictureUrl(id, 'image');
             if (url?.startsWith('http')) { await descargar(url, destino); return true; }
         } catch {  }
     }
-    if (banner) { await descargar(banner, destino); return true; }
     return false;
 }
 const limpiarTexto = (str) => String(str || '')
     .replace(/[^a-zA-Z0-9 áéíóúÁÉÍÓÚñÑ._-]/g, '')
     .toUpperCase().substring(0, 22).trim() || 'DESCONOCIDO';
 
-async function generarTarjeta(conn, registro, jid, chatId, banner) {
+async function generarTarjeta(conn, registro, candidatosAvatar, banner) {
     const dir = join(tmpdir(), `lag-reg-${process.pid}-${Date.now()}`);
     await mkdir(dir, { recursive: true });
     const fondo = join(dir, 'fondo.jpg'), foto = join(dir, 'foto.jpg'), salida = join(dir, 'tarjeta.jpg');
     try {
         await descargar(banner, fondo);
-        await obtenerAvatarSeguro(conn, jid, chatId, banner, foto);
+        const tieneFoto = await obtenerAvatarSeguro(conn, candidatosAvatar, foto);
         const txtViajero = limpiarTexto(`${registro.nombre} (${String(registro.numero || '').slice(-4)})`);
         const txtEdad = limpiarTexto(`EDAD ${registro.edad} ANOS`);
+        const iniciales = limpiarTexto(registro.nombre).split(' ').filter(Boolean).slice(0, 2).map(p => p[0]).join('') || '?';
+        const avatarFiltro = tieneFoto
+            ? `[1:v]scale=200:200:force_original_aspect_ratio=increase,crop=200:200,`
+            : `[1:v]drawtext=text='${iniciales}':x=(w-text_w)/2:y=(h-text_h)/2:fontsize=84:fontcolor=white,`;
 
         const filtro =
             `[0:v]scale=800:500:force_original_aspect_ratio=increase,crop=800:500[bg];` +
-            `[1:v]scale=200:200:force_original_aspect_ratio=increase,crop=200:200,format=yuva420p,` +
+            avatarFiltro + `format=yuva420p,` +
             `geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='if(lte((X-100)*(X-100)+(Y-100)*(Y-100),100*100),255,0)'[avt];` +
             `[bg][avt]overlay=(W-w)/2:45,` +
             `drawtext=text='VIAJERO\\: ${txtViajero}':x=(w-text_w)/2:y=275:fontsize=34:fontcolor=white:borderw=3:bordercolor=black,` +
@@ -112,7 +115,8 @@ async function generarTarjeta(conn, registro, jid, chatId, banner) {
         let ultimoError = null;
         for (const ffmpeg of candidatos) {
             try {
-                await execFileAsync(ffmpeg, ['-y', '-i', fondo, '-i', foto,
+                const entradaFoto = tieneFoto ? ['-i', foto] : ['-f', 'lavfi', '-i', 'color=c=0x1f2937:s=200x200'];
+                await execFileAsync(ffmpeg, ['-y', '-i', fondo, ...entradaFoto,
                     '-filter_complex', filtro, '-map', '[out]', '-frames:v', '1', salida],
                     { timeout: 30000 });
                 return await readFile(salida);
@@ -128,10 +132,11 @@ async function generarTarjeta(conn, registro, jid, chatId, banner) {
 }
 
 const handler = async (msg, ctx = {}) => {
-    const { conn, args = [], prefix = '.', senderJid, senderNumber, pushName, config } = ctx;
+    const { conn, args = [], prefix = '.', senderJid, senderOriginalJid, senderNumber, pushName, config } = ctx;
     const jid = senderJid || msg.key.participant || msg.key.remoteJid;
     const numero = String(senderNumber || '').replace(/\D/g, '') || null;
-    const lid = String(jid).endsWith('@lid') ? jid : null;
+    const lid = [senderOriginalJid, senderJid, msg.key.participant, jid].find(id => String(id || '').endsWith('@lid')) || null;
+    const candidatosAvatar = [numero ? `${numero}@s.whatsapp.net` : null, senderJid || jid, lid];
     const texto = args.join(' ').trim();
     const botonRapido = boton(`${prefix}reg rapido`, 'Registro rápido ✏️');
     const botonesAyuda = [botonRapido, boton(`${prefix}reg ver`, '👤 Ver mi registro')];
@@ -170,7 +175,7 @@ const handler = async (msg, ctx = {}) => {
         const botones = [boton(`${prefix}reg ver`, '👤 Ver mi registro'), boton(`${prefix}menu`, '📋 Menú')];
 
         try {
-            const imagen = await generarTarjeta(conn, r, jid, msg.key.remoteJid, config?.banner);
+            const imagen = await generarTarjeta(conn, r, candidatosAvatar, config?.banner);
             try {
                 return await enviarBotones(conn, msg, datos, botones, config, imagen);
             } catch (e) {
