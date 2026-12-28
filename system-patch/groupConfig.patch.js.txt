@@ -1,0 +1,6 @@
+// PATCH para system/groupConfig.js:
+// Incluir economy en los valores predeterminados.
+// Sustituir:
+// const defaults = Object.freeze({ bot: true, onlyadmin: false, antilink: true });
+// Por:
+const defaults = Object.freeze({ bot: true, onlyadmin: false, antilink: true, economy: true });
