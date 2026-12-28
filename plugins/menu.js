@@ -93,7 +93,7 @@ const handler = async (msg, {
         `║『🌱』Plugins: ${accessible.length}`,
         `║『🌾』Prefijos: (${prefixes.join(' ')})`,
         '╰────',
-    ].join('\\n');
+    ].join('\n');
 
     const formatEntries = entries => entries.flatMap(item => {
         const commands = [item.canonical, ...item.aliases]
@@ -114,7 +114,7 @@ const handler = async (msg, {
             fullLines.push('╰──────');
         }
 
-        return sendText(fullLines.join('\\n'));
+        return sendText(fullLines.join('\n'));
     }
 
     if (subcommand === 'categoria' && args[1]) {
@@ -132,7 +132,7 @@ const handler = async (msg, {
             '╰──────',
         ];
 
-        return sendText(categoryLines.join('\\n'));
+        return sendText(categoryLines.join('\n'));
     }
 
     const page = subcommand === 'pagina'
@@ -177,7 +177,7 @@ const handler = async (msg, {
         if (config.banner && page === 1) {
             await conn.sendMessage(chatId, {
                 image: { url: config.banner },
-                caption: `${menuHeader}\\n© Locos y asociados\\nPowered by lag system`,
+                caption: `${menuHeader}\n© Locos y asociados\nPowered by lag system`,
             }, { quoted: msg });
         }
 
@@ -196,7 +196,7 @@ const handler = async (msg, {
     } catch (error) {
         console.error('[LAG BOT] No se pudo enviar el menú de lista:', error);
         return sendText(
-            `${menuHeader}\\n© Locos y asociados\\nPowered by lag system\\n\\nEscribe .menu completo para ver todos los comandos.`
+            `${menuHeader}\n© Locos y asociados\nPowered by lag system\n\nEscribe .menu completo para ver todos los comandos.`
         );
     }
 };
