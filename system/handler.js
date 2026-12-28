@@ -105,8 +105,7 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
     ].join('\\n');
 
     try {
-        // Un solo mensaje interactivo: el GIF queda como encabezado multimedia
-        // y el botón aparece debajo del mismo texto.
+        // Un solo mensaje: el video/GIF va como encabezado y el botón debajo del texto.
         await sock.sendMessage(chatId, {
             replyButtons: {
                 header: {
@@ -124,16 +123,11 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
             await sock.sendMessage(chatId, {
                 video: { url: 'https://raw.githubusercontent.com/starlyn-chann/Mistic-star/main/tourl/1798414263805-c1B0P58HKZkD.mp4' },
                 gifPlayback: true,
-                caption: text,
+                caption: `${text}\\n\\nUsa .mislogros para ver tu colección.`,
                 mentions: [userJid],
             }, { quoted: message });
         } catch (fallbackError) {
             console.error('[LAG BOT] Tampoco se pudo enviar el aviso de logros:', fallbackError);
-            try {
-                await sock.sendMessage(chatId, { text: `${text}\\n\\nUsa .mislogros para ver tu colección.`, mentions: [userJid] }, { quoted: message });
-            } catch (textError) {
-                console.error('[LAG BOT] No se pudo enviar el aviso de texto de logros:', textError);
-            }
         }
     }
 }
