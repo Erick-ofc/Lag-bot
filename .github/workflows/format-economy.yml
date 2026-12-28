@@ -1,0 +1,47 @@
+name: Format and check economy plugins
+
+on:
+  push:
+    paths:
+      - "plugins/economy/*.js"
+      - ".github/workflows/format-economy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  format-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Format each plugin
+        shell: bash
+        run: |
+          shopt -s nullglob
+          for file in plugins/economy/*.js; do
+            echo "::group::Prettier $file"
+            npx --yes prettier@3 --write "$file" || echo "::warning::Prettier could not parse $file"
+            echo "::endgroup::"
+          done
+      - name: Commit formatting
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugins/economy/*.js
+          git diff --cached --quiet || git commit -m "style: format economy plugins"
+          git push
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          failed=0
+          shopt -s nullglob
+          for file in plugins/economy/*.js; do
+            echo "::group::node --check $file"
+            if ! node --check "$file"; then failed=1; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
