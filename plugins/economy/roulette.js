@@ -3,16 +3,22 @@ const handler = async (message, ctx) => {
   const choice = String(ctx.args?.[0] || "")
     .trim()
     .toLowerCase();
+
   if (!chatId) return;
+
   if (!["red", "black"].includes(choice)) {
     return ctx.conn.sendMessage(
       chatId,
-      { text: "《✧》 Elige un color: red o black.\nUso: .rt red | .rt black" },
+      {
+        text: `《✧》 Elige un color: red o black.\\nUso: ${ctx.prefix || "."}rt red | black`,
+      },
       { quoted: message },
     );
   }
+
   const result = Math.random() < 0.5 ? "red" : "black";
   const won = choice === result;
+
   return ctx.conn.sendMessage(
     chatId,
     {
@@ -28,16 +34,14 @@ const handler = async (message, ctx) => {
         "",
         "RED: 50 %",
         "BLACK: 50 %",
-        "",
-        "_Minijuego sin apuestas ni movimientos de monedas._",
-      ].join("\n"),
+      ].join("\\n"),
     },
     { quoted: message },
   );
 };
+
 handler.command = ["roulette", "rt"];
 handler.help = ["rt red", "rt black"];
 handler.tags = ["economy"];
-handler.description =
-  "Minijuego de colores sin apuestas ni movimientos de monedas.";
+handler.description = "Minijuego de colores sin apuestas.";
 export default handler;
