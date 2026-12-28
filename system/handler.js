@@ -288,6 +288,7 @@ export default async function handler(sock, message, plugins, botConfig = config
             if (input) {
                 const [commandName, ...rest] = input.split(/\s+/);
                 command = commandName.toLowerCase();
+                if (command === 'grupoinfo') command = 'gpinfo';
                 args = rest;
 
                 if (command === 'mis' && args[0]?.toLowerCase() === 'logros') {
@@ -358,7 +359,7 @@ export default async function handler(sock, message, plugins, botConfig = config
     }
 
     // Los ajustes de grupo son independientes para cada grupo y cada sesión.
-    if (chatId.endsWith('@g.us') && command !== 'gpinfo') {
+    if (chatId.endsWith('@g.us')) {
         const groupSettings = await loadGroupConfig(sessionType, botConfig.sessionId || 'principal', chatId);
         if (groupSettings.bot === false) { await recordSessionLog({ kind: 'command_ignored', status: 'blocked', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'Bot desactivado en la configuración de este grupo.' }); return; }
         if (groupSettings.onlyadmin === true) {
