@@ -22,7 +22,7 @@ const fmt = (n) => Number(n || 0).toLocaleString('es-MX');
 async function enviarBotones(conn, msg, body, buttons, config, headerImage = null) {
     const chatId = msg.key.remoteJid;
     const interactive = {
-        body: body + PIE,
+        body,
         footer: 'Powered by Lag System',
         nativeFlow: { buttons },
     };
@@ -36,7 +36,7 @@ async function enviarBotones(conn, msg, body, buttons, config, headerImage = nul
     } catch (e) {
         if (headerImage) throw e;
         const opciones = buttons.filter(b => b.type === 'quick_reply').map(b => `║『↪』${b.text}: *${b.id}*`).join('\n');
-        return conn.sendMessage(chatId, { text: body + (opciones ? `\n${opciones}` : '') + PIE }, { quoted: msg });
+        return conn.sendMessage(chatId, { text: body + (opciones ? `\n${opciones}` : '') }, { quoted: msg });
     }
 }
 
@@ -66,13 +66,34 @@ async function descargar(url, destino) {
 
 async function obtenerAvatarSeguro(conn, candidatos, destino) {
     const ids = [...new Set(candidatos.filter(id => id && !String(id).endsWith('@g.us')))];
+    const motivos = [];
     for (const id of ids) {
-        try {
-            const url = await conn.profilePictureUrl(id, 'image');
-            if (url?.startsWith('http')) { await descargar(url, destino); return true; }
-        } catch { }
+        for (const tipo of ['image', 'preview']) {
+            try {
+                const url = await conn.profilePictureUrl(id, tipo);
+                if (url?.startsWith('http')) { await descargar(url, destino); return true; }
+                motivos.push(`${String(id).split('@')[1]}/${tipo}: sin url`);
+            } catch (e) {
+                motivos.push(`${String(id).split('@')[1]}/${tipo}: ${e.message}`);
+            }
+        }
     }
+    console.error('[LAG BOT] Perfil: sin foto de perfil, va inicial:', motivos.join(' | ') || 'sin candidatos');
     return false;
+}
+
+async function candidatosFoto(conn, base) {
+    const lista = [...base];
+    const mapa = conn?.signalRepository?.lidMapping;
+    for (const id of base.filter(Boolean)) {
+        try {
+            if (String(id).endsWith('@lid') && mapa?.getPNForLID) lista.push(await mapa.getPNForLID(id));
+            if (String(id).endsWith('@s.whatsapp.net') && mapa?.getLIDForPN) lista.push(await mapa.getLIDForPN(id));
+        } catch (e) {
+            console.error('[LAG BOT] Perfil: lidMapping falló:', e.message);
+        }
+    }
+    return lista;
 }
 
 const limpiarTexto = (str) => String(str || '')
@@ -195,7 +216,7 @@ async function generarTarjeta(conn, datos, candidatosAvatar, banner) {
 }
 
 const handler = async (msg, ctx = {}) => {
-    const { conn, prefix = '.', senderJid, senderOriginalJid, senderNumber, pushName, config, registro } = ctx;
+    const { conn, prefix = '.', senderJid, senderOriginalJid, senderNumber, senderAliases = [], pushName, config, registro } = ctx;
     const eco = await getEconomy(msg, ctx);
     if (await economyDisabled(eco)) return;
 
@@ -234,20 +255,23 @@ const handler = async (msg, ctx = {}) => {
     const botones = reg
         ? [boton(`${prefix}bal`, '🪙 Balance'), boton(`${prefix}reg ver`, '👤 Mi registro'), boton(`${prefix}menu`, '📋 Menú')]
         : [boton(`${prefix}reg rapido`, 'Registro rápido ✏️'), boton(`${prefix}menu`, '📋 Menú')];
-    const candidatosAvatar = [numero ? `${numero}@s.whatsapp.net` : null, targetJid, esOtro ? null : lid];
+    const baseAvatar = esOtro
+        ? [numero ? `${numero}@s.whatsapp.net` : null, targetJid]
+        : [numero ? `${numero}@s.whatsapp.net` : null, senderJid, lid, msg.key.participant, msg.key.participantAlt, msg.key.remoteJidAlt, ...senderAliases, targetJid];
+    const candidatosAvatar = await candidatosFoto(conn, baseAvatar);
 
     try {
         const imagen = await generarTarjeta(conn, { nombre, edad: reg?.edad, numero, coins, bank, currency, logros }, candidatosAvatar, config?.banner);
         try {
-            return await enviarBotones(conn, msg, datos, botones, config, imagen);
+            return await enviarBotones(conn, msg, '> Locking system🌩️', botones, config, imagen);
         } catch (e) {
             console.error('[LAG BOT] Perfil: header con tarjeta rechazado, va como imagen:', e.message);
-            await conn.sendMessage(msg.key.remoteJid, { image: imagen, caption: datos + PIE }, { quoted: msg });
-            return enviarBotones(conn, msg, caja('PERFIL DEL BOT', [['🎴', 'Tu tarjeta quedó lista'], ['🏮', `user: ${nombre}`]]) + '\n© Locos y asociados\nSelecciona una opción:', botones, config);
+            await conn.sendMessage(msg.key.remoteJid, { image: imagen, caption: '> Locking system🌩️' }, { quoted: msg });
+            return enviarBotones(conn, msg, '> Locking system🌩️', botones, config);
         }
     } catch (e) {
         console.error('[LAG BOT] Perfil: no se generó la tarjeta, respaldo con banner:', e.message);
-        return enviarBotones(conn, msg, datos, botones, config);
+        return enviarBotones(conn, msg, datos + PIE, botones, config);
     }
 };
 
