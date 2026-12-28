@@ -1,33 +1,40 @@
-
 import { getEconomy, economyDisabled } from "./storage.js";
-import { tag } from "../lib/lidResolver.js";
+import { tag } from "../../lib/lidResolver.js";
 
 const handler = async (message, ctx) => {
-  const eco = await getEconomy(message, ctx);
+  try {
+    const eco = await getEconomy(message, ctx);
 
-  if (await economyDisabled(eco)) return;
+    if (await economyDisabled(eco)) return;
 
-  const targetJid = eco.targetJid || eco.senderJid;
-  const target = eco.ensureUser(targetJid);
+    const targetJid = eco.targetJid || eco.senderJid;
+    const target = eco.ensureUser(targetJid);
 
-  const coins = Number(target.coins || 0);
-  const bank = Number(target.bank || 0);
-  const total = coins + bank;
+    const coins = Number(target.coins || 0);
+    const bank = Number(target.bank || 0);
+    const total = coins + bank;
 
-  await eco.save();
+    const profile = eco.ensureProfile(targetJid);
+    const name = profile.name || tag(targetJid);
 
-  return eco.reply(
-    `✿ Usuario: ${tag(targetJid)}
+    await eco.save();
 
-⛀ Cartera › *¥${coins.toLocaleString()} ${eco.currency}*
-⚿ Banco › *¥${bank.toLocaleString()} ${eco.currency}*
-⛁ Total › *¥${total.toLocaleString()} ${eco.currency}*
+    return await eco.reply(
+      `╭━━〔 ✿ BALANCE 〕━━╮
+┃ Usuario: ${name}
+┃
+┃ ⛀ Cartera: ¥${coins.toLocaleString()} ${eco.currency}
+┃ ⚿ Banco: ¥${bank.toLocaleString()} ${eco.currency}
+┃ ⛁ Total: ¥${total.toLocaleString()} ${eco.currency}
+╰━━━━━━━━━━━━━━╯
 
-> Para proteger tu dinero, deposítalo con ${eco.prefix}deposit.`,
-    {
-      mentions: [targetJid]
-    }
-  );
+> Deposita tu dinero con ${eco.prefix}deposit para protegerlo.`,
+      { mentions: [targetJid] }
+    );
+  } catch (error) {
+    console.error("[LAG BOT] Error en balance:", error);
+    return;
+  }
 };
 
 handler.command = ["balance", "bal", "coins", "bank"];
