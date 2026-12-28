@@ -96,6 +96,45 @@ const handler = async (msg, {
         '╰────',
     ].join('\n');
 
+    const formatEntries = entries => entries.flatMap(item => {
+        const commands = [item.canonical, ...item.aliases]
+            .map(command => `#${command}`)
+            .join(' ');
+        return [`║${commands}`, `║✐ ${item.description}`];
+    });
+
+    const sendMenuWithImage = (body, quoted = msg) => {
+        const payload = {
+            interactive: {
+                body,
+                footer: 'Powered by Lag System',
+            },
+        };
+
+        if (config.banner) {
+            payload.interactive.header = {
+                title: botName,
+                image: { url: config.banner },
+            };
+        }
+
+        return conn.sendMessage(chatId, payload, { quoted });
+    };
+
+    if (subcommand === 'completo') {
+        const fullLines = [
+            menuHeader.replace('╰────', '╰──────'),
+        ];
+
+        for (const [key, entries] of grouped.entries()) {
+            fullLines.push(`╭─ *categoría: ${key}*`);
+            fullLines.push(...formatEntries(entries));
+            fullLines.push('╰──────');
+        }
+
+        return sendMenuWithImage(fullLines.join('\n'));
+    }
+
     if (subcommand === 'categoria' && args[1]) {
         const category = clean(args[1]);
         const entries = grouped.get(category);
@@ -109,28 +148,22 @@ const handler = async (msg, {
         const categoryLines = [
             menuHeader.replace('╰────', '╰──────'),
             `╭─ *categoría: ${category}*`,
+            ...formatEntries(entries),
+            '╰──────',
         ];
 
-        for (const item of entries) {
-            const commands = [item.canonical, ...item.aliases]
-                .map(command => `#${command}`)
-                .join(' ');
-            categoryLines.push(`║${commands}`);
-            categoryLines.push(`║✐ ${item.description}`);
-        }
-
-        categoryLines.push('╰──────');
-
-        return conn.sendMessage(chatId, {
-            text: categoryLines.join('\n'),
-        }, { quoted: msg });
+        return sendMenuWithImage(categoryLines.join('\n'));
     }
 
-    const categoryRows = [...grouped.entries()].map(([key, entries]) => ({
+    const categoryRows = [{
+        title: 'Menú completo',
+        description: 'Ver todos los comandos y categorías',
+        id: `${prefix}menu completo`,
+    }, ...[...grouped.entries()].map(([key, entries]) => ({
         title: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
         description: `${entries.length} ${entries.length === 1 ? 'comando' : 'comandos'}`,
         id: `${prefix}menu categoria ${clean(key)}`,
-    }));
+    }))];
 
     const interactive = {
         interactive: {
