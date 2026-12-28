@@ -5,6 +5,9 @@ import path from 'node:path';
 import { loadBotConfig } from './sessionConfig.js';
 import { getCommandStats, loadCommandStats } from './handler.js';
 import { connectSession, isSessionRegistered } from '../lib/conexion.js';
+import { listMainSessions, startMainSession } from '../lib/main.js';
+import { listSubbotSessions, startSubbotSession } from '../lib/sub.js';
+import { restorePremiumSessions } from '../lib/prem.js';
 
 function showBanner() {
     const stats = getCommandStats();
@@ -139,3 +142,77 @@ try {
     console.error('[LAG BOT] No se pudo iniciar:', error);
     process.exitCode = 1;
 }
+
+
+async function restoreLinkedSessions() {
+    console.log('');
+    console.log('《✿》 Restaurando bots vinculados guardados...');
+
+    const groups = [
+        {
+            label: 'Main',
+            list: listMainSessions,
+            registeredType: 'Main',
+            start: startMainSession,
+        },
+        {
+            label: 'Sub',
+            list: listSubbotSessions,
+            registeredType: 'Sub',
+            start: startSubbotSession,
+        },
+    ];
+
+    for (const group of groups) {
+        let ids = [];
+        try {
+            ids = await group.list();
+        } catch (error) {
+            console.error(`[LAG BOT] No se pudieron listar sesiones ${group.label}:`, error);
+            continue;
+        }
+
+        for (const sessionId of ids) {
+            try {
+                if (!(await isSessionRegistered(group.registeredType, sessionId))) {
+                    console.log(`《✧》 ${group.label} ${sessionId}: sin credenciales registradas; se omite.`);
+                    continue;
+                }
+                await group.start({
+                    sessionId,
+                    onStatus(update) {
+                        if (update.status === 'open') {
+                            console.log(`《✿》 ${group.label} ${sessionId} volvió a conectarse.`);
+                        } else if (update.status === 'logged-out') {
+                            console.error(`《✧》 ${group.label} ${sessionId}: WhatsApp cerró la sesión; requiere volver a vincularse.`);
+                        } else if (update.status === 'closed') {
+                            console.error(`《✧》 ${group.label} ${sessionId}: conexión cerrada (${update.statusCode ?? 'sin código'}).`);
+                        }
+                    },
+                });
+                console.log(`《✿》 Conexión de ${group.label} ${sessionId} iniciada.`);
+            } catch (error) {
+                console.error(`[LAG BOT] No se pudo restaurar ${group.label} ${sessionId}:`, error);
+            }
+        }
+    }
+
+    try {
+        const premiumIds = await restorePremiumSessions({
+            onStatus(update) {
+                if (update.status === 'open') {
+                    console.log(`《✿》 Premium ${update.sessionId} volvió a conectarse.`);
+                } else if (update.status === 'logged-out') {
+                    console.error(`《✧》 Premium ${update.sessionId}: WhatsApp cerró la sesión; requiere volver a vincularse.`);
+                } else if (update.status === 'closed') {
+                    console.error(`《✧》 Premium ${update.sessionId}: conexión cerrada (${update.statusCode ?? 'sin código'}).`);
+                }
+            },
+        });
+        console.log(`《✿》 Sesiones Premium restauradas: ${premiumIds.length}.`);
+    } catch (error) {
+        console.error('[LAG BOT] No se pudieron restaurar las sesiones Premium:', error);
+    }
+}
+
+await restoreLinkedSessions();
