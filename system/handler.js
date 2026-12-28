@@ -5,6 +5,7 @@ import { getBotOwner } from './intdb.js';
 import { consumePrompt } from './promptManager.js';
 import { recordCommandLog, recordSessionLog } from './commandLogs.js';
 import { loadGroupConfig } from './groupConfig.js';
+import { loadGroupPrimary } from './groupPrimary.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -352,6 +353,25 @@ export default async function handler(sock, message, plugins, botConfig = config
                 await recordSessionLog({ kind: 'command_ignored', status: 'error', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'No se pudieron comprobar los administradores del grupo.', error: error?.stack || error?.message });
                 return;
             }
+        }
+    }
+
+    // Si el grupo tiene un bot primario seleccionado, solo esa sesión ejecuta comandos.
+    // .setprimary queda exceptuado para permitir que los administradores cambien la selección.
+    if (chatId.endsWith('@g.us') && command !== 'setprimary') {
+        try {
+            const primary = await loadGroupPrimary(chatId);
+            if (primary && primary.sessionKey !== sessionKey) {
+                await recordSessionLog({
+                    kind: 'command_ignored', status: 'blocked', name: message.pushName,
+                    number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId,
+                    detail: text, reason: `Otro bot es el primario de este grupo (${primary.sessionKey}).`,
+                });
+                return;
+            }
+        } catch (error) {
+            console.error('[LAG BOT] No se pudo consultar el bot primario del grupo:', error);
+            return;
         }
     }
 
