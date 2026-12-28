@@ -310,14 +310,19 @@ export default async function handler(sock, message, plugins, botConfig = config
     const senderOriginalJid = isFromMe
         ? (sock.user?.id || getMessageSenderJid(message))
         : getMessageSenderJid(message);
-    let senderIdentity = await resolveLid(sock, senderOriginalJid, { attempts: 3 });
 
-    // Baileys puede incluir la identidad alternativa en participantAlt/remoteJidAlt.
-    // Para mensajes propios priorizamos la identidad del socket; para los demás,
-    // usamos el PN alternativo verificado cuando el identificador principal es LID.
+    // La resolución central recibe también el JID alternativo y el grupo actual.
     const alternateJid = isFromMe
         ? ''
         : (message.key?.participantAlt || message.key?.remoteJidAlt || '');
+    let senderIdentity = await resolveLid(sock, senderOriginalJid, {
+        attempts: 3,
+        chat: chatId,
+        alternate: alternateJid,
+    });
+
+    // Respaldo explícito para eventos donde WhatsApp entrega el PN alternativo
+    // separado del identificador LID principal.
     if (senderOriginalJid.endsWith('@lid') && String(alternateJid).endsWith('@s.whatsapp.net')) {
         const phoneNumber = String(alternateJid).split('@')[0].split(':')[0].replace(/\D/g, '');
         if (/^\d{8,15}$/.test(phoneNumber)) {
