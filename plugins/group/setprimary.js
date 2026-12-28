@@ -121,6 +121,37 @@ async function sendHelp(message, context, chatId, bots) {
             },
         },
     }, { quoted: message });
+
+    setPromptHandler({
+        sessionKey: context.sessionKey,
+        chatId,
+        senderKey: context.promptSenderKey || context.senderJid,
+        senderAliases: context.promptSenderAliases || [],
+        onAnswer: async (choice, answerMessage) => {
+            let stillAdmin = false;
+            try {
+                stillAdmin = await isAdminByCurrentMetadata(context.conn, chatId, context, answerMessage);
+            } catch {}
+            if (!stillAdmin) {
+                return context.conn.sendMessage(chatId, {
+                    text: '《✧》 No pude confirmar que sigas siendo administrador. No se modificó el bot primario.',
+                }, { quoted: answerMessage });
+            }
+
+            const currentBots = await listBotsInGroup(chatId);
+            const selected = currentBots.find(bot => bot.sessionKey === String(choice).trim());
+            if (!selected) {
+                return context.conn.sendMessage(chatId, {
+                    text: '《✧》 Ese socket ya no está conectado o no pertenece a este grupo. Vuelve a usar .setprimary.',
+                }, { quoted: answerMessage });
+            }
+
+            await saveGroupPrimary(chatId, selected.sessionKey, selected.number);
+            await context.conn.sendMessage(chatId, {
+                text: `《✿》 Bot primario actualizado.\\n\\nBot: +${selected.number}\\nSesión: ${selected.sessionKey}\\n\\nSolo este bot ejecutará los comandos en este grupo.`,
+            }, { quoted: answerMessage });
+        },
+    });
 }
 
 const handler = async (message, context) => {
