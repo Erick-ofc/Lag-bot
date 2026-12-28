@@ -3,71 +3,7 @@
   "total": 300,
   "logros": [
     {
-      "id": "nivel_0002",
-      "nombre": "Nivel 2",
-      "descripcion": "Alcanza el nivel 2.",
-      "categoria": "niveles",
-      "tipo": "nivel",
-      "objetivo": 2
-    },
-    {
-      "id": "nivel_0003",
-      "nombre": "Nivel 3",
-      "descripcion": "Alcanza el nivel 3.",
-      "categoria": "niveles",
-      "tipo": "nivel",
-      "objetivo": 3
-    },
-    {
-      "id": "nivel_0004",
-      "nombre": "Nivel 4",
-      "descripcion": "Alcanza el nivel 4.",
-      "categoria": "niveles",
-      "tipo": "nivel",
-      "objetivo": 4
-    },
-    {
-      "id": "nivel_0005",
-      "nombre": "Nivel 5",
-      "descripcion": "Alcanza el nivel 5.",
-      "categoria": "niveles",
-      "tipo": "nivel",
-      "objetivo": 5
-    },
-    {
-      "id": "nivel_0006",
-      "nombre": "Nivel 6",
-      "descripcion": "Alcanza el nivel 6.",
-      "categoria": "niveles",
-      "tipo": "nivel",
-      "objetivo": 6
-    },
-    {
-      "id": "nivel_0007",
-      "nombre": "Nivel 7",
-      "descripcion": "Alcanza el nivel 7.",
-      "categoria": "niveles",
-      "tipo": "nivel",
-      "objetivo": 7
-    },
-    {
-      "id": "nivel_0008",
-      "nombre": "Nivel 8",
-      "descripcion": "Alcanza el nivel 8.",
-      "categoria": "niveles",
-      "tipo": "nivel",
-      "objetivo": 8
-    },
-    {
-      "id": "nivel_0009",
-      "nombre": "Nivel 9",
-      "descripcion": "Alcanza el nivel 9.",
-      "categoria": "niveles",
-      "tipo": "nivel",
-      "objetivo": 9
-    },
-    {
-      "id": "nivel_0010",
+      "id": "nivel_00010",
       "nombre": "Nivel 10",
       "descripcion": "Alcanza el nivel 10.",
       "categoria": "niveles",
@@ -75,252 +11,316 @@
       "objetivo": 10
     },
     {
-      "id": "nivel_0011",
-      "nombre": "Nivel 11",
-      "descripcion": "Alcanza el nivel 11.",
+      "id": "nivel_00100",
+      "nombre": "Nivel 100",
+      "descripcion": "Alcanza el nivel 100.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 11
+      "objetivo": 100
     },
     {
-      "id": "nivel_0012",
-      "nombre": "Nivel 12",
-      "descripcion": "Alcanza el nivel 12.",
+      "id": "nivel_00200",
+      "nombre": "Nivel 200",
+      "descripcion": "Alcanza el nivel 200.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 12
+      "objetivo": 200
     },
     {
-      "id": "nivel_0013",
-      "nombre": "Nivel 13",
-      "descripcion": "Alcanza el nivel 13.",
+      "id": "nivel_00300",
+      "nombre": "Nivel 300",
+      "descripcion": "Alcanza el nivel 300.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 13
+      "objetivo": 300
     },
     {
-      "id": "nivel_0014",
-      "nombre": "Nivel 14",
-      "descripcion": "Alcanza el nivel 14.",
+      "id": "nivel_00400",
+      "nombre": "Nivel 400",
+      "descripcion": "Alcanza el nivel 400.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 14
+      "objetivo": 400
     },
     {
-      "id": "nivel_0015",
-      "nombre": "Nivel 15",
-      "descripcion": "Alcanza el nivel 15.",
+      "id": "nivel_00500",
+      "nombre": "Nivel 500",
+      "descripcion": "Alcanza el nivel 500.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 15
+      "objetivo": 500
     },
     {
-      "id": "nivel_0016",
-      "nombre": "Nivel 16",
-      "descripcion": "Alcanza el nivel 16.",
+      "id": "nivel_00600",
+      "nombre": "Nivel 600",
+      "descripcion": "Alcanza el nivel 600.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 16
+      "objetivo": 600
     },
     {
-      "id": "nivel_0017",
-      "nombre": "Nivel 17",
-      "descripcion": "Alcanza el nivel 17.",
+      "id": "nivel_00700",
+      "nombre": "Nivel 700",
+      "descripcion": "Alcanza el nivel 700.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 17
+      "objetivo": 700
     },
     {
-      "id": "nivel_0018",
-      "nombre": "Nivel 18",
-      "descripcion": "Alcanza el nivel 18.",
+      "id": "nivel_00800",
+      "nombre": "Nivel 800",
+      "descripcion": "Alcanza el nivel 800.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 18
+      "objetivo": 800
     },
     {
-      "id": "nivel_0019",
-      "nombre": "Nivel 19",
-      "descripcion": "Alcanza el nivel 19.",
+      "id": "nivel_00900",
+      "nombre": "Nivel 900",
+      "descripcion": "Alcanza el nivel 900.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 19
+      "objetivo": 900
     },
     {
-      "id": "nivel_0020",
-      "nombre": "Nivel 20",
-      "descripcion": "Alcanza el nivel 20.",
+      "id": "nivel_01000",
+      "nombre": "Nivel 1000",
+      "descripcion": "Alcanza el nivel 1000.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 20
+      "objetivo": 1000
     },
     {
-      "id": "nivel_0021",
-      "nombre": "Nivel 21",
-      "descripcion": "Alcanza el nivel 21.",
+      "id": "nivel_01100",
+      "nombre": "Nivel 1100",
+      "descripcion": "Alcanza el nivel 1100.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 21
+      "objetivo": 1100
     },
     {
-      "id": "nivel_0022",
-      "nombre": "Nivel 22",
-      "descripcion": "Alcanza el nivel 22.",
+      "id": "nivel_01200",
+      "nombre": "Nivel 1200",
+      "descripcion": "Alcanza el nivel 1200.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 22
+      "objetivo": 1200
     },
     {
-      "id": "nivel_0023",
-      "nombre": "Nivel 23",
-      "descripcion": "Alcanza el nivel 23.",
+      "id": "nivel_01300",
+      "nombre": "Nivel 1300",
+      "descripcion": "Alcanza el nivel 1300.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 23
+      "objetivo": 1300
     },
     {
-      "id": "nivel_0024",
-      "nombre": "Nivel 24",
-      "descripcion": "Alcanza el nivel 24.",
+      "id": "nivel_01400",
+      "nombre": "Nivel 1400",
+      "descripcion": "Alcanza el nivel 1400.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 24
+      "objetivo": 1400
     },
     {
-      "id": "nivel_0025",
-      "nombre": "Nivel 25",
-      "descripcion": "Alcanza el nivel 25.",
+      "id": "nivel_01500",
+      "nombre": "Nivel 1500",
+      "descripcion": "Alcanza el nivel 1500.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 25
+      "objetivo": 1500
     },
     {
-      "id": "nivel_0026",
-      "nombre": "Nivel 26",
-      "descripcion": "Alcanza el nivel 26.",
+      "id": "nivel_01600",
+      "nombre": "Nivel 1600",
+      "descripcion": "Alcanza el nivel 1600.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 26
+      "objetivo": 1600
     },
     {
-      "id": "nivel_0027",
-      "nombre": "Nivel 27",
-      "descripcion": "Alcanza el nivel 27.",
+      "id": "nivel_01700",
+      "nombre": "Nivel 1700",
+      "descripcion": "Alcanza el nivel 1700.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 27
+      "objetivo": 1700
     },
     {
-      "id": "nivel_0028",
-      "nombre": "Nivel 28",
-      "descripcion": "Alcanza el nivel 28.",
+      "id": "nivel_01800",
+      "nombre": "Nivel 1800",
+      "descripcion": "Alcanza el nivel 1800.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 28
+      "objetivo": 1800
     },
     {
-      "id": "nivel_0029",
-      "nombre": "Nivel 29",
-      "descripcion": "Alcanza el nivel 29.",
+      "id": "nivel_01900",
+      "nombre": "Nivel 1900",
+      "descripcion": "Alcanza el nivel 1900.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 29
+      "objetivo": 1900
     },
     {
-      "id": "nivel_0030",
-      "nombre": "Nivel 30",
-      "descripcion": "Alcanza el nivel 30.",
+      "id": "nivel_02000",
+      "nombre": "Nivel 2000",
+      "descripcion": "Alcanza el nivel 2000.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 30
+      "objetivo": 2000
     },
     {
-      "id": "nivel_0031",
-      "nombre": "Nivel 31",
-      "descripcion": "Alcanza el nivel 31.",
+      "id": "nivel_02100",
+      "nombre": "Nivel 2100",
+      "descripcion": "Alcanza el nivel 2100.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 31
+      "objetivo": 2100
     },
     {
-      "id": "nivel_0032",
-      "nombre": "Nivel 32",
-      "descripcion": "Alcanza el nivel 32.",
+      "id": "nivel_02200",
+      "nombre": "Nivel 2200",
+      "descripcion": "Alcanza el nivel 2200.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 32
+      "objetivo": 2200
     },
     {
-      "id": "nivel_0033",
-      "nombre": "Nivel 33",
-      "descripcion": "Alcanza el nivel 33.",
+      "id": "nivel_02300",
+      "nombre": "Nivel 2300",
+      "descripcion": "Alcanza el nivel 2300.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 33
+      "objetivo": 2300
     },
     {
-      "id": "nivel_0034",
-      "nombre": "Nivel 34",
-      "descripcion": "Alcanza el nivel 34.",
+      "id": "nivel_02400",
+      "nombre": "Nivel 2400",
+      "descripcion": "Alcanza el nivel 2400.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 34
+      "objetivo": 2400
     },
     {
-      "id": "nivel_0035",
-      "nombre": "Nivel 35",
-      "descripcion": "Alcanza el nivel 35.",
+      "id": "nivel_02500",
+      "nombre": "Nivel 2500",
+      "descripcion": "Alcanza el nivel 2500.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 35
+      "objetivo": 2500
     },
     {
-      "id": "nivel_0036",
-      "nombre": "Nivel 36",
-      "descripcion": "Alcanza el nivel 36.",
+      "id": "nivel_02600",
+      "nombre": "Nivel 2600",
+      "descripcion": "Alcanza el nivel 2600.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 36
+      "objetivo": 2600
     },
     {
-      "id": "nivel_0037",
-      "nombre": "Nivel 37",
-      "descripcion": "Alcanza el nivel 37.",
+      "id": "nivel_02700",
+      "nombre": "Nivel 2700",
+      "descripcion": "Alcanza el nivel 2700.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 37
+      "objetivo": 2700
     },
     {
-      "id": "nivel_0038",
-      "nombre": "Nivel 38",
-      "descripcion": "Alcanza el nivel 38.",
+      "id": "nivel_02800",
+      "nombre": "Nivel 2800",
+      "descripcion": "Alcanza el nivel 2800.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 38
+      "objetivo": 2800
     },
     {
-      "id": "nivel_0039",
-      "nombre": "Nivel 39",
-      "descripcion": "Alcanza el nivel 39.",
+      "id": "nivel_02900",
+      "nombre": "Nivel 2900",
+      "descripcion": "Alcanza el nivel 2900.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 39
+      "objetivo": 2900
     },
     {
-      "id": "nivel_0040",
-      "nombre": "Nivel 40",
-      "descripcion": "Alcanza el nivel 40.",
+      "id": "nivel_03000",
+      "nombre": "Nivel 3000",
+      "descripcion": "Alcanza el nivel 3000.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 40
+      "objetivo": 3000
     },
     {
-      "id": "nivel_0041",
-      "nombre": "Nivel 41",
-      "descripcion": "Alcanza el nivel 41.",
+      "id": "nivel_03100",
+      "nombre": "Nivel 3100",
+      "descripcion": "Alcanza el nivel 3100.",
       "categoria": "niveles",
       "tipo": "nivel",
-      "objetivo": 41
+      "objetivo": 3100
+    },
+    {
+      "id": "nivel_03200",
+      "nombre": "Nivel 3200",
+      "descripcion": "Alcanza el nivel 3200.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3200
+    },
+    {
+      "id": "nivel_03300",
+      "nombre": "Nivel 3300",
+      "descripcion": "Alcanza el nivel 3300.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3300
+    },
+    {
+      "id": "nivel_03400",
+      "nombre": "Nivel 3400",
+      "descripcion": "Alcanza el nivel 3400.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3400
+    },
+    {
+      "id": "nivel_03500",
+      "nombre": "Nivel 3500",
+      "descripcion": "Alcanza el nivel 3500.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3500
+    },
+    {
+      "id": "nivel_03600",
+      "nombre": "Nivel 3600",
+      "descripcion": "Alcanza el nivel 3600.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3600
+    },
+    {
+      "id": "nivel_03700",
+      "nombre": "Nivel 3700",
+      "descripcion": "Alcanza el nivel 3700.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3700
+    },
+    {
+      "id": "nivel_03800",
+      "nombre": "Nivel 3800",
+      "descripcion": "Alcanza el nivel 3800.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3800
+    },
+    {
+      "id": "nivel_03900",
+      "nombre": "Nivel 3900",
+      "descripcion": "Alcanza el nivel 3900.",
+      "categoria": "niveles",
+      "tipo": "nivel",
+      "objetivo": 3900
     },
     {
       "id": "dias_0001",
