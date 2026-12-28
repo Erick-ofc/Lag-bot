@@ -3,8 +3,26 @@ import { resolveLid } from '../../lib/lidResolver.js';
 import { loadGroupPrimary, saveGroupPrimary } from '../../system/groupPrimary.js';
 import { setPromptHandler } from '../../system/promptManager.js';
 
-const digits = value => String(value || '').split('@')[0].split(':')[0].replace(/\D/g, '');
 const jidBase = value => String(value || '').split(':')[0];
+
+function phoneNumber(value) {
+    if (!value) return null;
+    if (typeof value === 'object') {
+        for (const candidate of [value.phoneNumber, value.phoneJid, value.pn, value.jid, value.id, value.user]) {
+            const found = phoneNumber(candidate);
+            if (found) return found;
+        }
+        return null;
+    }
+    const raw = String(value).trim();
+    if (!raw || raw.endsWith('@lid') || raw.endsWith('@g.us') || raw.endsWith('@broadcast')) return null;
+    if (raw.endsWith('@s.whatsapp.net')) {
+        const number = raw.split('@')[0].split(':')[0].replace(/\D/g, '');
+        return /^\d{8,15}$/.test(number) ? number : null;
+    }
+    if (/^\+?\d{8,15}$/.test(raw)) return raw.replace(/\D/g, '');
+    return null;
+}
 
 function sessionKeyFor(session) {
     const tipo = session.config?.tipo || session.tipo;
@@ -18,9 +36,62 @@ function sessionKeyFor(session) {
     return `${type}:${session.sessionId || 'principal'}`;
 }
 
-async function getResolvedNumber(sock, jid) {
-    const identity = await resolveLid(sock, jid, { attempts: 2, delayMs: 150 });
-    return identity.phoneNumber || digits(identity.jid);
+async function collectIdentity(sock, values = []) {
+    const numbers = new Set();
+    const jids = new Set();
+    for (const value of values.flat(Infinity).filter(Boolean)) {
+        if (typeof value === 'object') {
+            for (const key of ['id', 'jid', 'phoneNumber', 'phoneJid', 'pn', 'lid', 'participantAlt']) {
+                if (value[key]) values.push(value[key]);
+            }
+            continue;
+        }
+        const raw = String(value);
+        if (raw.endsWith('@lid')) {
+            jids.add(jidBase(raw));
+            const resolved = await resolveLid(sock, raw, { attempts: 2, delayMs: 100 });
+            const number = phoneNumber(resolved.phoneNumber || resolved.phoneJid || resolved.jid);
+            if (number) numbers.add(number);
+            continue;
+        }
+        const number = phoneNumber(raw);
+        if (number) {
+            numbers.add(number);
+            jids.add(`${number}@s.whatsapp.net`);
+        } else if (raw.includes('@')) {
+            jids.add(jidBase(raw));
+        }
+    }
+    return { numbers, jids };
+}
+
+async function getBotIdentity(sock) {
+    const user = sock.user || {};
+    return collectIdentity(sock, [
+        user.id, user.lid, user.phoneNumber, user.phoneJid, user.jid,
+    ]);
+}
+
+async function getGroupParticipantsIdentity(sock, metadata) {
+    const identities = [];
+    for (const participant of metadata.participants || []) {
+        identities.push(await collectIdentity(sock, [
+            participant.id,
+            participant.jid,
+            participant.phoneNumber,
+            participant.phoneJid,
+            participant.pn,
+            participant.lid,
+            participant.participantAlt,
+        ]));
+    }
+    return identities;
+}
+
+function identitiesMatch(left, right) {
+    for (const number of left.numbers) if (right.numbers.has(number)) return true;
+    for (const jid of left.jids) if (right.jids.has(jid)) return true;
+    return false;
 }
 
 async function isAdminByCurrentMetadata(conn, chatId, context, message) {
@@ -32,18 +103,17 @@ async function isAdminByCurrentMetadata(conn, chatId, context, message) {
         message.key?.participantAlt,
         ...(context.promptSenderAliases || []),
     ].filter(Boolean);
-    const senderNumbers = new Set(senderJids.map(digits).filter(Boolean));
-    const senderRaw = new Set(senderJids.map(jidBase));
+    const senderIdentity = await collectIdentity(conn, senderJids);
 
     for (const participant of metadata.participants || []) {
-        const participantJid = participant.id || participant.jid || '';
-        if (!participantJid) continue;
-        let matched = senderRaw.has(jidBase(participantJid));
-        if (!matched) {
-            const participantNumber = await getResolvedNumber(conn, participantJid);
-            matched = Boolean(participantNumber && senderNumbers.has(participantNumber));
+        const participantIdentity = await collectIdentity(conn, [
+            participant.id, participant.jid, participant.phoneNumber,
+            participant.phoneJid, participant.pn, participant.lid,
+            participant.participantAlt,
+        ]);
+        if (identitiesMatch(senderIdentity, participantIdentity)) {
+            return participant.admin === 'admin' || participant.admin === 'superadmin';
         }
-        if (matched) return participant.admin === 'admin' || participant.admin === 'superadmin';
     }
     return false;
 }
@@ -51,21 +121,19 @@ async function isAdminByCurrentMetadata(conn, chatId, context, message) {
 async function listBotsInGroup(chatId) {
     const connected = listConnectedSessions();
     const results = [];
+
     for (const session of connected) {
         const liveSock = session.sock;
         if (!liveSock) continue;
         try {
             const metadata = await liveSock.groupMetadata(chatId);
-            const botJid = liveSock.user?.id || '';
-            const botNumber = await getResolvedNumber(liveSock, botJid);
-            if (!botNumber) continue;
-            const participantNumbers = new Set();
-            for (const participant of metadata.participants || []) {
-                const jid = participant.id || participant.jid || '';
-                if (!jid) continue;
-                participantNumbers.add(await getResolvedNumber(liveSock, jid));
-            }
-            if (!participantNumbers.has(botNumber)) continue;
+            const botIdentity = await getBotIdentity(liveSock);
+            if (!botIdentity.numbers.size && !botIdentity.jids.size) continue;
+
+            const participants = await getGroupParticipantsIdentity(liveSock, metadata);
+            const isMember = participants.some(identity => identitiesMatch(botIdentity, identity));
+            if (!isMember) continue;
+
             const tipo = session.config?.tipo || session.tipo;
             const typeLabel = tipo === 'Principal' || tipo === 'principal'
                 ? 'Principal'
@@ -74,43 +142,46 @@ async function listBotsInGroup(chatId) {
                     : tipo === 'Sub' || tipo === 'subbots'
                         ? 'Sub'
                         : 'Premium';
+            const number = [...botIdentity.numbers][0];
             results.push({
                 sessionKey: sessionKeyFor(session),
-                number: botNumber,
-                title: `${typeLabel} · +${botNumber}`,
+                number: number || [...botIdentity.jids][0],
+                title: `${typeLabel} · ${number ? '+' + number : 'LID verificada'}`,
                 description: liveSock.user?.name || 'Bot vinculado',
             });
-        } catch {
-            // Si no se puede verificar que el socket pertenezca al grupo, no se ofrece.
+        } catch (error) {
+            console.warn('[LAG BOT] No se pudo comprobar la pertenencia de un socket al grupo:', error?.message || error);
         }
     }
     return [...new Map(results.map(item => [item.sessionKey, item])).values()];
 }
 
 async function sendHelp(message, context, chatId, bots) {
-    const text = [
+    const body = [
         '*𓏲๋࣭࣪˖🏮˖⁩ Usos del setprimary*',
-        'selecciona un bot primario con con:',
+        'Selecciona el bot primario con:',
         ' *.setprimary @user*',
-        'Oh utilizando:',
+        'O utilizando:',
         ' *.setprimary 549xxxx*',
-        '_《❀》Oh utiliza el boton de abajo para ver la lista de bots y seleccionar uno_',
+        '_《❀》También puedes abrir la lista de bots y seleccionar uno._',
     ].join('\n');
 
     if (!bots.length) {
-        return context.conn.sendMessage(chatId, { text: text + '\n\n《✧》 No hay otros bots conectados y vinculados a este grupo.' }, { quoted: message });
+        return context.conn.sendMessage(chatId, {
+            text: body + '\n\n《✧》 No encontré sesiones conectadas cuyo número o identidad coincida con un participante de este grupo.',
+        }, { quoted: message });
     }
 
     await context.conn.sendMessage(chatId, {
         interactive: {
-            body: text,
+            body,
             footer: 'LAG BOT · Bot primario del grupo',
             nativeFlow: {
                 buttons: [{
                     type: 'single_select',
                     title: '🌱 Selecciona un socket',
                     sections: [{
-                        title: 'Bots vinculados a este grupo',
+                        title: 'Bots detectados en este grupo',
                         rows: bots.map(bot => ({
                             title: bot.title,
                             id: bot.sessionKey,
@@ -142,13 +213,13 @@ async function sendHelp(message, context, chatId, bots) {
             const selected = currentBots.find(bot => bot.sessionKey === String(choice).trim());
             if (!selected) {
                 return context.conn.sendMessage(chatId, {
-                    text: '《✧》 Ese socket ya no está conectado o no pertenece a este grupo. Vuelve a usar .setprimary.',
+                    text: '《✧》 Ese socket ya no está conectado o ya no aparece como participante del grupo. Vuelve a usar .setprimary.',
                 }, { quoted: answerMessage });
             }
 
             await saveGroupPrimary(chatId, selected.sessionKey, selected.number);
             await context.conn.sendMessage(chatId, {
-                text: `《✿》 Bot primario actualizado.\n\nBot: +${selected.number}\nSesión: ${selected.sessionKey}\n\nSolo este bot ejecutará los comandos en este grupo.`,
+                text: `《✿》 Bot primario actualizado.\n\nBot: ${selected.number}\nSesión: ${selected.sessionKey}\n\nSolo este bot ejecutará los comandos en este grupo.`,
             }, { quoted: answerMessage });
         },
     });
@@ -175,28 +246,33 @@ const handler = async (message, context) => {
         || message.message?.ephemeralMessage?.message?.extendedTextMessage?.contextInfo?.mentionedJid?.[0]
         || '';
     const rawTarget = mentionedJid || context.args?.[0] || '';
-    const targetIdentity = String(rawTarget).endsWith('@lid')
-        ? await resolveLid(context.conn, rawTarget, { attempts: 3 })
-        : null;
-    const targetNumber = targetIdentity?.phoneNumber || digits(rawTarget);
 
     if (!rawTarget) {
         await loadGroupPrimary(chatId);
         return sendHelp(message, context, chatId, bots);
     }
 
+    let targetNumber = phoneNumber(rawTarget);
+    if (String(rawTarget).endsWith('@lid')) {
+        const targetIdentity = await collectIdentity(context.conn, [rawTarget]);
+        targetNumber = [...targetIdentity.numbers][0] || null;
+    }
     if (!targetNumber) {
-        return context.conn.sendMessage(chatId, { text: '《✧》 No pude identificar el número indicado. Menciona al bot o escribe su número con código de país.' }, { quoted: message });
+        return context.conn.sendMessage(chatId, {
+            text: '《✧》 No pude traducir esa identidad a un número telefónico. Menciona al bot o escribe su número con código de país.',
+        }, { quoted: message });
     }
 
     const selected = bots.find(bot => bot.number === targetNumber);
     if (!selected) {
-        return context.conn.sendMessage(chatId, { text: '《✧》 Ese número no corresponde a una sesión de bot conectada y vinculada a este grupo. No se cambió el bot primario.' }, { quoted: message });
+        return context.conn.sendMessage(chatId, {
+            text: `《✧》 El número +${targetNumber} no coincide con ninguna sesión de bot conectada que figure como participante de este grupo. No se cambió el bot primario.`,
+        }, { quoted: message });
     }
 
     await saveGroupPrimary(chatId, selected.sessionKey, selected.number);
     return context.conn.sendMessage(chatId, {
-        text: `《✿》 Bot primario actualizado.\n\nBot: +${selected.number}\nSesión: ${selected.sessionKey}\n\nSolo este bot ejecutará los comandos en este grupo.`,
+        text: `《✿》 Bot primario actualizado.\n\nBot: ${selected.number}\nSesión: ${selected.sessionKey}\n\nSolo este bot ejecutará los comandos en este grupo.`,
     }, { quoted: message });
 };
 
