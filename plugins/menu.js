@@ -86,87 +86,55 @@ const handler = async (msg, {
 
     const subcommand = String(args[0] || '').toLowerCase();
 
+    const menuHeader = [
+        '╭─◢ *MENU DEL BOT* ◣',
+        \`║『✏️』Bot: \${botName}\`,
+        \`║『🫟』Tipo: \${botType}\`,
+        \`║『🏮』user: \${pushName}\`,
+        \`║『🌱』Plugins: \${accessible.length}\`,
+        \`║『🌾』Prefijos: (\${prefixes.join(' ')})\`,
+        '╰────',
+    ].join('\n');
+
     if (subcommand === 'categoria' && args[1]) {
         const category = clean(args[1]);
         const entries = grouped.get(category);
 
         if (!entries?.length) {
             return conn.sendMessage(chatId, {
-                text: '『✧』 Esa categoría no está disponible para tu usuario. Escribe .menu para volver.',
+                text: '《✧》 Esa categoría no está disponible para tu usuario. Escribe .menu para abrir el menú.',
             }, { quoted: msg });
         }
 
-        const label = CATEGORY_NAMES[category]
-            || category.replace(/[-_]/g, ' ').toUpperCase();
-        const lines = [
-            `『✿』 ${label.toUpperCase()}`,
-            '',
-            ...entries.map(item => {
-                const aliasText = item.aliases.length
-                    ? ` | Alias: ${item.aliases.map(alias => prefix + alias).join(', ')}`
-                    : '';
-                return `『✧』 ${prefix}${item.canonical}${aliasText}\n${item.description}`;
-            }),
-            '',
-            '『❀』 Powered by Lag System',
+        const categoryLines = [
+            menuHeader.replace('╰────', '╰──────'),
+            \`╭─ *categoría: \${category}*\`,
         ];
 
-        return conn.sendMessage(chatId, {
-            interactive: {
-                body: lines.join('\n'),
-                footer: 'LAG BOT · Powered by Lag System',
-                nativeFlow: {
-                    buttons: [{
-                        type: 'quick_reply',
-                        id: `${prefix}menu categorias`,
-                        text: 'Volver a categorías',
-                    }],
-                },
-            },
-        }, { quoted: msg });
-    }
+        for (const item of entries) {
+            const commands = [item.canonical, ...item.aliases]
+                .map(command => \`#\${command}\`)
+                .join(' ');
+            categoryLines.push(\`║\${commands}\`);
+            categoryLines.push(\`║✐ \${item.description}\`);
+        }
 
-    if (subcommand === 'categorias') {
-        const rows = [...grouped.entries()].map(([key, entries]) => ({
-            title: `『✿』 ${CATEGORY_NAMES[key] || key.toUpperCase()}`,
-            id: `${prefix}menu categoria ${clean(key)}`,
-            description: `${entries.length} ${entries.length === 1 ? 'comando' : 'comandos'}`,
-        }));
+        categoryLines.push('╰──────');
 
         return conn.sendMessage(chatId, {
-            list: {
-                title: 'Categorías de LAG BOT',
-                body: '『✧』 Selecciona la categoría que quieres consultar.',
-                footer: 'Powered by Lag System',
-                buttonText: 'Seleccionar categoría',
-                sections: [{
-                    title: '『✿』 Categorías disponibles',
-                    rows,
-                }],
-            },
+            text: categoryLines.join('\n'),
         }, { quoted: msg });
     }
-
-    const senderJid = msg.key.participant || chatId;
-    const greeting = [
-        `『✧』Hola @${String(senderJid).split('@')[0]}, soy ${botName} ${botType}`,
-        'Aquí tienes la lista de comandos a tu disposición.',
-        '',
-        `『✿』Comandos: ${accessible.length}`,
-        `『❀』Prefijos: (${prefixes.map(item => `'${item}'`).join(' · ')})`,
-        '',
-        'Powered by Lag System',
-    ].join('\n');
 
     const categoryRows = [...grouped.entries()].map(([key, entries]) => ({
         title: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
-        description: `${entries.length} ${entries.length === 1 ? 'comando' : 'comandos'}`,
-        id: `${prefix}menu categoria ${clean(key)}`,
+        description: \`\${entries.length} \${entries.length === 1 ? 'comando' : 'comandos'}\`,
+        id: \`\${prefix}menu categoria \${clean(key)}\`,
     }));
 
     const interactive = {
         interactive: {
-            body: greeting,
+            body: \`\${menuHeader}\n© Locos y asociados\nPowered by lag system\`,
             footer: 'Powered by Lag System',
             nativeFlow: {
                 buttons: [{
@@ -179,7 +147,6 @@ const handler = async (msg, {
                 }],
             },
         },
-        mentions: [senderJid],
     };
 
     if (config.banner) {
@@ -193,10 +160,8 @@ const handler = async (msg, {
         return await conn.sendMessage(chatId, interactive, { quoted: msg });
     } catch (error) {
         console.error('[LAG BOT] No se pudo enviar el menú interactivo:', error);
-        // Fallback legible si WhatsApp rechaza el formato interactivo.
         return conn.sendMessage(chatId, {
-            text: greeting + '\n\n《✧》 No se pudo cargar el selector interactivo.',
-            mentions: [senderJid],
+            text: \`\${menuHeader}\n© Locos y asociados\nPowered by lag system\n\n《✧》 No se pudo cargar el selector interactivo.\`,
         }, { quoted: msg });
     }
 };
