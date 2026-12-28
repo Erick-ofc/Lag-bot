@@ -135,50 +135,33 @@ const handler = async (msg, {
         return sendText(categoryLines.join('\n'));
     }
 
-    const page = subcommand === 'pagina'
-        ? Math.max(1, Number.parseInt(args[1], 10) || 1)
-        : 1;
-    const categories = [...grouped.entries()];
-    const pageSize = 8;
-    const start = (page - 1) * pageSize;
-    const pageCategories = categories.slice(start, start + pageSize);
-
-    if (subcommand === 'pagina' && start >= categories.length) {
-        return sendText('《✧》 Esa página del menú no existe. Escribe .menu para volver al inicio.');
-    }
-
-    // Native Flow usa quick_reply: son botones visibles dentro del mismo mensaje.
-    // Se limita a 10 botones por mensaje para mantener compatibilidad.
-    const buttons = [{
-        type: 'quick_reply',
+    const categoryRows = [{
+        title: 'Menú completo',
+        description: 'Ver todos los comandos y categorías',
         id: `${prefix}menu completo`,
-        text: 'Menú completo',
-    }, ...pageCategories.map(([key]) => ({
-        type: 'quick_reply',
+    }, ...[...grouped.entries()].map(([key, entries]) => ({
+        title: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
+        description: `${entries.length} ${entries.length === 1 ? 'comando' : 'comandos'}`,
         id: `${prefix}menu categoria ${clean(key)}`,
-        text: CATEGORY_NAMES[key] || key.replace(/[-_]/g, ' ').toUpperCase(),
     }))];
 
-    if (start + pageSize < categories.length) {
-        buttons.push({
-            type: 'quick_reply',
-            id: `${prefix}menu pagina ${page + 1}`,
-            text: 'Siguiente página',
-        });
-    } else if (page > 1) {
-        buttons.push({
-            type: 'quick_reply',
-            id: `${prefix}menu pagina ${page - 1}`,
-            text: 'Página anterior',
-        });
-    }
-
+    // Native Flow single_select: un único botón que abre la lista de opciones.
+    // El botón debe usar name + buttonParamsJson; no type/title/sections directamente.
     const interactive = {
         interactive: {
             body: `${menuHeader}\n© Locos y asociados\nSelecciona una categoría:`,
             footer: 'Powered by Lag System',
             nativeFlow: {
-                buttons,
+                buttons: [{
+                    name: 'single_select',
+                    buttonParamsJson: JSON.stringify({
+                        title: 'Seleccionar categoría',
+                        sections: [{
+                            title: 'Categorías disponibles',
+                            rows: categoryRows,
+                        }],
+                    }),
+                }],
                 messageVersion: 1,
             },
         },
@@ -194,7 +177,7 @@ const handler = async (msg, {
     try {
         return await conn.sendMessage(chatId, interactive, { quoted: msg });
     } catch (error) {
-        console.error('[LAG BOT] No se pudo enviar el menú con botones:', error);
+        console.error('[LAG BOT] No se pudo enviar el menú interactivo:', error);
         return sendText(
             `${menuHeader}\n© Locos y asociados\nPowered by lag system\n\nEscribe .menu completo para ver todos los comandos.`
         );
