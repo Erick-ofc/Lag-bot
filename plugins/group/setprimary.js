@@ -148,7 +148,7 @@ async function sendHelp(message, context, chatId, bots) {
 
             await saveGroupPrimary(chatId, selected.sessionKey, selected.number);
             await context.conn.sendMessage(chatId, {
-                text: `《✿》 Bot primario actualizado.\\n\\nBot: +${selected.number}\\nSesión: ${selected.sessionKey}\\n\\nSolo este bot ejecutará los comandos en este grupo.`,
+                text: `《✿》 Bot primario actualizado.\n\nBot: +${selected.number}\nSesión: ${selected.sessionKey}\n\nSolo este bot ejecutará los comandos en este grupo.`,
             }, { quoted: answerMessage });
         },
     });
