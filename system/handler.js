@@ -102,29 +102,38 @@ async function notifyUnlocked(sock, message, unlocked, progress) {
         '',
         `Ξ❏ *Logros restantes: ${remaining}*`,
         '> Puedes ver tus logros con .mislogros, o utilizar el botón de abajo para ver tus logros.',
-    ].join('\n');
+    ].join('\\n');
 
     try {
-        await sock.sendMessage(chatId, {
-            video: { url: 'https://raw.githubusercontent.com/starlyn-chann/Mistic-star/main/tourl/1798414263805-c1B0P58HKZkD.mp4' },
-            gifPlayback: true,
-            caption: text,
-            mentions: [userJid],
-        }, { quoted: message });
-
+        // Un solo mensaje interactivo: el GIF queda como encabezado multimedia
+        // y el botón aparece debajo del mismo texto.
         await sock.sendMessage(chatId, {
             replyButtons: {
-                body: '『✿』 Abre tu colección de logros:',
+                header: {
+                    video: { url: 'https://raw.githubusercontent.com/starlyn-chann/Mistic-star/main/tourl/1798414263805-c1B0P58HKZkD.mp4' },
+                },
+                body: text,
                 footer: 'LAG BOT · Sistema de logros',
                 buttons: [{ id: '.mislogros', text: 'Ver mis logros' }],
             },
+            mentions: [userJid],
         }, { quoted: message });
     } catch (error) {
-        console.error('[LAG BOT] No se pudo enviar el aviso multimedia de logros:', error);
+        console.error('[LAG BOT] No se pudo enviar el aviso interactivo de logros:', error);
         try {
-            await sock.sendMessage(chatId, { text, mentions: [userJid] }, { quoted: message });
+            await sock.sendMessage(chatId, {
+                video: { url: 'https://raw.githubusercontent.com/starlyn-chann/Mistic-star/main/tourl/1798414263805-c1B0P58HKZkD.mp4' },
+                gifPlayback: true,
+                caption: text,
+                mentions: [userJid],
+            }, { quoted: message });
         } catch (fallbackError) {
             console.error('[LAG BOT] Tampoco se pudo enviar el aviso de logros:', fallbackError);
+            try {
+                await sock.sendMessage(chatId, { text: `${text}\\n\\nUsa .mislogros para ver tu colección.`, mentions: [userJid] }, { quoted: message });
+            } catch (textError) {
+                console.error('[LAG BOT] No se pudo enviar el aviso de texto de logros:', textError);
+            }
         }
     }
 }
@@ -205,8 +214,8 @@ export default async function handler(sock, message, plugins, botConfig = config
         ? ''
         : (message.key?.participantAlt || message.key?.remoteJidAlt || '');
     if (senderOriginalJid.endsWith('@lid') && String(alternateJid).endsWith('@s.whatsapp.net')) {
-        const phoneNumber = String(alternateJid).split('@')[0].split(':')[0].replace(/\D/g, '');
-        if (/^\d{8,15}$/.test(phoneNumber)) {
+        const phoneNumber = String(alternateJid).split('@')[0].split(':')[0].replace(/\\D/g, '');
+        if (/^\\d{8,15}$/.test(phoneNumber)) {
             senderIdentity = {
                 ...senderIdentity,
                 jid: `${phoneNumber}@s.whatsapp.net`,
@@ -219,7 +228,7 @@ export default async function handler(sock, message, plugins, botConfig = config
     }
 
     const manualPhone = senderOriginalJid.endsWith('@lid') ? botConfig.lidMap?.[senderOriginalJid] : null;
-    if (manualPhone && /^\d{8,15}$/.test(String(manualPhone))) {
+    if (manualPhone && /^\\d{8,15}$/.test(String(manualPhone))) {
         const phoneJid = String(manualPhone) + '@s.whatsapp.net';
         senderIdentity = { ...senderIdentity, jid: phoneJid, phoneJid, phoneNumber: String(manualPhone), resolved: true, manual: true };
     }
@@ -230,7 +239,7 @@ export default async function handler(sock, message, plugins, botConfig = config
     const messageDetail = text || Object.keys(message.message || {}).join(', ') || 'Mensaje sin texto';
     // En mensajes enviados, mostrar el número de la cuenta conectada, no el destinatario.
     // Solo afecta la presentación del log; no modifica JIDs ni identidades internas.
-    const botPhoneNumber = String(sock.user?.id || '').split('@')[0].split(':')[0].replace(/\\D/g, '') || 'No disponible';
+    const botPhoneNumber = String(sock.user?.id || '').split('@')[0].split(':')[0].replace(/\\\\D/g, '') || 'No disponible';
     await recordSessionLog({
         kind: messageKind,
         status: messageKind === 'message_sent' ? 'sent' : 'received',
@@ -252,7 +261,7 @@ export default async function handler(sock, message, plugins, botConfig = config
             await recordSessionLog({ kind: 'command_ignored', status: 'ignored', name: message.pushName, number: senderIdentity.phoneNumber, session: sessionKey, chat: chatId, detail: text, reason: 'Falta el nombre de la operación después de $.' });
             return;
         }
-        const [operation, ...rest] = shellInput.split(/\s+/);
+        const [operation, ...rest] = shellInput.split(/\\s+/);
         command = '$';
         args = [operation, ...rest].filter(Boolean);
         plugin = plugins.get('$') || null;
@@ -261,7 +270,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         if (prefix) {
             const input = text.slice(prefix.length).trim();
             if (input) {
-                const [commandName, ...rest] = input.split(/\s+/);
+                const [commandName, ...rest] = input.split(/\\s+/);
                 command = commandName.toLowerCase();
                 args = rest;
 
@@ -320,7 +329,7 @@ export default async function handler(sock, message, plugins, botConfig = config
             await recordSessionLog({
                 kind: 'message_ignored',
                 status: 'ignored',
-                name: message.pushName,
+                name: message.pushName || 'Usuario',
                 number: senderIdentity.phoneNumber,
                 session: sessionKey,
                 chat: chatId,
@@ -369,7 +378,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         || (botOwnerJid && (senderIdentity.jid === botOwnerJid || senderOriginalJid === botOwnerJid))
     );
     const configuredOwners = Array.isArray(botConfig.owner) ? botConfig.owner : [];
-    const senderDigits = String(senderNumber || '').replace(/\D/g, '');
+    const senderDigits = String(senderNumber || '').replace(/\\D/g, '');
     const isOwner = Boolean(
         configuredOwners.some(owner => {
         const value = String(owner || '').trim();
@@ -377,7 +386,7 @@ export default async function handler(sock, message, plugins, botConfig = config
         if (value.includes('@lid') || value.includes('@s.whatsapp.net')) {
             return value === senderIdentity.jid || value === senderOriginalJid;
         }
-        const digits = value.replace(/\D/g, '');
+        const digits = value.replace(/\\D/g, '');
         return Boolean(digits && senderDigits && digits === senderDigits);
         })
     );
