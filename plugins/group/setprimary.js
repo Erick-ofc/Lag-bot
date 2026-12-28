@@ -39,10 +39,12 @@ function sessionKeyFor(session) {
 async function collectIdentity(sock, values = []) {
     const numbers = new Set();
     const jids = new Set();
-    for (const value of values.flat(Infinity).filter(Boolean)) {
+    const queue = [...values.flat(Infinity).filter(Boolean)];
+    for (let index = 0; index < queue.length; index++) {
+        const value = queue[index];
         if (typeof value === 'object') {
             for (const key of ['id', 'jid', 'phoneNumber', 'phoneJid', 'pn', 'lid', 'participantAlt']) {
-                if (value[key]) values.push(value[key]);
+                if (value[key]) queue.push(value[key]);
             }
             continue;
         }
