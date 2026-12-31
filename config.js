@@ -8,7 +8,7 @@ export default {
     version: '3.0.4',
     tipo: 'Principal',
     currency: '$pesos',
-    creador: 'Erick',
+    creador: 'Locos y asociados',
     canalId: '120363430325832555@newsletter',
     canalNombre: 'LOCOS Y ASOCIADOS',
 };
