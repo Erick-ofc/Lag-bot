@@ -8,6 +8,14 @@ const storage = fileURLToPath(
 
 const activeTimers = new Map()
 
+async function reply(context, message, text) {
+  return context.conn.sendMessage(
+    message.key.remoteJid,
+    { text },
+    { quoted: message }
+  )
+}
+
 function getFile(sessionKey, groupId) {
   return path.join(
     storage,
@@ -19,17 +27,12 @@ function getDuration(args) {
   const amount = Number(args[0])
   const unit = String(args[1] || '').toUpperCase()
 
-  const units = {
-    S: 1000,
-    M: 60000,
-    H: 3600000
-  }
+  const units = { S: 1000, M: 60000, H: 3600000 }
 
   if (!Number.isSafeInteger(amount) || amount < 1 || !units[unit])
     return null
 
   const duration = amount * units[unit]
-
   return Number.isSafeInteger(duration) ? duration : null
 }
 
@@ -37,57 +40,50 @@ async function execute(conn, file, data, key) {
   try {
     const saved = JSON.parse(await fs.readFile(file, 'utf8'))
 
-    if (
-      saved.dueAt !== data.dueAt ||
-      saved.action !== data.action
-    ) return
+    if (saved.dueAt !== data.dueAt || saved.action !== data.action)
+      return
 
-    await conn.groupSettingUpdate(
-      data.groupId,
-      data.action === 'open' ? 'not_announcement' : 'announcement'
-    )
-
+    await conn.groupSettingUpdate(data.groupId, 'not_announcement')
     await fs.rm(file, { force: true })
     activeTimers.delete(key)
 
+    console.log('[CLOSE2] Grupo abierto automáticamente:', data.groupId)
   } catch (error) {
-    if (error.code !== 'ENOENT')
+    if (error.code !== 'ENOENT') {
       console.error('[CLOSE2 TIMER]', error)
+    }
   }
 }
 
 function schedule(conn, file, data, key) {
   const previous = activeTimers.get(key)
-
   if (previous) clearTimeout(previous)
 
   const check = async () => {
     const remaining = data.dueAt - Date.now()
 
     if (remaining > 0) {
-      const timer = setTimeout(
-        check,
-        Math.min(remaining, 2147483647)
+      activeTimers.set(
+        key,
+        setTimeout(check, Math.min(remaining, 2147483647))
       )
-
-      activeTimers.set(key, timer)
       return
     }
 
     await execute(conn, file, data, key)
   }
 
-  const timer = setTimeout(
-    check,
-    Math.min(Math.max(0, data.dueAt - Date.now()), 2147483647)
+  activeTimers.set(
+    key,
+    setTimeout(check, Math.min(Math.max(0, data.dueAt - Date.now()), 2147483647))
   )
-
-  activeTimers.set(key, timer)
 }
 
 async function restore(conn, file, key) {
   try {
     const data = JSON.parse(await fs.readFile(file, 'utf8'))
+
+    if (data.action !== 'open') return
 
     if (data.dueAt <= Date.now()) {
       await execute(conn, file, data, key)
@@ -112,28 +108,39 @@ export default async function handler(message, context) {
 
   const groupId = message.key?.remoteJid
 
-  if (!groupId?.endsWith('@g.us'))
-    return message.reply('《✿》 Este comando solo funciona en grupos.')
+  if (!groupId?.endsWith('@g.us')) {
+    return reply(context, message, '《✿》 Este comando solo funciona en grupos.')
+  }
 
-  const metadata = await conn.groupMetadata(groupId)
+  let metadata
 
-  const normalize = jid =>
-    String(jid || '').split(':')[0].toLowerCase()
+  try {
+    metadata = await conn.groupMetadata(groupId)
+  } catch (error) {
+    console.error('[CLOSE2 METADATA]', error)
+    return reply(context, message, '《✿》No pude consultar los datos del grupo.')
+  }
+
+  const normalize = jid => String(jid || '').split(':')[0].toLowerCase()
 
   const ids = [
     senderJid,
     senderOriginalJid,
+    message.key?.participant,
+    message.key?.participantAlt,
     ...promptSenderAliases
   ].filter(Boolean).map(normalize)
 
   const admin = metadata.participants?.find(p =>
-    [p.id, p.jid, p.lid, p.phoneNumber]
+    [p.id, p.jid, p.lid, p.phoneNumber, p.pn]
       .filter(Boolean)
       .some(id => ids.includes(normalize(id)))
   )
 
-  if (!admin?.admin && !admin?.isAdmin)
-    return message.reply('《✿》 Este comando es solo para administradores.')
+  if (admin?.admin !== 'admin' && admin?.admin !== 'superadmin') {
+    return reply(context, message,
+      '《✿》 Este comando es solo para administradores.')
+  }
 
   const file = getFile(sessionKey, groupId)
   const key = `${sessionKey}:${groupId}`
@@ -143,22 +150,22 @@ export default async function handler(message, context) {
   const duration = getDuration(args)
 
   if (!duration) {
-    return message.reply(
+    return reply(context, message,
       '《✿》 Uso correcto: .close2 cantidad unidad\n\n' +
       'Ejemplos:\n' +
       '.close2 30 S  (30 segundos)\n' +
       '.close2 10 M  (10 minutos)\n' +
       '.close2 2 H   (2 horas)\n\n' +
       'Ξ✿ Cierra el grupo ahora y lo abre automáticamente al terminar el tiempo.\n' +
-      'S = segundos | M = minutos | H = horas.'
-    )
+      'S = segundos | M = minutos | H = horas.')
   }
 
   try {
     await conn.groupSettingUpdate(groupId, 'announcement')
   } catch (error) {
-    console.error('[CLOSE2]', error)
-    return message.reply('《✿》Para ejecutar este comando necesito ser admin del grupo.')
+    console.error('[CLOSE2 PERMISSIONS]', error)
+    return reply(context, message,
+      '《✿》Para ejecutar este comando necesito ser admin del grupo.')
   }
 
   try {
@@ -173,19 +180,17 @@ export default async function handler(message, context) {
     }
 
     const temp = `${file}.tmp`
-
     await fs.writeFile(temp, JSON.stringify(data, null, 2))
     await fs.rename(temp, file)
 
     schedule(conn, file, data, key)
 
-    return message.reply(
-      `Ξ✿ Grupo cerrado correctamente.\nSe abrirá automáticamente en ${args[0]} ${String(args[1]).toUpperCase()}.`
-    )
+    return reply(context, message,
+      `Ξ✿ Grupo cerrado correctamente.\nSe abrirá automáticamente en ${args[0]} ${String(args[1]).toUpperCase()}.`)
 
   } catch (error) {
     console.error('[CLOSE2 STORAGE]', error)
-    return message.reply('《✿》No pude guardar el temporizador.')
+    return reply(context, message, '《✿》No pude guardar el temporizador.')
   }
 }
 
