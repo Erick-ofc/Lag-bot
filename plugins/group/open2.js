@@ -1,3 +1,4 @@
+
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -26,7 +27,6 @@ function getFile(sessionKey, groupId) {
 function getDuration(args) {
   const amount = Number(args[0])
   const unit = String(args[1] || '').toUpperCase()
-
   const units = { S: 1000, M: 60000, H: 3600000 }
 
   if (!Number.isSafeInteger(amount) || amount < 1 || !units[unit])
@@ -40,18 +40,17 @@ async function execute(conn, file, data, key) {
   try {
     const saved = JSON.parse(await fs.readFile(file, 'utf8'))
 
-    if (saved.dueAt !== data.dueAt || saved.action !== data.action)
+    if (saved.dueAt !== data.dueAt || saved.action !== 'open')
       return
 
-    await conn.groupSettingUpdate(data.groupId, 'announcement')
+    await conn.groupSettingUpdate(data.groupId, 'not_announcement')
     await fs.rm(file, { force: true })
     activeTimers.delete(key)
 
-    console.log('[OPEN2] Grupo cerrado automáticamente:', data.groupId)
+    console.log('[OPEN2] Grupo abierto automáticamente:', data.groupId)
   } catch (error) {
-    if (error.code !== 'ENOENT') {
+    if (error.code !== 'ENOENT')
       console.error('[OPEN2 TIMER]', error)
-    }
   }
 }
 
@@ -75,7 +74,10 @@ function schedule(conn, file, data, key) {
 
   activeTimers.set(
     key,
-    setTimeout(check, Math.min(Math.max(0, data.dueAt - Date.now()), 2147483647))
+    setTimeout(
+      check,
+      Math.min(Math.max(0, data.dueAt - Date.now()), 2147483647)
+    )
   )
 }
 
@@ -83,7 +85,7 @@ async function restore(conn, file, key) {
   try {
     const data = JSON.parse(await fs.readFile(file, 'utf8'))
 
-    if (data.action !== 'close') return
+    if (data.action !== 'open') return
 
     if (data.dueAt <= Date.now()) {
       await execute(conn, file, data, key)
@@ -109,7 +111,8 @@ export default async function handler(message, context) {
   const groupId = message.key?.remoteJid
 
   if (!groupId?.endsWith('@g.us')) {
-    return reply(context, message, '《✿》 Este comando solo funciona en grupos.')
+    return reply(context, message,
+      '《✿》 Este comando solo funciona en grupos.')
   }
 
   let metadata
@@ -118,7 +121,8 @@ export default async function handler(message, context) {
     metadata = await conn.groupMetadata(groupId)
   } catch (error) {
     console.error('[OPEN2 METADATA]', error)
-    return reply(context, message, '《✿》No pude consultar los datos del grupo.')
+    return reply(context, message,
+      '《✿》No pude consultar los datos del grupo.')
   }
 
   const normalize = jid => String(jid || '').split(':')[0].toLowerCase()
@@ -156,16 +160,8 @@ export default async function handler(message, context) {
       '.open2 30 S  (30 segundos)\n' +
       '.open2 10 M  (10 minutos)\n' +
       '.open2 2 H   (2 horas)\n\n' +
-      'Ξ✿ Abre el grupo ahora y lo cierra automáticamente al terminar el tiempo.\n' +
+      'Ξ✿ Espera el tiempo indicado y después abre el grupo.\n' +
       'S = segundos | M = minutos | H = horas.')
-  }
-
-  try {
-    await conn.groupSettingUpdate(groupId, 'not_announcement')
-  } catch (error) {
-    console.error('[OPEN2 PERMISSIONS]', error)
-    return reply(context, message,
-      '《✿》Para ejecutar este comando necesito ser admin del grupo.')
   }
 
   try {
@@ -174,7 +170,7 @@ export default async function handler(message, context) {
     const data = {
       sessionKey,
       groupId,
-      action: 'close',
+      action: 'open',
       createdAt: Date.now(),
       dueAt: Date.now() + duration
     }
@@ -186,15 +182,16 @@ export default async function handler(message, context) {
     schedule(conn, file, data, key)
 
     return reply(context, message,
-      `Ξ✿ Grupo abierto correctamente.\nSe cerrará automáticamente en ${args[0]} ${String(args[1]).toUpperCase()}.`)
+      `Ξ✿ Apertura programada.\nEl grupo se abrirá en ${args[0]} ${String(args[1]).toUpperCase()}.`)
 
   } catch (error) {
     console.error('[OPEN2 STORAGE]', error)
-    return reply(context, message, '《✿》No pude guardar el temporizador.')
+    return reply(context, message,
+      '《✿》No pude guardar el temporizador.')
   }
 }
 
 handler.command = ['open2']
 handler.tags = ['group']
 handler.help = ['open2 cantidad S|M|H']
-handler.description = 'Abre el grupo y lo cierra automáticamente.'
+handler.description = 'Abre el grupo después del tiempo indicado.'
